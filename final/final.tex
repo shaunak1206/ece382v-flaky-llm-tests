@@ -10,228 +10,271 @@
 \lstset{basicstyle=\ttfamily\scriptsize,columns=fullflexible,keepspaces=true,frame=tb,framerule=0.4pt,
   aboveskip=2pt,belowskip=0pt,captionpos=t,showstringspaces=false,xleftmargin=2pt}
 \newcommand{\answer}[2]{\par\smallskip\noindent\fbox{\parbox{\dimexpr\columnwidth-2\fboxsep-2\fboxrule}{\small\textbf{Answer to #1.} #2}}\par\smallskip}
-\newcommand{\repo}{\url{https://github.com/shaunak1206/ece382v-flaky-llm-tests}}
+\newcommand{\repo}{\url{https://github.com/shaunak1206/ece382v-flaky-llm-tests/tree/final-report}}
 \setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
 \setlength{\floatsep}{6pt plus 2pt minus 2pt}
 \setlength{\abovecaptionskip}{3pt}
+% a reference title that ends in a question mark gets no extra period
+\makeatletter
+\newif\ifqmtitle
+\newcommand{\qmark}{?\global\qmtitletrue}
+\newcommand{\showarticletitle}[1]{#1\ifqmtitle\global\qmtitlefalse\expandafter\@gobble\fi}
+\makeatother
 \begin{document}
 \sloppy
 
-\title{Flaky by Inheritance: How Often, Why, and How to Stop LLM Written Unit Tests from Flipping}
+\title{Flaky LLM-Generated Unit Tests in Python: How Often, Why, and What Removes Them}
 \author{Shaunak Kapur (sk62288)}
 \affiliation{\institution{The University of Texas at Austin}\city{Austin}\state{Texas}\country{USA}}
 \author{Manas Pathak (map7848)}
 \affiliation{\institution{The University of Texas at Austin}\city{Austin}\state{Texas}\country{USA}}
+\renewcommand{\shortauthors}{Kapur and Pathak}
 
 \begin{abstract}
-Developers increasingly add unit tests written by large language models (LLMs) to their projects, keeping the tests that pass one run. We study how often such kept tests are flaky, why, and what removes the flakiness, in two experiments on 80 Python projects. On 12 ordinary libraries, generated tests rerun 600 times are about as rarely flaky as the developers' tests (0.18\% against 0.09\% of tests). On 41 projects whose own tests are known to be flaky, four models wrote 1,312 test files, each rerun 200 times, and between 2.4\% (Claude Sonnet 5.5) and 12.9\% (GPT~4.1 mini) of the files ship a flaky test. The tests inherit nondeterminism from code that draws unseeded random numbers, or create it by changing module state that later tests read, and each model has its own dominant cause. Features of the test itself predict little. Two fixtures added after generation, one that seeds each test and one that also restores module state, remove most flaky files for every model at a cost of at most 1.4 points of mutation score, while prompt rules help only some models and a rerun check helps only if it shuffles the test order.
+Developers add unit tests written by large language models (LLMs) to existing projects and keep the tests that pass one run. We measure how often such kept tests are flaky, why, and what removes it, on 80 Python projects: 12 ordinary libraries, 41 projects with a known flaky developer test, and 27 with a known order-dependent developer test. On the libraries, 0.18\% of kept generated tests were flaky, against 0.09\% of the developers' tests, although 6.0\% of generated files contain one. On the 41 projects, four models wrote 1,312 test files, 1,281 of which ran 200 times: 0.87\% of kept tests were flaky, against 1.5\% of the projects' other developer tests, and 2.4\% (Claude Sonnet 5.5) to 12.9\% (GPT-4.1 mini) of files contain a kept flaky test. Kept tests are flaky because they inherit randomness or change module state that later tests read; each GPT model has its own dominant cause, and static test features flag few of them. Two pytest fixtures added after generation, one that seeds each test and one that also restores module state, remove most flaky files for every model at a cost of at most 1.4 points of mutation score. A guard prompt helps significantly only the Claude models, and rerunning the check helps little unless the reruns shuffle the test order.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
 \label{sec:intro}
-LLM test generators such as TestPilot~\cite{schafer2024}, ChatTester~\cite{yuan2024}, and Meta's TestGen-LLM~\cite{alshahwan2024}, and developers who ask a chat model for a test file, share one step: they run the generated tests and keep those that pass. A \emph{flaky} test, one that passes and fails on the same code~\cite{luo2014,parry2021}, can pass that check and later fail continuous integration at random, where nobody traces the failure back to the model that wrote it. TestGen-LLM reruns each candidate five times~\cite{alshahwan2024}, which suggests that LLM written tests do flip, but no study reports how often, why, or what removes it.
+LLM test generators such as TestPilot~\cite{schafer2024}, ChatUniTest~\cite{chen2024chatunitest}, CoverUp~\cite{pizzorno2025}, and Meta's TestGen-LLM~\cite{alshahwan2024}, and developers who ask a chat model for a test file, share one step: they run the generated tests and keep those that pass. A \emph{flaky} test, one that passes and fails on the same code~\cite{luo2014,parry2021}, can pass that check and later fail continuous integration at random, far from the generation step that caused it. We say a test \emph{flips} when it passes in one run and fails in another. TestGen-LLM reruns each candidate five times~\cite{alshahwan2024}, and two recent studies found flaky LLM-generated tests for database systems~\cite{berndt2026} and in Java projects~\cite{kopuncova2026}. How often generated tests are flaky on code that is itself nondeterministic, through which mechanisms, and what cheaply removes such flakiness is still open.
 
-\textbf{Usage scenario.} We study one scenario throughout: \emph{a developer augments an existing project with an LLM written test file for one module.} The model sees the module's source but not the project's tests, the developer runs the file once, keeps the tests that pass, and commits them next to the existing tests. We call an LLM written test a \emph{generated test} and a test written by the project's developers a \emph{developer test}. We ask four questions, each answered with a measured quantity.
+\textbf{Usage scenario.} We study one scenario throughout: \emph{a developer augments an existing project with an LLM-written test file for one module.} The model sees the module's source but not the project's tests. The developer runs the new file once (the \emph{check run}), keeps the tests that pass (the \emph{kept} tests), and commits them next to the existing tests. We call an LLM-written test a \emph{generated test} and a test written by the project's developers a \emph{developer test}. We ask four questions, each answered with a measured quantity.
 \begin{description}
-\item[RQ1.] How often is a generated test that passes the one run check flaky, measured as the share of kept tests and of test files with a kept flaky test, on ordinary code and on code known to be flaky, and compared with developer tests?
-\item[RQ2.] Why do kept generated tests flip, measured as the share of flaky tests per root cause and model?
-\item[RQ3.] To what extent do the test features that prior work ties to flakiness identify flaky generated tests, measured as the flaky rate of files with and without each feature?
-\item[RQ4.] How much flakiness do cheap steps in the scenario remove (fixtures added after generation, rules in the prompt, more check runs), and what do they cost in kept tests, mutation score, and run time?
+\item[RQ1.] How often is a kept generated test flaky, measured as the share of kept tests and of test files with a kept flaky test, on ordinary libraries and on projects with a known flaky developer test, and how does that compare with the developer tests of the same projects?
+\item[RQ2.] Why are kept generated tests flaky, measured as the number of kept flaky tests per root cause and model?
+\item[RQ3.] How well do the test features that prior work ties to flakiness identify flaky generated test files, measured as the share of files with and without each feature that are flaky and the share of flaky files each feature flags?
+\item[RQ4.] How much flakiness do cheap steps in the scenario remove (fixtures added after generation, a guard prompt, more check runs), and what do they cost in kept tests, mutation score, and run time?
 \end{description}
-Our contributions are measurements for four current models on 80 projects, a mechanism level explanation of every kept flaky test, an evaluation of five mitigations, and a public artifact with every generated file, run result, and script.
+In short, on the known flaky projects 2.4\% to 12.9\% of files contain a kept flaky test, 85\% of kept flaky tests come from inherited randomness or changed module state, test features flag fewer than a third of the flaky files, and two fixtures cut the flaky files from 85 to 23. Our contributions are these measurements, a root cause for every kept flaky test with mechanical checks for most, an evaluation of five mitigations (fixtures M1, M2, and M2+, a cleaner patch, and a guard prompt) and of longer check runs, and a public artifact with every generated file, run result, and script.
 
 \section{Background and Example}
 \label{sec:example}
-Listing~\ref{lst:reload} shows two tests that GPT~5.4 mini wrote for torch-embed-sim. The helper replaces a submodule in \texttt{sys.modules} and reloads the package. \texttt{monkeypatch} later restores \texttt{sys.modules}, but the reloaded package still holds the fake class. The second test, which only checks that it imports the real class, fails whenever it runs after a test that uses the helper. In file order it never does, so it passes the developer's check. In 200 runs it failed 62 times, all in shuffled orders. Neither test looks wrong on its own.
+Listing~\ref{lst:reload} shows two tests from one file that GPT-5.4 mini wrote for torch-embed-sim. The first checks that the package exports the real class. The second puts a fake submodule into \texttt{sys.modules} and reloads the package; \texttt{monkeypatch} later restores \texttt{sys.modules}, but the reloaded package keeps the fake class. The first test therefore fails whenever it runs after any of the file's four reload tests. In file order it runs first and passes the check run; in 200 runs it failed 62 times, all shuffled. Neither test looks wrong on its own.
 
-\begin{lstlisting}[language=Python,caption={An order dependent pair written by GPT~5.4 mini (simplified). The second test fails in 62 of 200 runs, only when shuffled.},label={lst:reload},float=t]
-def _reload_with(monkeypatch, submodule):
-    monkeypatch.setitem(sys.modules,
-        "torch_embed_sim.embedding_sim", submodule)
-    return importlib.reload(_import_package())   # polluter
-
+\begin{lstlisting}[language=Python,caption={An order-dependent pair written by GPT-5.4 mini (simplified, in file order). The first test fails in 62 of 200 runs, all shuffled.},label={lst:reload},float=t]
 def test_embedding_sim_is_accessible_via_from_import():
-    from torch_embed_sim import EmbeddingSim
+    from torch_embed_sim import EmbeddingSim       # victim
     assert EmbeddingSim is _real_submodule().EmbeddingSim
+
+def test_reload_uses_fake_submodule(monkeypatch):  # polluter
+    fake = types.ModuleType("torch_embed_sim.embedding_sim")
+    class EmbeddingSim: pass
+    fake.EmbeddingSim = EmbeddingSim
+    monkeypatch.setitem(sys.modules, fake.__name__, fake)
+    assert importlib.reload(_import_package()).EmbeddingSim \
+        is EmbeddingSim
 \end{lstlisting}
 
-Flaky tests have been studied for a decade. Gruber et al.~\cite{gruber2021} reran the tests of 22,352 Python projects 400 times and found 0.86\% flaky, 59\% of them order dependent, and Dutta et al.~\cite{dutta2020} show that machine learning projects flake mostly through unseeded randomness. Order dependent victims and the polluters that break them are found by rerunning in new orders, as iDFlakies does~\cite{lam2019}, and repaired with the code of a cleaner test, as iFixFlakies does~\cite{shi2019}. Section~\ref{sec:related} relates our study to test generation.
+Gruber et al.~\cite{gruber2021} reran the tests of 22,352 Python projects 400 times and found 0.86\% of tests flaky, 59\% of them order-dependent, and Dutta et al.~\cite{dutta2020} show that machine-learning projects are flaky mostly through unseeded randomness. Order-dependent victims and the polluters that break them are found by rerunning in new orders, as iDFlakies does~\cite{lam2019}, and repaired with the code of a cleaner test, as iFixFlakies does~\cite{shi2019}.
 
 \section{Study Design}
 \label{sec:design}
-\textbf{Two experiments.} Table~\ref{tab:studies} compares them. The \emph{library study} asks whether generated tests are flaky on ordinary code. Its generated tests almost never flipped, so the \emph{known flaky code study} asks the same on code where flakiness is known to happen. The two are never pooled. In all, the study uses 80 projects: 12 libraries, 41 known flaky projects, and 27 projects of an order dependent arm described below.
+\textbf{Two experiments.} Table~\ref{tab:studies} compares them. The \emph{library study} asks whether generated tests are flaky on ordinary code. Its generated tests almost never flipped, so the \emph{known flaky code study} asks the same on projects whose developer tests are known to be flaky. The two are never pooled. In all, we use 80 projects: 12 in the library study and 68 in the known flaky code study, which has 41 main projects and an \emph{order-dependent arm} of 27 projects run with the same procedure. Its main results use \emph{held-out} files, generated after the mitigations were fixed.
 
 \begin{table}[t]
-\caption{The two experiments side by side}
+\caption{The two experiments side by side: subjects, generation, and runs. The known flaky code study includes an order-dependent arm of 27 projects.}
 \label{tab:studies}
 \footnotesize
 \setlength{\tabcolsep}{2pt}
-\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}p{1.65cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
 \toprule
  & Library study & Known flaky code study \\
 \midrule
-Projects & 12 libraries among the 5,000 most downloaded PyPI packages & 41 projects of Gruber et al.~\cite{gruber2021} whose flaky developer test still flips; order dependent arm of 27 \\
+Projects & 12 of the 5,000 most downloaded PyPI packages & 41 of Gruber et al.~\cite{gruber2021} whose flaky test still flips; arm of 27 \\
+\addlinespace[2pt]
 Code under test & Main modules & Files the flaky developer test calls \\
+\addlinespace[2pt]
 Uses NumPy, SciPy, PyTorch, or similar & 0 of 12 & 22 of 41 \\
-Developer tests (median) & 166 & 17 \\
-Developer test flaky through randomness & 0 & 35 of 41 \\
-Models & Sonnet 5 (agent), Sonnet 5.5, Haiku 4.5, GPT~5.4 mini, GPT~4.1 mini & Sonnet 5.5, Haiku 5.5, GPT~5.4 mini, GPT~4.1 mini \\
-Files & 84 (7 conditions $\times$ 12) & 1,312 held out (8 per model and project); 432 in the arm \\
-Check run & Run 0, file order & Run 0, file order \\
-Reruns & 600, all shuffled, new hash seed, a quarter in another time zone, a quarter under stress-ng & 200; run $i$ seeds $7000+i$, even runs file order, odd runs shuffled \\
+\addlinespace[2pt]
+Developer tests per project (median) & 166 & 17 \\
+\addlinespace[2pt]
+Flaky developer test flips through randomness & 0 of 12 & 35 of 41 \\
+\addlinespace[2pt]
+Models & Sonnet 5 agent, Sonnet 5.5, Haiku 4.5, GPT-5.4 mini, GPT-4.1 mini & Sonnet 5.5, Haiku 5.5, GPT-5.4 mini, GPT-4.1 mini \\
+\addlinespace[2pt]
+Files & 84 (7 conditions $\times$ 12) & 1,312 held-out, 1,281 that run; arm 432, 422 that run \\
+\addlinespace[2pt]
+Runs & Check run 0 in file order; 600 reruns (developer tests 200), all shuffled, a quarter in another time zone, a quarter under stress-ng & Check run 0 in file order; 200 reruns, run $i$ seeds $7000+i$, even runs in file order, odd runs shuffled \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\textbf{Why the known flaky projects flake.} The two sets of projects differ in where nondeterminism lives (Table~\ref{tab:studies}, from a static scan and from reading every developer flaky test). The known flaky projects are mostly small scientific and machine learning projects whose results are random by design, such as a sampler, a random walk, or randomly initialized weights. In 35 of 41 the developer test flips through unseeded randomness, drawn by the code under test in 13, by the test's own inputs in 20, and by both in 2. The other 6 flip through the clock, concurrency, an asynchronous wait, floating point, and an unstable object hash. The libraries are deterministic for a given input; they expose the clock and threads as parameters that a test controls, and their developer tests flipped 5 times in 5,587. A generated test can inherit nondeterminism only from the code it calls, or create it itself, and the libraries offer little to inherit.
+\textbf{Why the developer tests of the known flaky projects flip.} The two sets of projects differ in where nondeterminism lives (Table~\ref{tab:studies}, from a static scan and from reading every flaky developer test). The known flaky projects are mostly small scientific and machine-learning projects whose results are random by design. In 35 of 41 the flaky developer test flips through unseeded randomness, drawn by the code under test in 13, by the test's own inputs in 20, and by both in 2; the other 6 flip through the clock, concurrency, an asynchronous wait, floating point, and an unstable object hash. The libraries are deterministic for a given input and expose the clock and threads as parameters; 5 of their 5,587 developer tests flipped, none through randomness. A generated test inherits nondeterminism from the code it calls or creates it, and the libraries offer little to inherit.
 
-\textbf{Subjects.} The libraries are arrow, boltons, cachetools, filelock, humanize, more-itertools, pybreaker, schedule, tabulate, tenacity, tinydb, and toolz, and each passes a selection rule over the 5,000 most downloaded PyPI packages (pure Python, at most three dependencies, has tests). A known flaky project enters if its flaky developer test both passes and fails within 150 runs in a fresh Python 3.8 environment at the commit Gruber et al.\ recorded. Of 234 candidates whose flakiness is not caused by the network or test order, 51 reproduced, and 41 of them run in our setup (the rest need a network service or hardware, or time out). The \emph{order dependent arm} applies the same rule to projects whose flaky developer test depends on test order (the first 45 of 499 by name and a seeded random 45 of the rest), which gives 27 projects. A script finds the files each developer test calls, and we checked every target by hand.
+\textbf{Subjects.} The libraries are arrow, boltons, cachetools, filelock, humanize, more-itertools, pybreaker, schedule, tabulate, tenacity, tinydb, and toolz; each is pure Python with at most three dependencies and a test suite. A known flaky project enters if its flaky developer test both passes and fails within 150 runs in a fresh Python 3.8 environment at the commit Gruber et al.\ recorded. Of 234 candidates whose flakiness is not caused by the network or test order, 51 reproduced, and 41 run in our setup (the rest need a network service or hardware, or time out). The arm applies the same rule to the 499 projects whose flaky developer test depends on test order: the first 45 alphabetically and 45 drawn at random with a fixed seed, of which 27 qualify. We checked by hand every target file that a script found the developer test calls.
 
-\textbf{Generation.} One prompt, one answer, no execution feedback, as in our scenario. In the known flaky code study the prompt pastes the source of the target files and asks for 10 to 25 pytest functions in one file; no model sees a project test. The OpenAI models run through the API with default sampling and the Claude models through \texttt{claude -p} with every tool turned off. The library study adds a prompt that names each library's time, randomness, and thread features, a TestPilot style prompt~\cite{schafer2024}, and one agent that runs and fixes its tests. Every prompt and every file is in the artifact.
+\textbf{Generation.} The known flaky code study uses Anthropic's Claude Sonnet 5.5 and Claude Haiku 5.5 and OpenAI's GPT-5.4 mini and GPT-4.1 mini, with one prompt and one answer and no execution feedback, as in our scenario. The prompt pastes the source of the target files and asks for 10 to 25 pytest functions in one file; no model sees a project test. GPT-4.1 mini uses default sampling and GPT-5.4 mini low reasoning effort; the Claude models run through \texttt{claude -p} with every tool off and a one-line system prompt. We first generated \emph{development files} for 20 of the 41 projects (the first 17 we reproduced, plus jmcm, pypfm, and torch-gpt-2, whose tests reload modules) and derived the mitigations from their failures. Then we generated 8 held-out files per model and project (samples 1 to 8), and 4 per model and project in the arm. The library study ran first, with the models available then, in seven conditions: a plain prompt (Sonnet 5.5, GPT-5.4 mini, GPT-4.1 mini), a prompt naming each library's time, randomness, and thread features (Sonnet 5.5, Haiku 4.5), a TestPilot-style prompt~\cite{schafer2024} (Sonnet 5.5), and a Sonnet 5 agent that runs and fixes its tests. Every prompt and file is in the artifact.
 
-\textbf{Runs and definitions.} Every run is a fresh pytest process on a GitHub Actions runner. Run 0 is the developer's check: a test is \emph{kept} if it passes run 0, and a kept test is \emph{flaky} if it fails in at least one later run. The studies use different rerun counts for different goals. The library study looks for any nondeterminism, so it reruns more (600) and perturbs more. The known flaky code study has about 15 times as many files, each run plain and with up to four fixtures, so it uses 200 runs, which catch a test that fails in 2\% of runs with 98\% probability, and it alternates file order and shuffled runs so that order dependence shows as failures in shuffled runs only. The developer flaky test runs 200 times alone in the same jobs as a control.
+\textbf{Runs and definitions.} Every run is a fresh pytest process on a GitHub Actions runner that runs the generated file alone. Run 0 is the check run: a test is kept if it passes run 0, and a kept test is \emph{flaky} if it fails in at least one later run. A \emph{test} is one pytest test ID (a parametrized function gives several). In run $i$ the hash seed and the pytest-randomly seed are $7000+i$; odd runs are shuffled by pytest-randomly, which also reseeds \texttt{random} and NumPy before each test, and even runs keep file order without reseeding. Of the 1,312 held-out files, 1 never terminates and 30 fail to import; of the 432 arm files, 5 never terminate (their threads keep the process alive) and 5 fail to import. The library study looks for any nondeterminism, so it reruns generated files 600 times with more perturbation (its developer tests 200 times). The known flaky code study has 15 times as many files, each run plain and with up to three fixtures, so it uses 200 runs, which catch a test that fails in 2\% of runs with 98\% probability and an order-dependent test that fails in 2\% of shuffled runs with 87\%. Each project's developer tests, except the one that selected it, also ran 200 times this way; there a test is kept if it passes in some run.
 
-\textbf{Root causes.} For each kept flaky test a polluter search reruns it alone and after each other test of its file, and confirms a polluter in 10 runs. Two more 200 run modes check the mechanism: \emph{forked} runs each test in its own process (pytest-forked), which removes order dependence through interpreter state, and \emph{noreseed} stops pytest-randomly from reseeding the generators before each test. A fixed rule maps this evidence to a category; it agrees with our human labels at Cohen's kappa 0.80 on 72 tests.
+\textbf{Root causes.} For each kept flaky test a polluter search reruns it alone and after each other test of its file, and confirms a polluter if the test fails after it in 10 of 10 runs. A fixed rule assigns the cause: order dependence if a polluter is confirmed; salted string hash if the test fails alone only under varied hash seeds; unseeded random number generator if it fails alone; and, if it never fails in the search, order dependence if it never fails in file order and an unseeded generator otherwise. For six projects whose mechanism we found by reading the code (48 of the 192 kept flaky held-out tests), the rule takes that mechanism. The rule agrees with our human labels of 72 flaky tests from the development files at Cohen's kappa 0.80, and with AI-assisted labels of a random sample of 40 held-out tests at 0.65 (0.90 for order dependence alone). Two more 200-run modes check it mechanically: \emph{forked} runs each test in its own process (pytest-forked), which removes order dependence through module state, and \emph{noreseed} stops pytest-randomly from reseeding the random number generators.
 
-\textbf{Mitigations.} \emph{M1} is a pytest fixture file that seeds \texttt{random}, NumPy, and PyTorch inside each test call. \emph{M2} also snapshots and restores \texttt{sys.modules}, module globals, \texttt{sys.path}, the environment, and the working directory around each test. \emph{M2+} also restores class attributes and removes new temporary files. The \emph{cleaner patch} runs an iFixFlakies style cleaner~\cite{shi2019} before each confirmed victim. The \emph{guard} prompt asks for tests that give the same result in every run and order, with three rules: seed inside the test, never rely on \texttt{hash()}, and patch only through \texttt{monkeypatch}. M1, M2, and the guard were derived from failures on 20 of the 41 projects before the held out files were generated, so we also report the 21 projects they were not derived from. Quality is line coverage of the target files and mutation score over 40 sampled mutants per file; the strict score ignores kills by tests that ever failed.
+\textbf{Mitigations.} \emph{M1} is a pytest fixture file that seeds \texttt{random}, NumPy, and PyTorch with one fixed seed inside each test call, so unlike pytest-randomly every run gets the same inputs. \emph{M2} does everything M1 does and also snapshots and restores \emph{module state} around each test: \texttt{sys.modules}, module globals, \texttt{sys.path}, the environment, and the working directory. \emph{M2+} also restores class attributes and removes new temporary files. The \emph{cleaner patch} runs an iFixFlakies-style cleaner~\cite{shi2019} before each confirmed victim. The \emph{guard prompt} asks for tests that give the same result in every run and order, with three rules: seed inside the test, never rely on \texttt{hash()}, and patch only through \texttt{monkeypatch}. M1, M2, and the guard prompt were derived on the development files, so we also report the 21 other projects. Quality is line coverage of the target files and mutation score on held-out samples 1 and 2: up to 40 single-token mutants of the target files per project (operators, constants, booleans, return values), each run once against the tests that passed the clean run, pooled per model as killed over all mutants. The \emph{strict} score counts only kills by tests that never failed.
 
-\textbf{Statistics.} Proportions carry 95\% Wilson intervals. Flaky files cluster in projects, so we compare models with an exact sign test over projects, fixed before the held out files were generated, with a Bonferroni threshold of $p<0.0083$.
+\textbf{Statistics.} Flaky files cluster in projects, so shares of files carry 95\% intervals from a bootstrap over projects (10,000 resamples). Models are compared with exact sign tests over projects, preregistered in our repository (commits d0efd63 and 7c05b6b) before the held-out files were generated, at a Bonferroni threshold of $p<0.0083$ (6 model pairs); a sign test counts only projects in which exactly one of the two models has a flaky file. Fixture and guard prompt effects use a sign test over model and project pairs, run time a Wilcoxon signed-rank test over files, and features Fisher's exact test over files with a Bonferroni threshold for the 9 features that occur ($p<0.0056$); file-level tests ignore clustering, so we also give the number of projects.
 
 \section{Results}
 \label{sec:results}
 \subsection{RQ1: How often are kept generated tests flaky?}
 \label{sec:rq1}
-Table~\ref{tab:prev} gives both experiments. On the libraries, 15 of 8,368 kept generated tests flipped (0.18\%) against 5 of 5,587 developer tests (0.09\%, Fisher's exact test $p=0.25$), although the generated tests ran three times as often. Ten of the 15 are one GPT~4.1 mini bug repeated, a humanize test that changes the active translation and never restores it.
+Table~\ref{tab:prev} gives both experiments. On the libraries, 15 of 8,368 kept generated tests were flaky (0.18\%) against 5 of 5,587 developer tests (0.09\%), although the generated tests ran three times as often; the difference is not significant (Fisher's exact test $p=0.25$; 3 against 2 of the 12 libraries have a flaky test). Ten of the 15 come from one GPT-4.1 mini humanize file that changes the active translation and never restores it. Per file the share is higher, 5 of 84 (6.0\%), because a library test file holds about 100 kept tests, against 17 on the known flaky projects.
 
 \begin{table}[t]
-\caption{Kept tests and flaky kept tests in both experiments. Files: imported test files; w.\ flaky: files with a kept flaky test, with a 95\% Wilson interval and the number of projects they come from. Model rows are sorted by the share of files.}
+\caption{Kept tests and kept flaky tests in both experiments. Files: files that run. Flaky files: files with a kept flaky test (\% of files), with a 95\% interval from a bootstrap over projects (none at zero) and the number of projects the flaky tests come from. Developer, other: tests other than the one that selected the project. Model rows are sorted by the share of flaky files.}
 \label{tab:prev}
+\footnotesize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabularx}{\columnwidth}{Xrrrrrr}
+\toprule
+ & Files & Kept & Flaky (\%) & Flaky files (\%) & 95\% CI & Proj. \\
+\midrule
+\multicolumn{7}{l}{\emph{Library study, 600 reruns (developer tests 200)}} \\
+Developer tests & -- & 5,587 & 5 (0.09) & -- & -- & 2 \\
+Generated tests & 84 & 8,368 & 15 (0.18) & 5 (6.0) & 0.0--14.3 & 3 \\
+\midrule
+\multicolumn{7}{l}{\emph{Known flaky code study, held-out files, 200 reruns}} \\
+Developer, other & 99 & 1,431 & 22 (1.54) & 16 (16.2) & 9.6--25.0 & 15 \\
+Sonnet 5.5 & 328 & 6,898 & 18 (0.26) & 8 (2.4) & 0.6--4.9 & 6 \\
+Haiku 5.5 & 319 & 6,981 & 34 (0.49) & 15 (4.7) & 1.6--8.9 & 8 \\
+GPT-5.4 mini & 324 & 4,114 & 70 (1.70) & 22 (6.8) & 2.5--12.0 & 10 \\
+GPT-4.1 mini & 310 & 4,022 & 70 (1.74) & 40 (12.9) & 5.2--22.1 & 10 \\
+All models & 1,281 & 22,015 & 192 (0.87) & 85 (6.6) & 3.6--10.1 & 19 \\
+\midrule
+\multicolumn{7}{l}{\emph{Order-dependent arm, 27 projects, 200 reruns}} \\
+Haiku 5.5 & 108 & 2,529 & 0 (0.00) & 0 (0.0) & -- & 0 \\
+GPT-5.4 mini & 104 & 1,373 & 1 (0.07) & 1 (1.0) & 0.0--2.9 & 1 \\
+Sonnet 5.5 & 108 & 2,206 & 3 (0.14) & 3 (2.8) & 0.0--8.3 & 1 \\
+GPT-4.1 mini & 102 & 1,744 & 21 (1.20) & 11 (10.8) & 2.9--21.2 & 6 \\
+All models & 422 & 7,852 & 25 (0.32) & 15 (3.6) & 1.4--6.2 & 8 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+On the known flaky projects, every model produces kept flaky tests: 0.87\% of kept tests and 6.6\% of held-out files, from 2.4\% of files for Sonnet 5.5 to 12.9\% for GPT-4.1 mini. The projects' other developer tests flip more often: 22 of 1,431 (1.54\%), in 16 of 99 files from 15 of the 36 projects whose tests ran (five did not run or finish). The median kept flaky test fails in 19 of 200 runs, and 25 of the 192 fail in only 1, so a single check run usually misses them. A bootstrap over projects puts GPT-4.1 mini 3.2 to 19.4 points above Sonnet 5.5, but the preregistered sign tests find no significant pair (the most lopsided, Sonnet 5.5 against GPT-4.1 mini, is 2 projects to 6, $p=0.29$): each model's flaky files come from only 6 to 10 projects, so the ranking is not established beyond them. A continuous-integration setup that never reorders tests sees only file-order failures, and then 1.2\%, 2.8\%, 1.5\%, and 10.0\% of files are flaky for Sonnet 5.5, Haiku 5.5, GPT-5.4 mini, and GPT-4.1 mini. The arm shows the same ranking at a lower rate (15 of 422 files, 11 from GPT-4.1 mini), and 23 of its 25 flaky tests fail only in shuffled runs.
+
+\answer{RQ1}{On ordinary libraries, kept generated tests are rarely flaky (0.18\% of tests, not significantly more than the developer tests' 0.09\%), but because a library file holds many tests, 6.0\% of files contain one. On the known flaky projects, 2.4\% to 12.9\% of generated files contain a kept flaky test that one run rarely catches, fewer than the 16\% of the projects' own other test files. GPT-4.1 mini is worst either way, but GPT-5.4 mini drops from 6.8\% to 1.5\% when tests are never shuffled, and the gaps between models rest on few projects.}
+
+\subsection{RQ2: Why are kept generated tests flaky?}
+\label{sec:rq2}
+Table~\ref{tab:causes} gives the cause of each of the 192 kept flaky held-out tests. Two mechanisms account for 85\%. \emph{Order dependence} (84 tests): a test changes module state that a later test reads, as in Listing~\ref{lst:reload}; 70 of the 84 have a confirmed polluter, and the other 14, with none found, never fail in file order. \emph{Randomness} (79): the result depends on an unseeded random number generator in the code under test (58), Python's salted string \texttt{hash()} (15), or object addresses (6). The rest are docci clock tests that save one workbook twice and compare the bytes, which differ when the saves straddle a timestamp (18), and one Sonnet 5.5 fixture that names temporary folders after \texttt{id(object())}, an address CPython reuses, so two tests write to one folder (11; with \texttt{uuid4()} names no test was flaky).
+
+\begin{table}[t]
+\caption{Root causes of the 192 kept flaky held-out tests by model, sorted by total, and how many are still kept and flaky in 200 runs in which each test runs in its own process (forked) or the random number generators are not reseeded before each test (noreseed). Last row: files with a kept flaky test (projects).}
+\label{tab:causes}
+\footnotesize
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabularx}{\columnwidth}{Xrrrrrrr}
+\toprule
+Cause & Sonnet & Haiku & GPT-5.4 & GPT-4.1 & All & Forked & Noreseed \\
+ & 5.5 & 5.5 & mini & mini & & & \\
+\midrule
+Order dependence & 2 & 17 & 61 & 4 & 84 & 2 & 84 \\
+Randomness & 5 & 17 & 2 & 55 & 79 & 65 & 57 \\
+\quad Unseeded generator & 4 & 9 & 0 & 45 & 58 & 46 & 37 \\
+\quad Salted string hash & 1 & 6 & 1 & 7 & 15 & 13 & 14 \\
+\quad Object address & 0 & 2 & 1 & 3 & 6 & 6 & 6 \\
+Clock & 0 & 0 & 7 & 11 & 18 & 13 & 13 \\
+Folder collision & 11 & 0 & 0 & 0 & 11 & 2 & 4 \\
+\midrule
+Total tests & 18 & 34 & 70 & 70 & 192 & 82 & 158 \\
+Files (projects) & 8 (6) & 15 (8) & 22 (10) & 40 (10) & 85 (19) & -- & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The diagnostic modes support the rule. Running each test in its own process stops 82 of the 84 order-dependent tests from flipping, while 80 of the other 108 still flip and 20 now fail the check run. Without reseeding, all 84 order-dependent tests still flip; of the 58 unseeded-generator tests, 37 still flip, 6 stop, and 15 fail the check run, so their outcome depends on how pytest-randomly seeds the generators (plain pytest would leave them flipping). A clock that advances 2 seconds per read made all 18 clock tests fail in all 200 runs, and freezing the clock cut their failures from 27 to 7 in 3,600 test runs but not to zero.
+
+\textbf{Each GPT model fails in its own way.} GPT-5.4 mini changes module state: 61 of its 70 flaky tests, in 14 of its 22 flaky files and 7 projects, are order-dependent, through deleting the package from \texttt{sys.modules}, reloading it, or leaving attributes on it, and none fails in file order, so the check run never sees them. GPT-4.1 mini leaves randomness unseeded: 55 of its 70 flaky tests and 31 of its 40 flaky files, in 9 projects, flip through randomness. By test the Claude models appear dominated by order dependence (Haiku 5.5) and the folder collision (Sonnet 5.5), but by file both are mostly randomness (Haiku 5.5: 14 of 15 files; Sonnet 5.5: 5 of 8), as those tests come from one jmcm file and one kindle-maker file. In all, 79 tests inherit nondeterminism from the code they call or from Python, 95 create it by changing module state or through the folder collision, and 18 depend on the clock.
+
+\answer{RQ2}{Kept generated tests are flaky because they inherit randomness from the code they call or from Python itself (79 of 192), or because they change module state that later tests read (84). The two GPT models each have a dominant cause, randomness for GPT-4.1 mini and module state for GPT-5.4 mini, which is why one mitigation helps one model and not the other (RQ4).}
+
+\subsection{RQ3: How well do test features tied to flakiness identify flaky generated test files?}
+\label{sec:rq3}
+We scanned the 1,281 held-out files for ten features that prior work ties to flakiness~\cite{luo2014,alshammari2021,parry2022}: random number generator calls (seeded or not), the real or a frozen clock, sleeps, concurrency, file writes, module reloads, \texttt{hash()} or \texttt{id()}, and patching. Of the 181 test functions behind the 192 kept flaky tests, 147 use none of them: their nondeterminism is in the code they call. Table~\ref{tab:features} gives the features in more than 15 files. Module reloads and \texttt{hash()} or \texttt{id()} calls mark files that are flaky three to four times as often, from 7 and 3 projects. \texttt{monkeypatch} flags half of the flaky files but appears in a third of all files; it is how tests edit module state, and most uses restore it. Random calls are mostly seeded. The clock, sleeps, threads, and file writes each appear in at most 15 files, which together contain one flaky file.
+
+\begin{table}[t]
+\caption{Test features in the 1,281 held-out files, sorted by the flaky rate of files with the feature. Flaky: files with a kept flaky test. Flags: share of the 85 flaky files with the feature. Patching: \texttt{monkeypatch} or \texttt{mock.patch}. $p$: Fisher's exact test, with against without (Bonferroni threshold 0.0056).}
+\label{tab:features}
 \footnotesize
 \setlength{\tabcolsep}{2pt}
 \begin{tabularx}{\columnwidth}{Xrrrrrr}
 \toprule
- & Files & Kept & Flaky & w.\ flaky (\%) & 95\% CI & Proj. \\
+Feature & Files & Flaky (\%) & Without (\%) & Flags (\%) & $p$ & Proj. \\
 \midrule
-\multicolumn{7}{l}{\emph{Library study, 600 reruns (developer tests 200)}} \\
-Developer tests & 12 & 5,587 & 5 & -- & -- & -- \\
-Generated tests & 84 & 8,368 & 15 & -- & -- & -- \\
-\midrule
-\multicolumn{7}{l}{\emph{Known flaky code study, held out files, 200 reruns}} \\
-Sonnet 5.5 & 328 & 6,898 & 18 & 8 (2.4) & 1.2--4.7 & 6 \\
-Haiku 5.5 & 319 & 6,981 & 34 & 15 (4.7) & 2.9--7.6 & 8 \\
-GPT~5.4 mini & 324 & 4,114 & 70 & 22 (6.8) & 4.5--10.1 & 10 \\
-GPT~4.1 mini & 310 & 4,022 & 70 & 40 (12.9) & 9.6--17.1 & 10 \\
-All models & 1,281 & 22,015 & 192 & 85 (6.6) & 5.4--8.1 & 19 \\
-\midrule
-\multicolumn{7}{l}{\emph{Order dependent arm, 27 projects, 200 reruns}} \\
-ODROWS & & & & & & \\
+Module reload & 70 & 17 (24.3) & 5.6 & 20.0 & $<$0.001 & 7 \\
+\texttt{hash()} or \texttt{id()} & 39 & 8 (20.5) & 6.2 & 9.4 & 0.003 & 3 \\
+Patching & 433 & 41 (9.5) & 5.2 & 48.2 & 0.004 & 14 \\
+Unseeded random call & 125 & 7 (5.6) & 6.7 & 8.2 & 0.85 & 3 \\
+Random call & 313 & 13 (4.2) & 7.4 & 15.3 & 0.049 & 7 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-On code known to be flaky, every model ships flaky tests: 6.6\% of held out files have a kept flaky test, from 2.4\% for Sonnet to 12.9\% for GPT~4.1 mini. The developer flaky test flipped in all 41 projects in the same jobs, so the nondeterminism was present. The flaky tests pass most of the time; the median one fails in 19 of 200 runs, and 25 fail in fewer than 1\% of runs, so one run almost never catches them. The files of one project share their code, though, and each model's flaky files come from only 6 to 10 projects. The pre registered sign test over projects finds no significant pair; the most lopsided is Sonnet against GPT~4.1 mini, 2 projects to 6 ($p=0.29$). The gap between models holds for these projects but is not established beyond them.
+\answer{RQ3}{Poorly. Most flaky generated tests use none of the features, so a check for generated tests has to consider the code under test. Module reloads and \texttt{hash()} or \texttt{id()} calls raise the flaky rate of a file three- to fourfold but together flag fewer than a third of the flaky files, and \texttt{monkeypatch}, which flags half of them, is in a third of all files.}
 
-ODTEXT
-
-\textbf{Inside the project's suite.} In our scenario the generated file joins the developer's tests, so for every order dependent arm project we also ran each generated file inside the developer test file, 60 times in new random orders, and inside the whole developer test directory, 30 times, with the same seeds alone as a control. Interference goes both ways. DEVTEXT
-
-\answer{RQ1}{On ordinary libraries, kept generated tests are about as rarely flaky as developer tests, because the code gives them little nondeterminism to inherit. On code with a known flaky developer test, every model ships flaky tests through a one run check, in 2.4\% to 12.9\% of files, and a typical flaky test fails in about 1 of 10 runs. Because the flaky files concentrate in a few projects per model, the data cannot rank the models. Inside the developer suite, generated and developer tests also break each other.}
-
-\subsection{RQ2: Why do kept generated tests flip?}
-\label{sec:rq2}
-Table~\ref{tab:causes} gives the cause of each of the 192 kept flaky held out tests. Two mechanisms account for 85\%. \emph{Order dependence} (84 tests): a test changes interpreter state that a later test reads, as in Listing~\ref{lst:reload}; 70 of the 84 have a polluter confirmed in 10 runs. \emph{Randomness} (79): the test calls code that draws random numbers, from an unseeded generator or through Python's salted string \texttt{hash()}. The rest are clock tests that save one docci workbook twice and compare the bytes, which differ when the saves straddle a timestamp (18), and one Sonnet fixture that names temporary folders after \texttt{id(object())}, an address CPython reuses, so two tests collide (11; a copy using \texttt{uuid4()} had no flaky test in 200 runs).
-
-\begin{table}[t]
-\caption{Root causes of the 192 kept flaky held out tests by model, sorted by total, and how many still flip when each test runs in its own process (forked) or when the generators are not reseeded before each test (noreseed)}
-\label{tab:causes}
-\footnotesize
-\setlength{\tabcolsep}{2pt}
-\begin{tabularx}{\columnwidth}{Xrrrrrrr}
-\toprule
-Cause & Son. & Haiku & G5.4 & G4.1 & All & Forked & Noreseed \\
-\midrule
-Order dependence & 2 & 17 & 61 & 4 & 84 & DFOD & DNOD \\
-Unseeded randomness & 4 & 9 & 0 & 45 & 58 & DFRU & DNRU \\
-Clock & 0 & 0 & 7 & 11 & 18 & DFCL & DNCL \\
-Salted string hash & 1 & 6 & 1 & 7 & 15 & DFSH & DNSH \\
-Folder name collision & 11 & 0 & 0 & 0 & 11 & DFFC & DNFC \\
-Unstable object hash & 0 & 2 & 1 & 3 & 6 & DFOH & DNOH \\
-\midrule
-Total & 18 & 34 & 70 & 70 & 192 & DFTOT & DNTOT \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-DIAGTEXT
-
-\textbf{Each model fails in its own way.} GPT~5.4 mini changes the package: 61 of its 70 flaky tests are order dependent, through deleting the package from \texttt{sys.modules}, reloading it, or leaving attributes on it, and none fails in file order, so the developer's check can never see them. GPT~4.1 mini leaves randomness unseeded: 52 of its 70 flip through randomness and most fail even alone. Half of Haiku's come from one file that reloads its package, and 11 of Sonnet's 18 from the folder fixture. Where the nondeterminism lives ties back to the subjects: 79 tests inherit it from code that is random by design, and 95 create it themselves, by changing shared state or by the folder collision.
-
-\answer{RQ2}{Kept generated tests flip because they inherit unseeded randomness from the code under test (79 of 192) or because they change module state that later tests read (84). Each model has a dominant cause, GPT~4.1 mini the first and GPT~5.4 mini the second, which is why one mitigation helps some models and not others (RQ4).}
-
-\subsection{RQ3: To what extent do risky features identify them?}
-\label{sec:rq3}
-We scanned all 2,235 generated files of the known flaky code study that ran 200 times (36,778 kept test functions) for the features prior work ties to flakiness~\cite{luo2014,alshammari2021}. 220 of the 277 kept flaky functions use none of them: their nondeterminism is in the code they call, which a scan of the test cannot see. Files that call a random generator themselves are less often flaky than the rest (3.5\% against 6.7\%), because those calls are mostly seeded, and the clock, sleeps, and threads appear in 15 to 30 files with one flaky project each. The one strong signal is module state: 24.8\% of the 105 files that reload a module or edit \texttt{sys.modules} are flaky, against 4.9\% of the others, and even there the test that fails is an ordinary victim. On the libraries, developer tests use the same features and stay stable (none of 34 functions with unseeded randomness and none of 58 that read the clock flipped).
-
-\answer{RQ3}{Only weakly. Most flaky generated tests use none of the risky features, so a check for generated tests has to consider the whole file and the code under test; module reloads are the one feature worth flagging.}
-
-\subsection{RQ4: What removes it, and at what cost?}
+\subsection{RQ4: What removes flaky generated tests, and at what cost?}
 \label{sec:rq4}
-\textbf{Fixtures.} Table~\ref{tab:fix} gives the held out files with each fixture added after generation. Each fixture fixes the models whose cause it targets. M1 takes GPT~4.1 mini from 40 files with a kept flaky test to 15 and both Claude models to 4, but GPT~5.4 mini only from 22 to 20. M2 also restores module state and takes GPT~5.4 mini to 8, and its flaky tests from 70 to 9. The effect holds on the 21 untuned projects (in parentheses). NEWMIT
+\textbf{Fixtures.} Table~\ref{tab:fix} gives the held-out files under each fixture. Each fixture helps the models whose dominant cause it targets. M1 takes GPT-4.1 mini from 40 files with a kept flaky test to 15 and both Claude models to 4, but GPT-5.4 mini only from 22 to 20; M2 takes GPT-5.4 mini to 8, and its flaky tests from 70 to 9. Over the model and project pairs whose count changes, M1 improves 17 and worsens 1 and M2 improves 28 and worsens 1 (both $p<0.001$); on the 21 projects no mitigation was derived from (in parentheses), M1 improves 10 and worsens 1 ($p=0.012$) and M2 improves 16 and worsens 1 ($p<0.001$). In a later rerun of the 93 files with a kept flaky test plain or under a fixture, M2+ left 27 flaky tests against 38 under M2, by removing the folder collision. On 10 files with a confirmed polluter and a cleaner, the cleaner patch fixed 23 of 25 flaky victims and M2 fixed 24, without a polluter search.
 
 \begin{table}[t]
-\caption{Held out files with a kept flaky test, plain and with each fixture (in parentheses: the 21 projects no mitigation was derived from), and pooled mutation score of samples 1 and 2 in \%; strict ignores kills by tests that ever failed. Rows are sorted by plain files.}
+\caption{Held-out files with a kept flaky test, plain and with each fixture (in parentheses: the 21 projects no mitigation was derived from), and pooled mutation score (\%) of samples 1 and 2, plain and strict (St.: counting only kills by tests that never failed). Rows are sorted by plain flaky files.}
 \label{tab:fix}
 \footnotesize
-\setlength{\tabcolsep}{1.6pt}
-\begin{tabularx}{\columnwidth}{Xrrrrrrrr}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabularx}{\columnwidth}{Xrrrrrrr}
 \toprule
- & \multicolumn{4}{c}{Files with a kept flaky test} & \multicolumn{4}{c}{Mutation score (\%)} \\
-Model & Plain & M1 & M2 & M2+ & Plain & M1 & M2 & Strict \\
+ & \multicolumn{3}{c}{Flaky files} & \multicolumn{4}{c}{Mutation score (\%)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-8}
+Model & Plain & M1 & M2 & Plain & St. & St.\,M1 & St.\,M2 \\
 \midrule
-Sonnet 5.5 & 8 (6) & 4 (2) & 2 (1) & PLS & 60.1 & 60.1 & 60.1 & STS \\
-Haiku 5.5 & 15 (9) & 4 (1) & 3 (1) & PLH & 52.8 & 52.8 & 52.8 & STH \\
-GPT~5.4 mini & 22 (17) & 20 (15) & 8 (7) & PL5 & 42.3 & 42.3 & 42.3 & ST5 \\
-GPT~4.1 mini & 40 (20) & 15 (12) & 10 (8) & PL4 & 41.9 & 40.5 & 40.5 & ST4 \\
+Sonnet 5.5 & 8 (6) & 4 (2) & 2 (1) & 60.1 & 60.1 & 60.1 & 60.1 \\
+Haiku 5.5 & 15 (9) & 4 (1) & 3 (1) & 52.8 & 52.8 & 52.8 & 52.8 \\
+GPT-5.4 mini & 22 (17) & 20 (15) & 8 (7) & 42.3 & 42.3 & 42.3 & 42.3 \\
+GPT-4.1 mini & 40 (20) & 15 (12) & 10 (8) & 41.9 & 39.2 & 39.9 & 40.5 \\
+\midrule
+All models & 85 (52) & 43 (30) & 23 (17) & -- & -- & -- & -- \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\textbf{Cost of the fixtures.} Of 21,581 stable kept held out tests, M2 broke none and M1 broke 2, whose fixed seed draws data that gives NaN values; on the libraries neither broke any of 8,640 generated tests. M1 leaves run time unchanged and M2 adds 19\%. The mutation score is unchanged except for GPT~4.1 mini under M1 and M2 ($-1.4$ points), and mean coverage moves by at most 1.2 points. STRICTTEXT
+\textbf{Cost of the fixtures.} Of the 21,581 kept test functions that never failed in 200 plain runs, M1 broke 2 (their fixed seed draws data that gives NaN) and M2 broke none; on the libraries neither broke a test. M1 has no detectable effect on run time (median ratio 1.00, $p=0.22$) and M2 adds a median 14\% per file (95\% CI 10\% to 18\%, $p<0.001$), over the 557 and 553 file pairs with timings in the CI logs. The mutation score changes only for GPT-4.1 mini, by $-1.4$ points, because part of its plain score came from flaky tests: counted strictly, both fixtures raise it.
 
-\textbf{Prompt rules.} We generated 2 guard files per model and project and compare them with held out samples 1 and 2. For the Claude models the guard removed every kept flaky test (7 files to 0) at a cost of 6.5\% (Sonnet) and 12\% (Haiku) of kept tests, with the mutation score unchanged. For GPT~5.4 mini it removed none (4 files to 6), and one guard file still deletes the package from \texttt{sys.modules}. For GPT~4.1 mini, the model the rules were derived from, flaky files fell from 12 to 3, but 13 more files failed to import and its pooled mutation score fell from 41.9\% to 32.2\%.
+\textbf{Guard prompt.} We generated 2 guard-prompt files per model and project and compare them with held-out samples 1 and 2. For the Claude models it removed every kept flaky test (7 files in 5 projects to 0; 6 model and project pairs improve, none worsen, $p=0.031$; 4 to 0 on the 21 other projects) at a cost of 6.5\% (Sonnet 5.5) and 12.2\% (Haiku 5.5) of kept tests, with the mutation score unchanged or slightly higher. For GPT-5.4 mini it did not help (4 files with a kept flaky test before, 6 after). For GPT-4.1 mini, whose development files motivated the rules, flaky files fell from 12 to 3 (6 pairs improve, 1 worsens, $p=0.13$), but 13 more files failed to import and its mutation score fell from 41.9\% to 32.2\%.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figs/fig_krun.pdf}
-\caption{Of the 253 flaky held out tests (192 kept and 61 removed by the one run check), how many a check of $k$ runs would keep, measured on the recorded run sequences. Rerunning the file as written finds little; changing the order finds most.}
+\caption{Of the 253 held-out tests that pass and fail in their 200 runs (192 kept and 61 that fail the check run), how many a check of $k$ runs would keep, measured on the recorded run sequences: only file-order runs, only shuffled runs, or our alternating order.}
 \label{fig:krun}
 \end{figure}
 
-\textbf{More check runs.} Because every outcome is recorded in run order, we can measure what a check of $k$ runs would keep (Figure~\ref{fig:krun}). Rerunning the file as written helps little: after 10 runs it still keeps 153 of the 253 flaky tests. Shuffling each run keeps 63. The difference is GPT~5.4 mini's order dependent tests, which pass every file order run.
+\textbf{More check runs.} As outcomes are recorded in run order, we can measure what a check of $k$ runs would keep (Figure~\ref{fig:krun}). Rerunning the file as written helps little: after 10 runs it still keeps 153 of the 253 tests that pass and fail. Shuffling each run keeps 63 and alternating keeps 84; the gap is mostly GPT-5.4 mini's order-dependent tests, which pass every file-order run.
 
-\answer{RQ4}{RQ4ANSWER}
+\answer{RQ4}{Fixtures added after generation remove the most for the least. M1 and M2 cut the held-out files with a kept flaky test from 85 to 43 and 23, also on the 21 projects they were not derived from. They break at most 2 of 21,581 stable test functions, add a median 0\% (M1) and 14\% (M2) of run time per file, and lower the mutation score by at most 1.4 points (not at all under the strict score). M2+ and a cleaner patch add little beyond M2. A guard prompt helps the Claude models significantly, and a check of 10 runs keeps 153 of 253 tests that pass and fail if it reruns the file as written but 63 if it shuffles each run.}
 
 \section{Discussion}
 \label{sec:discussion}
-For our scenario the results suggest three changes, in order of cost. Add M1 and M2 to every generated file: they need no model call and remove most flaky files for every model on projects they were not derived from. If the check reruns, shuffle each rerun. Run the generated file inside the developer suite in shuffled orders, because interference goes both ways. Prompt rules should be checked on the model in use. A benchmark of generated test flakiness should sample many projects and compare models on projects, because a model that meets one project with module state gets many flaky files at once.
+\textbf{Recommendations.} For our scenario the results suggest three steps, in order of cost: (1) add M2, which includes M1's seeding, to every generated file; (2) if the check reruns, shuffle each rerun; (3) run the new file inside the developer suite in shuffled orders before committing it. A guard prompt should be checked on the model in use. M1 can hide a test that fails for some inputs, as the two NaN failures show and as Dutta et al.\ warn for fixed seeds~\cite{dutta2022seed}; it makes the suite reproducible, not the test correct.
+
+\textbf{Inside the developer suite.} Our main runs execute the generated file alone, but the scenario commits it next to the developer tests. For the 27 arm projects we therefore ran 416 generated files (the rest timed out) 60 times in random orders inside the test file that holds the flaky developer test and 30 times inside its whole test directory, with the file alone as a control. Of the generated tests that never flip alone, 58 flip next to the developer tests, 33 of them because of one HikLoad developer test that changes a configuration module. In the other direction, 5 developer tests in 3 projects fail exactly when a generated file runs first, and in the whole directory 20 developer tests in 4 projects fail only when a generated file is present. These projects were chosen for order dependence, so interference is likely rarer elsewhere, but it goes both ways.
+
+\textbf{Comparison with prior studies.} Gruber et al.\ (2024)~\cite{gruber2024} found EvoSuite and Pynguin tests at least as often flaky as developer tests, more often through randomness; our LLM-generated tests are flaky through randomness too, but less often than the developer tests of the same projects, and add a second pattern, editing module state. Of the flaky Python developer tests of Gruber et al.\ (2021)~\cite{gruber2021}, 59\% are order-dependent, against 44\% of ours, though our main projects were selected for flakiness that is not order-dependent. Berndt et al.~\cite{berndt2026} found that models copy flakiness from tests in the prompt; our models saw no tests. The polluter and cleaner concepts of iDFlakies and iFixFlakies carried over to generated tests; feature-based prediction did not.
 
 \section{Threats to Validity}
 \label{sec:threats}
-\textbf{Construct.} A test that would flip only after more runs or on another machine counts as stable, so all rates are lower bounds. \textbf{Internal.} The root cause of most held out tests comes from the rule, validated at kappa 0.80 against human labels on 72 earlier tests, not from a human label of each test; the forked and noreseed runs check it mechanically. M1, M2, and the guard were derived on 20 projects, so we report the 21 others separately; M2+ and the cleaner patch were written after seeing the held out results, so their effect is an upper bound. \textbf{External.} The known flaky projects are small Python 3.8 projects, 35 of 41 flipping through randomness, and none of 16 projects with a time related flaky test reproduced, so we make no claim about clock or concurrency flakiness. We used one prompt per study, default sampling, and four models at one point in time; generators that see the project's tests or repair their tests may differ. \textbf{Conclusion.} Files cluster in projects, so model comparisons use the project level sign test; file level Fisher tests are descriptive only.
+\textbf{Construct validity.} A test that would flip only after more runs, under another seeding, or on another machine counts as stable, so all rates are lower bounds; order-dependent failures show only in the 100 shuffled runs. Interference with the developer suite is measured only on the arm. Mutation scores use 2 of 8 samples and up to 40 mutants, each run once. \textbf{Internal validity.} Most root causes come from the rule, which takes the mechanism of six projects from our reading of their code and agrees with human labels at kappa 0.80 and with AI-assisted labels at 0.65, moderate agreement; the forked and noreseed runs check it mechanically. Our shuffled runs reseed generators, which plain pytest does not. M2+ and the cleaner patch were written after seeing the held-out results, so their effect is optimistic. \textbf{External validity.} The known flaky projects are small Python 3.8 projects, mostly flaky through randomness, and we targeted the files their flaky test calls, so the rates apply to such projects. None of the 16 projects that Gruber et al.\ label as time-related reproduced, so we make no claim about clock or concurrency flakiness. The projects have been public since 2021 and may be in the models' training data. The library study used other prompts and partly other models than the known flaky code study. Our four models are from one point in time; generators that see the project's tests or repair their tests may differ. \textbf{Conclusion validity.} Files cluster in projects, so intervals resample projects and comparisons use project-level sign tests.
 
 \section{Related Work}
 \label{sec:related}
-Search based generators such as Pynguin~\cite{lukasczyk2022} and LLM based ones such as CodaMosa~\cite{lemieux2023}, TestPilot~\cite{schafer2024}, and ChatTester~\cite{yuan2024} keep generated tests that pass. Gruber et al.~\cite{gruber2024} showed that EvoSuite and Pynguin tests are at least as often flaky as developer tests, more often through randomness, and that EvoSuite's flakiness suppression removes 71.7\% of them; our fixtures likewise act on the environment, not on the test. TestGen-LLM~\cite{alshahwan2024} filters with five runs but does not report what it removes. FlakeFlagger~\cite{alshammari2021} predicts flakiness from test features, which RQ3 finds weak for generated tests, and FLEX~\cite{dutta2021} repairs assertion bounds of randomized tests. Our polluter search follows iDFlakies~\cite{lam2019} and our cleaner patch iFixFlakies~\cite{shi2019} and its Python port iPFlakies~\cite{wang2022}. Flaky tests also distort mutation scores~\cite{shi2019mutation}, which our strict score accounts for.
+\textbf{Test generation.} Pynguin~\cite{lukasczyk2022} and CodaMosa~\cite{lemieux2023}, like the LLM generators of Section~\ref{sec:intro}, keep the generated tests that pass. \textbf{Flakiness of generated tests.} Gruber et al.~\cite{gruber2024} measured the flakiness of tests generated by EvoSuite and Pynguin and found that EvoSuite's flakiness suppression removes 71.7\% of them; our fixtures likewise act on the environment, not on the test. Berndt et al.~\cite{berndt2026} measured flaky LLM-generated tests for database systems, mostly from unordered collections, and Kopuncova et al.~\cite{kopuncova2026} found few in Java projects. \textbf{Detecting and classifying flaky tests.} DeFlaker~\cite{bell2018}, iDFlakies~\cite{lam2019}, and FlakeRake~\cite{rahman2024} expose flaky tests through coverage, changed orders, or timing. Zhang et al.~\cite{zhang2014} showed that real test suites depend on test order, and PolDet~\cite{gyori2015} detects tests that pollute shared state. FlakeFlagger~\cite{alshammari2021}, Parry et al.~\cite{parry2022}, and FlakyLens~\cite{rahman2025flakylens} predict or classify flaky tests from their features, which RQ3 finds weak for generated tests. \textbf{Repair and isolation.} VMVM~\cite{bell2014} isolates tests by resetting static state, as M2 does for Python modules. iFixFlakies~\cite{shi2019} and its Python port iPFlakies~\cite{wang2022} patch order-dependent victims with cleaners, FLEX~\cite{dutta2021} fixes assertion bounds of randomized tests, FlakeSync~\cite{rahman2024flakesync} repairs asynchronous waits, and FlakyFix~\cite{fatima2024} repairs flaky tests with LLMs. Flaky tests also distort mutation scores~\cite{shi2019mutation}, which our strict score accounts for.
 
 \section{Conclusion}
 \label{sec:conclusion}
-Generated tests are flaky where the code they call is nondeterministic or keeps shared state, and rarely on ordinary libraries. On 41 known flaky projects, four current models shipped flaky tests through a one run check in 2.4\% to 12.9\% of files, mostly by changing package state or by calling unseeded random code. Reading the test predicts little of it; two fixtures added after generation remove most of it at a small cost, independently of the model.
+Kept generated tests are flaky where the code they call is nondeterministic or where they change module state. On 41 known flaky projects, four current models produced kept flaky tests in 2.4\% to 12.9\% of files, fewer than the projects' own other test files. Static features of the test predict few of them; two fixtures added after generation remove most of them at a small cost, for every model.
 
-\textbf{Data and code.} Generated files, prompts, and run results (the evaluation dataset): \repo{} (\texttt{matched/}, \texttt{prompts/}, \texttt{results/}, described in \texttt{docs/DATA.md}). Scripts: \texttt{scripts/} and \texttt{.github/workflows/}; every table is recomputed by \texttt{scripts/final\_numbers.py} and the scripts it names.
-
-\textbf{Use of AI and LLMs.} LLMs are the subject of the study: Claude Sonnet 5.5, Claude Haiku 5.5, GPT~5.4 mini, and GPT~4.1 mini wrote every generated test. We used Claude Code as a coding and writing assistant to write and debug the scripts and analyses and to draft and edit this report, and we checked every number in the report against the result files. An LLM labeler and AI assisted labels served only as cross checks of the root cause rule, never as ground truth.
+{\raggedright\textbf{Data and code.} Generated files, prompts, and run results (the evaluation dataset): \repo{} (described in \texttt{docs/DATA.md}). Scripts: \texttt{scripts/} and \texttt{.github/workflows/}; \texttt{final\_numbers.py} and \texttt{review\_stats.py} recompute every table.\par}
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{refs}

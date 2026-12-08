@@ -1,0 +1,86 @@
+{
+ "project": "pybnn",
+ "install_ok": true,
+ "dev_file": "test",
+ "od_test": "test_gradient_mean",
+ "runs": 200,
+ "configs": {
+  "baseline": {
+   "runs_done": 200,
+   "gen_first_runs": 0,
+   "od_test": {
+    "pass": 91,
+    "fail": 109,
+    "error": 0
+   },
+   "dev_failing": {
+    "test.test_bohamiann.TestBohamiann::test_gradient_variance": {
+     "dev_first": 41
+    },
+    "test.test_bohamiann.TestBohamiann::test_gradient_mean": {
+     "dev_first": 109
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "test.test_bohamiann.TestBohamiann::test_gradient_mean": {
+     "pass": 91,
+     "fail": 109
+    },
+    "test.test_bohamiann.TestBohamiann::test_gradient_variance": {
+     "pass": 159,
+     "fail": 41
+    },
+    "test.test_bohamiann.TestBohamiann::test_predict": {
+     "pass": 200
+    },
+    "test.test_bohamiann.TestBohamiannSampler::test_adaptive_sghmc": {
+     "pass": 200
+    },
+    "test.test_bohamiann.TestBohamiannSampler::test_preconditioned_sgld": {
+     "pass": 200
+    },
+    "test.test_bohamiann.TestBohamiannSampler::test_sghmc": {
+     "pass": 200
+    },
+    "test.test_bohamiann.TestBohamiannSampler::test_sgld": {
+     "pass": 200
+    },
+    "test.test_dngo.TestDNGO::test_incumbent": {
+     "pass": 200
+    },
+    "test.test_dngo.TestDNGO::test_mcmc": {
+     "pass": 200
+    },
+    "test.test_dngo.TestDNGO::test_ml": {
+     "pass": 200
+    },
+    "test.test_dngo.TestDNGO::test_without_normalization": {
+     "pass": 200
+    },
+    "test.test_lcnet.TestLCNet::test_train_predict": {
+     "pass": 200
+    },
+    "test.test_mtbohamiann.TestMTBohamiann::test_train_predict": {
+     "pass": 200
+    },
+    "test.test_normalization.TestNormalization::test_zero_mean_unit_var_normalization": {
+     "pass": 200
+    },
+    "test.test_normalization.TestNormalization::test_zero_one_normalization": {
+     "pass": 200
+    },
+    "test.test_normalization.TestNormalization::test_zero_one_unit_var_unnormalization": {
+     "pass": 200
+    },
+    "test.test_normalization.TestNormalization::test_zero_one_unnormalization": {
+     "pass": 200
+    }
+   }
+  }
+ },
+ "alone": false,
+ "whole": true,
+ "alternate": true,
+ "seconds": 1273.4
+}

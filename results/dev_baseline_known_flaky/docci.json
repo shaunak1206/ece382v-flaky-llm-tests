@@ -1,0 +1,79 @@
+{
+ "project": "docci",
+ "install_ok": true,
+ "dev_file": "tests",
+ "od_test": "test_xlsx_to_file_saves_xlsx_as_file_attachment",
+ "runs": 200,
+ "configs": {
+  "baseline": {
+   "runs_done": 200,
+   "gen_first_runs": 0,
+   "od_test": {
+    "pass": 199,
+    "fail": 1,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.test_file::test_file_attachment_creation_from_base64": {
+     "dev_first": 200
+    },
+    "tests.test_xlsx::test_xlsx_to_file_saves_xlsx_as_file_attachment": {
+     "dev_first": 1
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "tests.test_file::test_file_attachment_load_sets_name_and_has_contest": {
+     "pass": 200
+    },
+    "tests.test_file::test_file_attachment_save_creates_file_on_disk": {
+     "pass": 200
+    },
+    "tests.test_file::test_file_attachment_creation_from_base64": {
+     "fail": 200
+    },
+    "tests.test_file::test_list_dir_files_for_current_dir_has_this_file": {
+     "pass": 200
+    },
+    "tests.test_xlsx::test_xlsx_to_bytes_saves_xlsx_as_valid_bytes": {
+     "pass": 200
+    },
+    "tests.test_xlsx::test_xlsx_to_file_saves_xlsx_as_file_attachment": {
+     "pass": 199,
+     "fail": 1
+    },
+    "tests.test_xlsx::test_dicts_to_xlsx": {
+     "pass": 200
+    },
+    "tests.test_xlsx::test_dicts_to_xlsx_with_custom_headers": {
+     "pass": 200
+    },
+    "tests.test_xlsx::test_xlsx_from_bytes": {
+     "pass": 200
+    },
+    "tests.test_xlsx::test_xlsx_from_file": {
+     "pass": 200
+    },
+    "tests.test_zip::test_raw_to_zip_convert_bytes_to_zip": {
+     "pass": 200
+    },
+    "tests.test_zip::test_list_zip_files_show_zip_content": {
+     "pass": 200
+    },
+    "tests.test_zip::test_list_zip_files_show_zip_content_if_zip_is_inside_of_another_zip": {
+     "pass": 200
+    },
+    "tests.test_zip::test_archive_created_by_zip_files_has_files": {
+     "pass": 200
+    },
+    "tests.test_zip::test_zipped_folder_archive_has_folder_files": {
+     "pass": 200
+    }
+   }
+  }
+ },
+ "alone": false,
+ "whole": true,
+ "alternate": true,
+ "seconds": 160.3
+}

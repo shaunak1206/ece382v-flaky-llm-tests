@@ -1,0 +1,2245 @@
+{
+ "project": "pydrobert-speech",
+ "install_ok": true,
+ "dev_file": "tests",
+ "od_test": "test_truncated_matches_full",
+ "runs": 200,
+ "configs": {
+  "baseline": {
+   "runs_done": 200,
+   "gen_first_runs": 0,
+   "od_test": {
+    "pass": 3194,
+    "fail": 6,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.test_filters::test_truncated_matches_full[11 filts-gammatone_erb]": {
+     "dev_first": 6
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "tests.test_command_line::test_compute_feats_from_kaldi_tables": {
+     "skip": 200
+    },
+    "tests.test_command_line::test_signals_to_torch_feat_dir": {
+     "skip": 200
+    },
+    "tests.test_compute::test_framewise_matches_full[empty buffer-causal-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_framewise_matches_full[empty buffer-causal-si]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_chunk_sizes_dont_matter_to_result[empty buffer-causal-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_chunk_sizes_dont_matter_to_result[empty buffer-causal-si]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_repeated_calls_generate_same_results[empty buffer-causal-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_repeated_calls_generate_same_results[empty buffer-causal-si]": {
+     "pass": 200
+    },
+    "tests.test_compute.TestFFTPACK::test_computations_same_between_numpy_scipy[empty buffer-causal-stft]": {
+     "skip": 200
+    },
+    "tests.test_compute.TestFFTPACK::test_computations_same_between_numpy_scipy[empty buffer-causal-si]": {
+     "skip": 200
+    },
+    "tests.test_compute::test_framewise_matches_full[empty buffer-centered-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_framewise_matches_full[empty buffer-centered-si]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_chunk_sizes_dont_matter_to_result[empty buffer-centered-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_chunk_sizes_dont_matter_to_result[empty buffer-centered-si]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_repeated_calls_generate_same_results[empty buffer-centered-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_repeated_calls_generate_same_results[empty buffer-centered-si]": {
+     "pass": 200
+    },
+    "tests.test_compute.TestFFTPACK::test_computations_same_between_numpy_scipy[empty buffer-centered-stft]": {
+     "skip": 200
+    },
+    "tests.test_compute.TestFFTPACK::test_computations_same_between_numpy_scipy[empty buffer-centered-si]": {
+     "skip": 200
+    },
+    "tests.test_compute::test_framewise_matches_full[length 1 buffer-centered-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_framewise_matches_full[length 1 buffer-centered-si]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_chunk_sizes_dont_matter_to_result[length 1 buffer-centered-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_chunk_sizes_dont_matter_to_result[length 1 buffer-centered-si]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_repeated_calls_generate_same_results[length 1 buffer-centered-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_repeated_calls_generate_same_results[length 1 buffer-centered-si]": {
+     "pass": 200
+    },
+    "tests.test_compute.TestFFTPACK::test_computations_same_between_numpy_scipy[length 1 buffer-centered-stft]": {
+     "skip": 200
+    },
+    "tests.test_compute.TestFFTPACK::test_computations_same_between_numpy_scipy[length 1 buffer-centered-si]": {
+     "skip": 200
+    },
+    "tests.test_compute::test_framewise_matches_full[length 1 buffer-causal-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_framewise_matches_full[length 1 buffer-causal-si]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_chunk_sizes_dont_matter_to_result[length 1 buffer-causal-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_chunk_sizes_dont_matter_to_result[length 1 buffer-causal-si]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_repeated_calls_generate_same_results[length 1 buffer-causal-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_repeated_calls_generate_same_results[length 1 buffer-causal-si]": {
+     "pass": 200
+    },
+    "tests.test_compute.TestFFTPACK::test_computations_same_between_numpy_scipy[length 1 buffer-causal-stft]": {
+     "skip": 200
+    },
+    "tests.test_compute.TestFFTPACK::test_computations_same_between_numpy_scipy[length 1 buffer-causal-si]": {
+     "skip": 200
+    },
+    "tests.test_compute::test_overlap_save_convolve_the_same[length 1 buffer]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_framewise_matches_full[medium buffer-centered-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_framewise_matches_full[medium buffer-centered-si]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_chunk_sizes_dont_matter_to_result[medium buffer-centered-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_chunk_sizes_dont_matter_to_result[medium buffer-centered-si]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_repeated_calls_generate_same_results[medium buffer-centered-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_repeated_calls_generate_same_results[medium buffer-centered-si]": {
+     "pass": 200
+    },
+    "tests.test_compute.TestFFTPACK::test_computations_same_between_numpy_scipy[medium buffer-centered-stft]": {
+     "skip": 200
+    },
+    "tests.test_compute.TestFFTPACK::test_computations_same_between_numpy_scipy[medium buffer-centered-si]": {
+     "skip": 200
+    },
+    "tests.test_compute::test_framewise_matches_full[medium buffer-causal-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_framewise_matches_full[medium buffer-causal-si]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_chunk_sizes_dont_matter_to_result[medium buffer-causal-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_chunk_sizes_dont_matter_to_result[medium buffer-causal-si]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_repeated_calls_generate_same_results[medium buffer-causal-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_repeated_calls_generate_same_results[medium buffer-causal-si]": {
+     "pass": 200
+    },
+    "tests.test_compute.TestFFTPACK::test_computations_same_between_numpy_scipy[medium buffer-causal-stft]": {
+     "skip": 200
+    },
+    "tests.test_compute.TestFFTPACK::test_computations_same_between_numpy_scipy[medium buffer-causal-si]": {
+     "skip": 200
+    },
+    "tests.test_compute::test_overlap_save_convolve_the_same[medium buffer]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_framewise_matches_full[large buffer-centered-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_framewise_matches_full[large buffer-centered-si]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_chunk_sizes_dont_matter_to_result[large buffer-centered-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_chunk_sizes_dont_matter_to_result[large buffer-centered-si]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_repeated_calls_generate_same_results[large buffer-centered-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_repeated_calls_generate_same_results[large buffer-centered-si]": {
+     "pass": 200
+    },
+    "tests.test_compute.TestFFTPACK::test_computations_same_between_numpy_scipy[large buffer-centered-stft]": {
+     "skip": 200
+    },
+    "tests.test_compute.TestFFTPACK::test_computations_same_between_numpy_scipy[large buffer-centered-si]": {
+     "skip": 200
+    },
+    "tests.test_compute::test_framewise_matches_full[large buffer-causal-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_framewise_matches_full[large buffer-causal-si]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_chunk_sizes_dont_matter_to_result[large buffer-causal-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_chunk_sizes_dont_matter_to_result[large buffer-causal-si]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_repeated_calls_generate_same_results[large buffer-causal-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_repeated_calls_generate_same_results[large buffer-causal-si]": {
+     "pass": 200
+    },
+    "tests.test_compute.TestFFTPACK::test_computations_same_between_numpy_scipy[large buffer-causal-stft]": {
+     "skip": 200
+    },
+    "tests.test_compute.TestFFTPACK::test_computations_same_between_numpy_scipy[large buffer-causal-si]": {
+     "skip": 200
+    },
+    "tests.test_compute::test_overlap_save_convolve_the_same[large buffer]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_zero_samples_generate_zero_features[centered-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_zero_samples_generate_zero_features[centered-si]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_finalize_twice_generates_no_coefficients[centered-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_finalize_twice_generates_no_coefficients[centered-si]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_started_makes_sense[centered-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_started_makes_sense[centered-si]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_overlap_save_convolve_the_same[empty buffer]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_zero_samples_generate_zero_features[causal-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_zero_samples_generate_zero_features[causal-si]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_finalize_twice_generates_no_coefficients[causal-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_finalize_twice_generates_no_coefficients[causal-si]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_started_makes_sense[causal-stft]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_started_makes_sense[causal-si]": {
+     "pass": 200
+    },
+    "tests.test_compute::test_kaldi_comp_matches_fbank_comp": {
+     "pass": 200
+    },
+    "tests.test_corpus::test_post_processor_wrapper": {
+     "skip": 200
+    },
+    "tests.test_filters::test_truncated_matches_full[1 filt-triangular_analytic]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_truncated_matches_full[1 filt-triangular]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_truncated_matches_full[1 filt-fbank_analytic]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_truncated_matches_full[1 filt-fbank]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_truncated_matches_full[1 filt-gabor_erb]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_truncated_matches_full[1 filt-gabor]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_truncated_matches_full[1 filt-gammatone_erb]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_truncated_matches_full[1 filt-gammatone]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_frequency_matches_impulse[1 filt-triangular_analytic]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_frequency_matches_impulse[1 filt-triangular]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_frequency_matches_impulse[1 filt-fbank_analytic]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_frequency_matches_impulse[1 filt-fbank]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_frequency_matches_impulse[1 filt-gabor_erb]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_frequency_matches_impulse[1 filt-gabor]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_frequency_matches_impulse[1 filt-gammatone_erb]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_frequency_matches_impulse[1 filt-gammatone]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_half_response_matches_full[1 filt-triangular_analytic]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_half_response_matches_full[1 filt-triangular]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_half_response_matches_full[1 filt-fbank_analytic]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_half_response_matches_full[1 filt-fbank]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_half_response_matches_full[1 filt-gabor_erb]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_half_response_matches_full[1 filt-gabor]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_half_response_matches_full[1 filt-gammatone_erb]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_half_response_matches_full[1 filt-gammatone]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_freq_support[1 filt-triangular_analytic]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_freq_support[1 filt-triangular]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_freq_support[1 filt-fbank_analytic]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_freq_support[1 filt-fbank]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_freq_support[1 filt-gabor_erb]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_freq_support[1 filt-gabor]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_freq_support[1 filt-gammatone_erb]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_freq_support[1 filt-gammatone]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_temp_support[1 filt-triangular_analytic]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_temp_support[1 filt-triangular]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_temp_support[1 filt-fbank_analytic]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_temp_support[1 filt-fbank]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_temp_support[1 filt-gabor_erb]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_temp_support[1 filt-gabor]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_temp_support[1 filt-gammatone_erb]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_temp_support[1 filt-gammatone]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_truncated_matches_full[11 filts-triangular_analytic]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_truncated_matches_full[11 filts-triangular]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_truncated_matches_full[11 filts-fbank_analytic]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_truncated_matches_full[11 filts-fbank]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_truncated_matches_full[11 filts-gabor_erb]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_truncated_matches_full[11 filts-gabor]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_truncated_matches_full[11 filts-gammatone_erb]": {
+     "pass": 194,
+     "fail": 6
+    },
+    "tests.test_filters::test_truncated_matches_full[11 filts-gammatone]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_frequency_matches_impulse[11 filts-triangular_analytic]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_frequency_matches_impulse[11 filts-triangular]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_frequency_matches_impulse[11 filts-fbank_analytic]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_frequency_matches_impulse[11 filts-fbank]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_frequency_matches_impulse[11 filts-gabor_erb]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_frequency_matches_impulse[11 filts-gabor]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_frequency_matches_impulse[11 filts-gammatone_erb]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_frequency_matches_impulse[11 filts-gammatone]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_half_response_matches_full[11 filts-triangular_analytic]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_half_response_matches_full[11 filts-triangular]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_half_response_matches_full[11 filts-fbank_analytic]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_half_response_matches_full[11 filts-fbank]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_half_response_matches_full[11 filts-gabor_erb]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_half_response_matches_full[11 filts-gabor]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_half_response_matches_full[11 filts-gammatone_erb]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_half_response_matches_full[11 filts-gammatone]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_freq_support[11 filts-triangular_analytic]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_freq_support[11 filts-triangular]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_freq_support[11 filts-fbank_analytic]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_freq_support[11 filts-fbank]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_freq_support[11 filts-gabor_erb]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_freq_support[11 filts-gabor]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_freq_support[11 filts-gammatone_erb]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_freq_support[11 filts-gammatone]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_temp_support[11 filts-triangular_analytic]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_temp_support[11 filts-triangular]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_temp_support[11 filts-fbank_analytic]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_temp_support[11 filts-fbank]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_temp_support[11 filts-gabor_erb]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_temp_support[11 filts-gabor]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_temp_support[11 filts-gammatone_erb]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_zero_outside_temp_support[11 filts-gammatone]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_gamma_window_peak_matches[2-0.5-10]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_gamma_window_peak_matches[2-0.5-100]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_gamma_window_peak_matches[2-0.5-1000]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_gamma_window_peak_matches[2-0.75-10]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_gamma_window_peak_matches[2-0.75-100]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_gamma_window_peak_matches[2-0.75-1000]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_gamma_window_peak_matches[2-0.9-10]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_gamma_window_peak_matches[2-0.9-100]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_gamma_window_peak_matches[2-0.9-1000]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_gamma_window_peak_matches[4-0.5-10]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_gamma_window_peak_matches[4-0.5-100]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_gamma_window_peak_matches[4-0.5-1000]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_gamma_window_peak_matches[4-0.75-10]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_gamma_window_peak_matches[4-0.75-100]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_gamma_window_peak_matches[4-0.75-1000]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_gamma_window_peak_matches[4-0.9-10]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_gamma_window_peak_matches[4-0.9-100]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_gamma_window_peak_matches[4-0.9-1000]": {
+     "pass": 200
+    },
+    "tests.test_filters::test_kaldi_filters_match_fbank_filters": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[f64-buff0-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[f64-buff0-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[f64-buff1-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[f64-buff1-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[f64-buff2-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[f64-buff2-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[f64-buff3-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[f64-buff3-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[f64-buff0-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[f64-buff0-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[f64-buff1-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[f64-buff1-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[f64-buff2-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[f64-buff2-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[f64-buff3-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[f64-buff3-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-1-0-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-1-0-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-1-0-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-1-1-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-1-1-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-1-1-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-1-2-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-1-2-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-1-2-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-1-3-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-1-3-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-1-3-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-1-4-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-1-4-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-1-4-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-2-0-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-2-0-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-2-0-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-2-1-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-2-1-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-2-1-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-2-2-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-2-2-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-2-2-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-2-3-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-2-3-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-2-3-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-2-4-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-2-4-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-2-4-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-3-0-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-3-0-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-3-0-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-3-1-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-3-1-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-3-1-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-3-2-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-3-2-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-3-2-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-3-3-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-3-3-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-3-3-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-3-4-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-3-4-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-3-4-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-4-0-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-4-0-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-4-0-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-4-1-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-4-1-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-4-1-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-4-2-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-4-2-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-4-2-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-4-3-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-4-3-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-4-3-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-4-4-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-4-4-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-4-4-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-5-0-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-5-0-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-5-0-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-5-1-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-5-1-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-5-1-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-5-2-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-5-2-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-5-2-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-5-3-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-5-3-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-5-3-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-5-4-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-5-4-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f64-5-4-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[f32-buff0-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[f32-buff0-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[f32-buff1-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[f32-buff1-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[f32-buff2-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[f32-buff2-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[f32-buff3-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[f32-buff3-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[f32-buff0-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[f32-buff0-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[f32-buff1-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[f32-buff1-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[f32-buff2-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[f32-buff2-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[f32-buff3-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[f32-buff3-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-1-0-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-1-0-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-1-0-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-1-1-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-1-1-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-1-1-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-1-2-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-1-2-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-1-2-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-1-3-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-1-3-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-1-3-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-1-4-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-1-4-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-1-4-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-2-0-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-2-0-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-2-0-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-2-1-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-2-1-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-2-1-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-2-2-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-2-2-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-2-2-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-2-3-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-2-3-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-2-3-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-2-4-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-2-4-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-2-4-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-3-0-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-3-0-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-3-0-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-3-1-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-3-1-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-3-1-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-3-2-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-3-2-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-3-2-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-3-3-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-3-3-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-3-3-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-3-4-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-3-4-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-3-4-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-4-0-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-4-0-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-4-0-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-4-1-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-4-1-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-4-1-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-4-2-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-4-2-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-4-2-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-4-3-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-4-3-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-4-3-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-4-4-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-4-4-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-4-4-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-5-0-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-5-0-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-5-0-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-5-1-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-5-1-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-5-1-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-5-2-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-5-2-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-5-2-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-5-3-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-5-3-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-5-3-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-5-4-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-5-4-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[f32-5-4-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[i32-buff0-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[i32-buff0-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[i32-buff1-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[i32-buff1-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[i32-buff2-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[i32-buff2-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[i32-buff3-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[i32-buff3-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[i32-buff0-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[i32-buff0-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[i32-buff1-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[i32-buff1-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[i32-buff2-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[i32-buff2-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[i32-buff3-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[i32-buff3-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-1-0-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-1-0-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-1-0-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-1-1-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-1-1-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-1-1-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-1-2-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-1-2-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-1-2-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-1-3-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-1-3-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-1-3-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-1-4-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-1-4-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-1-4-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-2-0-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-2-0-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-2-0-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-2-1-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-2-1-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-2-1-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-2-2-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-2-2-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-2-2-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-2-3-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-2-3-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-2-3-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-2-4-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-2-4-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-2-4-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-3-0-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-3-0-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-3-0-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-3-1-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-3-1-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-3-1-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-3-2-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-3-2-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-3-2-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-3-3-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-3-3-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-3-3-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-3-4-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-3-4-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-3-4-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-4-0-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-4-0-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-4-0-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-4-1-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-4-1-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-4-1-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-4-2-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-4-2-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-4-2-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-4-3-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-4-3-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-4-3-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-4-4-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-4-4-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-4-4-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-5-0-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-5-0-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-5-0-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-5-1-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-5-1-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-5-1-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-5-2-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-5-2-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-5-2-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-5-3-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-5-3-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-5-3-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-5-4-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-5-4-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i32-5-4-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[i16-buff0-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[i16-buff0-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[i16-buff1-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[i16-buff1-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[i16-buff2-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[i16-buff2-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[i16-buff3-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_local[i16-buff3-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[i16-buff0-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[i16-buff0-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[i16-buff1-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[i16-buff1-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[i16-buff2-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[i16-buff2-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[i16-buff3-True]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_global[i16-buff3-False]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-1-0-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-1-0-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-1-0-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-1-1-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-1-1-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-1-1-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-1-2-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-1-2-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-1-2-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-1-3-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-1-3-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-1-3-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-1-4-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-1-4-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-1-4-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-2-0-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-2-0-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-2-0-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-2-1-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-2-1-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-2-1-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-2-2-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-2-2-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-2-2-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-2-3-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-2-3-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-2-3-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-2-4-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-2-4-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-2-4-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-3-0-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-3-0-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-3-0-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-3-1-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-3-1-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-3-1-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-3-2-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-3-2-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-3-2-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-3-3-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-3-3-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-3-3-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-3-4-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-3-4-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-3-4-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-4-0-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-4-0-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-4-0-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-4-1-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-4-1-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-4-1-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-4-2-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-4-2-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-4-2-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-4-3-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-4-3-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-4-3-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-4-4-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-4-4-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-4-4-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-5-0-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-5-0-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-5-0-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-5-1-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-5-1-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-5-1-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-5-2-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-5-2-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-5-2-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-5-3-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-5-3-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-5-3-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-5-4-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-5-4-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_compare_to_kaldi[i16-5-4-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_standardize_write_read": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[0-True-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[0-True-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[0-True-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[0-True-buff3]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[0-False-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[0-False-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[0-False-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[0-False-buff3]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[1-True-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[1-True-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[1-True-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[1-True-buff3]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[1-False-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[1-False-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[1-False-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[1-False-buff3]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[2-True-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[2-True-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[2-True-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[2-True-buff3]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[2-False-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[2-False-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[2-False-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[2-False-buff3]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[3-True-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[3-True-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[3-True-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[3-True-buff3]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[3-False-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[3-False-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[3-False-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[3-False-buff3]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[4-True-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[4-True-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[4-True-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[4-True-buff3]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[4-False-buff0]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[4-False-buff1]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[4-False-buff2]": {
+     "pass": 200
+    },
+    "tests.test_post::test_delta_shapes[4-False-buff3]": {
+     "pass": 200
+    },
+    "tests.test_scales::test_scales_invertible[linear]": {
+     "pass": 200
+    },
+    "tests.test_scales::test_scales_invertible[octave]": {
+     "pass": 200
+    },
+    "tests.test_scales::test_scales_invertible[mel]": {
+     "pass": 200
+    },
+    "tests.test_scales::test_scales_invertible[bark]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-copy-l1-0]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-copy-l1-1]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-copy-l1-100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-copy-l1--100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-copy-l2-0]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-copy-l2-1]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-copy-l2-100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-copy-l2--100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-copy-l51-0]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-copy-l51-1]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-copy-l51-100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-copy-l51--100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-copy-l1000-0]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-copy-l1000-1]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-copy-l1000-100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-copy-l1000--100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-keep-l1-0]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-keep-l1-1]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-keep-l1-100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-keep-l1--100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-keep-l2-0]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-keep-l2-1]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-keep-l2-100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-keep-l2--100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-keep-l51-0]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-keep-l51-1]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-keep-l51-100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-keep-l51--100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-keep-l1000-0]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-keep-l1000-1]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-keep-l1000-100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[at-keep-l1000--100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-copy-l1-0]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-copy-l1-1]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-copy-l1-100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-copy-l1--100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-copy-l2-0]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-copy-l2-1]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-copy-l2-100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-copy-l2--100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-copy-l51-0]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-copy-l51-1]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-copy-l51-100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-copy-l51--100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-copy-l1000-0]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-copy-l1000-1]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-copy-l1000-100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-copy-l1000--100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-keep-l1-0]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-keep-l1-1]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-keep-l1-100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-keep-l1--100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-keep-l2-0]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-keep-l2-1]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-keep-l2-100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-keep-l2--100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-keep-l51-0]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-keep-l51-1]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-keep-l51-100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-keep-l51--100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-keep-l1000-0]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-keep-l1000-1]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-keep-l1000-100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[after-keep-l1000--100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-copy-l1-0]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-copy-l1-1]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-copy-l1-100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-copy-l1--100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-copy-l2-0]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-copy-l2-1]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-copy-l2-100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-copy-l2--100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-copy-l51-0]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-copy-l51-1]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-copy-l51-100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-copy-l51--100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-copy-l1000-0]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-copy-l1000-1]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-copy-l1000-100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-copy-l1000--100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-keep-l1-0]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-keep-l1-1]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-keep-l1-100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-keep-l1--100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-keep-l2-0]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-keep-l2-1]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-keep-l2-100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-keep-l2--100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-keep-l51-0]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-keep-l51-1]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-keep-l51-100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-keep-l51--100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-keep-l1000-0]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-keep-l1000-1]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-keep-l1000-100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_circshift_fourier[before-keep-l1000--100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_gauss_quant[True-0.1-0]": {
+     "skip": 200
+    },
+    "tests.test_util::test_gauss_quant[True-0.1--1]": {
+     "skip": 200
+    },
+    "tests.test_util::test_gauss_quant[True-0.1-100]": {
+     "skip": 200
+    },
+    "tests.test_util::test_gauss_quant[True-1-0]": {
+     "skip": 200
+    },
+    "tests.test_util::test_gauss_quant[True-1--1]": {
+     "skip": 200
+    },
+    "tests.test_util::test_gauss_quant[True-1-100]": {
+     "skip": 200
+    },
+    "tests.test_util::test_gauss_quant[True-10-0]": {
+     "skip": 200
+    },
+    "tests.test_util::test_gauss_quant[True-10--1]": {
+     "skip": 200
+    },
+    "tests.test_util::test_gauss_quant[True-10-100]": {
+     "skip": 200
+    },
+    "tests.test_util::test_gauss_quant[False-0.1-0]": {
+     "pass": 200
+    },
+    "tests.test_util::test_gauss_quant[False-0.1--1]": {
+     "pass": 200
+    },
+    "tests.test_util::test_gauss_quant[False-0.1-100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_gauss_quant[False-1-0]": {
+     "pass": 200
+    },
+    "tests.test_util::test_gauss_quant[False-1--1]": {
+     "pass": 200
+    },
+    "tests.test_util::test_gauss_quant[False-1-100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_gauss_quant[False-10-0]": {
+     "pass": 200
+    },
+    "tests.test_util::test_gauss_quant[False-10--1]": {
+     "pass": 200
+    },
+    "tests.test_util::test_gauss_quant[False-10-100]": {
+     "pass": 200
+    },
+    "tests.test_util::test_read_kaldi[True]": {
+     "skip": 200
+    },
+    "tests.test_util::test_read_kaldi[False]": {
+     "skip": 200
+    },
+    "tests.test_util::test_read_wave[2-mono-True]": {
+     "skip": 200
+    },
+    "tests.test_util::test_read_wave[2-mono-False]": {
+     "pass": 200
+    },
+    "tests.test_util::test_read_wave[2-stereo-True]": {
+     "skip": 200
+    },
+    "tests.test_util::test_read_wave[2-stereo-False]": {
+     "pass": 200
+    },
+    "tests.test_util::test_read_wave[4-mono-True]": {
+     "skip": 200
+    },
+    "tests.test_util::test_read_wave[4-mono-False]": {
+     "pass": 200
+    },
+    "tests.test_util::test_read_wave[4-stereo-True]": {
+     "skip": 200
+    },
+    "tests.test_util::test_read_wave[4-stereo-False]": {
+     "pass": 200
+    },
+    "tests.test_util::test_read_sphere[123_1pcbe]": {
+     "pass": 200
+    },
+    "tests.test_util::test_read_sphere[123_1pcle]": {
+     "pass": 200
+    },
+    "tests.test_util::test_read_sphere[123_1ulaw]": {
+     "pass": 200
+    },
+    "tests.test_util::test_read_sphere[123_2alaw]": {
+     "pass": 200
+    },
+    "tests.test_util::test_read_sphere[123_2pcbe]": {
+     "pass": 200
+    },
+    "tests.test_util::test_read_sphere[123_2pcle]": {
+     "pass": 200
+    },
+    "tests.test_util::test_read_sphere[123_2ulaw]": {
+     "pass": 200
+    },
+    "tests.test_util::test_read_sphere_corpus[WSJ_DIR-.wv1]": {
+     "skip": 200
+    },
+    "tests.test_util::test_read_sphere_corpus[TIMIT_DIR-.sph]": {
+     "skip": 200
+    },
+    "tests.test_util::test_read_hdf5[True]": {
+     "skip": 200
+    },
+    "tests.test_util::test_read_hdf5[False]": {
+     "skip": 200
+    },
+    "tests.test_util::test_read_torch": {
+     "skip": 200
+    },
+    "tests.test_util::test_read_numpy_binary[fix-picklable]": {
+     "pass": 200
+    },
+    "tests.test_util::test_read_numpy_binary[fix-notpicklable]": {
+     "pass": 200
+    },
+    "tests.test_util::test_read_numpy_binary[nofix-picklable]": {
+     "pass": 200
+    },
+    "tests.test_util::test_read_numpy_binary[nofix-notpicklable]": {
+     "pass": 200
+    },
+    "tests.test_util::test_read_numpy_archive[withkey-compressed]": {
+     "pass": 200
+    },
+    "tests.test_util::test_read_numpy_archive[withkey-uncompressed]": {
+     "pass": 200
+    },
+    "tests.test_util::test_read_numpy_archive[withoutkey-compressed]": {
+     "pass": 200
+    },
+    "tests.test_util::test_read_numpy_archive[withoutkey-uncompressed]": {
+     "pass": 200
+    },
+    "tests.test_util::test_read_numpy_fromfile[True]": {
+     "pass": 200
+    },
+    "tests.test_util::test_read_numpy_fromfile[False]": {
+     "pass": 200
+    }
+   }
+  }
+ },
+ "alone": false,
+ "whole": true,
+ "alternate": true,
+ "seconds": 1450.2
+}

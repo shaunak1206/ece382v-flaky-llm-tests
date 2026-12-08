@@ -1,0 +1,49 @@
+{
+ "project": "kindle-maker",
+ "install_ok": true,
+ "dev_file": "tests",
+ "od_test": "test_ebook_save",
+ "runs": 200,
+ "configs": {
+  "baseline": {
+   "runs_done": 200,
+   "gen_first_runs": 0,
+   "od_test": {
+    "pass": 153,
+    "fail": 47,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.test_ebook::test_ebook_save": {
+     "dev_first": 47
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "tests.test_ebook::test_templates_exist": {
+     "pass": 200
+    },
+    "tests.test_ebook::test_render_toc_ncx": {
+     "pass": 200
+    },
+    "tests.test_ebook::test_render_toc_html": {
+     "pass": 200
+    },
+    "tests.test_ebook::test_render_opf": {
+     "pass": 200
+    },
+    "tests.test_ebook::test_ebook_save": {
+     "pass": 153,
+     "fail": 47
+    },
+    "tests.test_make_ebook::test_make_ebook": {
+     "pass": 200
+    }
+   }
+  }
+ },
+ "alone": false,
+ "whole": true,
+ "alternate": true,
+ "seconds": 267.8
+}

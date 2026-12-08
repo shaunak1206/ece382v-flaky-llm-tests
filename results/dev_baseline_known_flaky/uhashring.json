@@ -1,0 +1,94 @@
+{
+ "project": "uhashring",
+ "install_ok": true,
+ "dev_file": "tests",
+ "od_test": "test_distribution",
+ "runs": 200,
+ "configs": {
+  "baseline": {
+   "runs_done": 200,
+   "gen_first_runs": 0,
+   "od_test": {
+    "pass": 196,
+    "fail": 4,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.test_monkey::test_patch_memcache": {
+     "dev_first": 200
+    },
+    "tests.test_distribution::test_distribution": {
+     "dev_first": 4
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "tests.test_distribution::test_distribution": {
+     "pass": 196,
+     "fail": 4
+    },
+    "tests.test_implementation::test_ring_size": {
+     "pass": 200
+    },
+    "tests.test_implementation::test_consistency": {
+     "pass": 200
+    },
+    "tests.test_implementation::test_aliases": {
+     "pass": 200
+    },
+    "tests.test_implementation::test_ketama_ring_hashi": {
+     "pass": 200
+    },
+    "tests.test_implementation::test_faster_ring_hashi": {
+     "pass": 200
+    },
+    "tests.test_implementation::test_range": {
+     "skip": 200
+    },
+    "tests.test_implementation::test_conf": {
+     "pass": 200
+    },
+    "tests.test_implementation::test_empty_ring": {
+     "pass": 200
+    },
+    "tests.test_implementation::test_methods_return_types": {
+     "pass": 200
+    },
+    "tests.test_implementation::test_print_without_error": {
+     "pass": 200
+    },
+    "tests.test_implementation::test_with_non_str_objects": {
+     "pass": 200
+    },
+    "tests.test_implementation::test_weight_fn": {
+     "pass": 200
+    },
+    "tests.test_implementation::test_ring_growth_ketama": {
+     "pass": 200
+    },
+    "tests.test_implementation::test_ring_growth_meta": {
+     "pass": 200
+    },
+    "tests.test_implementation::test_ketama_ring_shrink_collision": {
+     "pass": 200
+    },
+    "tests.test_implementation::test_hash_fn": {
+     "pass": 200
+    },
+    "tests.test_ketama_compatibility::test_ketama_hashi": {
+     "pass": 200
+    },
+    "tests.test_ketama_compatibility::test_ketama_compatibility": {
+     "pass": 200
+    },
+    "tests.test_monkey::test_patch_memcache": {
+     "fail": 200
+    }
+   }
+  }
+ },
+ "alone": false,
+ "whole": true,
+ "alternate": true,
+ "seconds": 45.4
+}

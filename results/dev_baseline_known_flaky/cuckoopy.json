@@ -1,0 +1,85 @@
+{
+ "project": "cuckoopy",
+ "install_ok": true,
+ "dev_file": "tests",
+ "od_test": "test_insert_filter_full",
+ "runs": 200,
+ "configs": {
+  "baseline": {
+   "runs_done": 200,
+   "gen_first_runs": 0,
+   "od_test": {
+    "pass": 147,
+    "fail": 53,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.test_cuckoofilter::test_insert_filter_full": {
+     "dev_first": 53
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "tests.test_bucket::test_insert": {
+     "pass": 200
+    },
+    "tests.test_bucket::test_insert_bucket_full": {
+     "pass": 200
+    },
+    "tests.test_bucket::test_bucket_full": {
+     "pass": 200
+    },
+    "tests.test_bucket::test_bucket_delete": {
+     "pass": 200
+    },
+    "tests.test_bucket::test_bucket_delete_non_existent_value": {
+     "pass": 200
+    },
+    "tests.test_bucket::test_bucket_contains": {
+     "pass": 200
+    },
+    "tests.test_bucket::test_swap": {
+     "pass": 200
+    },
+    "tests.test_cuckoofilter::test_insert": {
+     "pass": 200
+    },
+    "tests.test_cuckoofilter::test_insert_alternate_location": {
+     "pass": 200
+    },
+    "tests.test_cuckoofilter::test_insert_filter_full": {
+     "pass": 147,
+     "fail": 53
+    },
+    "tests.test_cuckoofilter::test_insert_large_number_of_values": {
+     "skip": 200
+    },
+    "tests.test_cuckoofilter::test_delete": {
+     "pass": 200
+    },
+    "tests.test_cuckoofilter::test_delete_non_existent_value": {
+     "pass": 200
+    },
+    "tests.test_cuckoofilter::test_delete_large_number_of_values": {
+     "skip": 200
+    },
+    "tests.test_cuckoofilter::test_size": {
+     "pass": 200
+    },
+    "tests.test_cuckoofilter::test_contains": {
+     "pass": 200
+    },
+    "tests.test_cuckoofilter::test_contains_large_number_of_values": {
+     "skip": 200
+    },
+    "tests.test_cuckoofilter::test_contains_non_existent_value": {
+     "pass": 200
+    }
+   }
+  }
+ },
+ "alone": false,
+ "whole": true,
+ "alternate": true,
+ "seconds": 50.2
+}

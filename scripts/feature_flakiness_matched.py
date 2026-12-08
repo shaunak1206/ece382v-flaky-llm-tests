@@ -13,8 +13,11 @@ helper that hides a feature behind another function is missed. Seeding counts as
 module at top level, calls a seed function.
 
   python scripts/feature_flakiness_matched.py
+  python scripts/feature_flakiness_matched.py --heldout   # final report: the 1,281 held out files only, with the
+                                                          # recall and precision of flagging a file by each feature
+                                                          # and Fisher's exact test against the files without it
 """
-import ast, collections, glob, json, math, os, re
+import ast, collections, glob, json, math, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIRS = ("matched", "matched_guard", "matched_guard3", "matched_mitig", "matched_heldout", "matched_guard3cl",
@@ -78,6 +81,11 @@ def wilson(k, n, z=1.96):
     return [round(100 * max(0, c - h), 1), round(100 * min(1, c + h), 1)]
 
 
+HELDOUT = "--heldout" in sys.argv
+if HELDOUT:
+    DIRS = ("matched_heldout",)
+
+
 def main():
     use = collections.Counter(); flaky = collections.Counter(); total = flaky_total = 0
     s_use = collections.Counter(); s_flaky = collections.Counter(); s_total = s_flaky_total = 0; none_flaky = 0
@@ -88,6 +96,7 @@ def main():
             j = json.load(open(path)); p = j["project"]
             for sid, s in j["suites"].items():
                 if s.get("prompt", "").endswith(("seed", "iso")) or (p, sid) in per_suite_seen: continue
+                if HELDOUT and s.get("prompt") != "heldout": continue
                 per_suite_seen.add((p, sid))
                 f = f"{ROOT}/matched/{p}/{sid}/test_gen.py"
                 if not os.path.exists(f) or all(t.startswith("::") for t in s["tests"]): continue
@@ -132,7 +141,16 @@ def main():
                               "suite_flaky_rate_ci": wilson(s_flaky[x], s_use[x]),
                               "projects_with_flaky": sorted(s_proj[x]),
                               "suite_flaky_rate_without": round(100 * (s_flaky_total - s_flaky[x]) / (s_total - s_use[x]), 1)}
-    json.dump(out, open(f"{ROOT}/results/feature_flakiness_matched.json", "w"), indent=1)
+    if HELDOUT:
+        from scipy.stats import fisher_exact
+        for x, v in out["features"].items():
+            a, n = v["suites_use_flaky"], v["suites_use"]
+            b, m = s_flaky_total - a, s_total - n
+            v["recall"] = round(100 * a / s_flaky_total, 1) if s_flaky_total else None
+            v["precision"] = v["suite_flaky_rate"]
+            v["fisher_p"] = float(fisher_exact([[a, n - a], [b, m - b]]).pvalue) if n and m else None
+    name = "feature_flakiness_heldout.json" if HELDOUT else "feature_flakiness_matched.json"
+    json.dump(out, open(f"{ROOT}/results/{name}", "w"), indent=1)
     print(total, "kept functions,", flaky_total, "flaky,", none_flaky, "flaky with no feature;", s_total, "suites,", s_flaky_total, "with a kept flaky test")
     for x, v in out["features"].items():
         print(f'{v["label"]:45s} use {v["use"]:6d} ({v["share"]:5.1f}%) flaky {v["flaky"]:3d} rate {v["flaky_rate"]}%  without {v["flaky_rate_without"]}% | suites {v["suites_use"]} flaky {v["suites_use_flaky"]} ({v["suite_flaky_rate"]}% vs {v["suite_flaky_rate_without"]}%)')

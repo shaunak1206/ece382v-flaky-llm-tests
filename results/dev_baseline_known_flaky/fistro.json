@@ -1,0 +1,55 @@
+{
+ "project": "fistro",
+ "install_ok": true,
+ "dev_file": "tests",
+ "od_test": "test_simple",
+ "runs": 200,
+ "configs": {
+  "baseline": {
+   "runs_done": 200,
+   "gen_first_runs": 0,
+   "od_test": {
+    "pass": 197,
+    "fail": 3,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.test_fistro::test_simple": {
+     "dev_first": 3
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "tests.test_fistro::test_version": {
+     "pass": 200
+    },
+    "tests.test_fistro::test_simple": {
+     "pass": 197,
+     "fail": 3
+    },
+    "tests.test_fistro::test_not_supported_type": {
+     "pass": 200
+    },
+    "tests.test_fistro::test_complete_override_generators": {
+     "pass": 200
+    },
+    "tests.test_fistro::test_partial_override_generator": {
+     "pass": 200
+    },
+    "tests.test_fistro::test_is_dataclass": {
+     "pass": 200
+    },
+    "tests.test_fistro::test_as_dict": {
+     "pass": 200
+    },
+    "tests.test_fistro::test_as_json": {
+     "pass": 200
+    }
+   }
+  }
+ },
+ "alone": false,
+ "whole": true,
+ "alternate": true,
+ "seconds": 39.6
+}

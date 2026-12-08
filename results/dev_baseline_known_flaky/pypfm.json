@@ -1,0 +1,43 @@
+{
+ "project": "pypfm",
+ "install_ok": true,
+ "dev_file": "tests",
+ "od_test": "test_save_and_load_with_compression",
+ "runs": 200,
+ "configs": {
+  "baseline": {
+   "runs_done": 200,
+   "gen_first_runs": 0,
+   "od_test": {
+    "pass": 195,
+    "fail": 5,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.test_pfm::test_save_and_load_with_compression": {
+     "dev_first": 5
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "tests.test_pfm::test_save_and_load": {
+     "pass": 200
+    },
+    "tests.test_pfm::test_save_and_load_no_size": {
+     "pass": 200
+    },
+    "tests.test_pfm::test_save_and_load_with_compression": {
+     "pass": 195,
+     "fail": 5
+    },
+    "tests.test_pfm::test_clean": {
+     "pass": 200
+    }
+   }
+  }
+ },
+ "alone": false,
+ "whole": true,
+ "alternate": true,
+ "seconds": 74.5
+}

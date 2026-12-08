@@ -1,0 +1,163 @@
+{
+ "project": "words-to-regular-expression",
+ "install_ok": true,
+ "dev_file": "tests/unit",
+ "od_test": "test_generates_correct_regexp_from_iterable_of_strings",
+ "runs": 200,
+ "configs": {
+  "baseline": {
+   "runs_done": 200,
+   "gen_first_runs": 0,
+   "od_test": {
+    "pass": 11,
+    "fail": 189,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.unit.test_formatters.PythonFormatterTest::test_it_generates_regexp_that_can_match_input_strings": {
+     "dev_first": 200
+    },
+    "tests.unit.prefix_tree.test_tree.PrefixTreeTest::test_accepts_individual_strings": {
+     "dev_first": 139
+    },
+    "tests.unit.prefix_tree.test_tree.PrefixTreeTest::test_can_be_instantiated_with_initial_iterable_of_strings": {
+     "dev_first": 199
+    },
+    "tests.unit.prefix_tree.test_tree.PrefixTreeTest::test_accepts_iterable_of_strings": {
+     "dev_first": 137
+    },
+    "tests.unit.test_utils.IterableToRegexp::test_generates_correct_regexp_from_iterable_of_strings": {
+     "dev_first": 189
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "tests.unit.test_command_line_w2re.Main::test_it_accepts_valid_formatters": {
+     "pass": 200
+    },
+    "tests.unit.test_command_line_w2re.Main::test_it_can_print_help": {
+     "pass": 200
+    },
+    "tests.unit.test_command_line_w2re.Main::test_it_opens_custom_file": {
+     "pass": 200
+    },
+    "tests.unit.test_command_line_w2re.Main::test_it_prints_out_version": {
+     "pass": 200
+    },
+    "tests.unit.test_command_line_w2re.Main::test_it_refuses_unknown_formatters": {
+     "pass": 200
+    },
+    "tests.unit.test_command_line_w2re.Main::test_it_uses_python_formatter_by_default": {
+     "pass": 200
+    },
+    "tests.unit.test_command_line_w2re.Main::test_it_uses_stdin_as_input_by_default": {
+     "pass": 200
+    },
+    "tests.unit.test_command_line_w2re.MainIntegration::test_it_converts_stream_to_regular_expression": {
+     "pass": 200
+    },
+    "tests.unit.test_formatters.BaseFormatterTestCase::test_it_abstracts_wrap_regexp": {
+     "pass": 200
+    },
+    "tests.unit.test_formatters.BaseFormatterTestCase::test_it_asserts_code": {
+     "pass": 200
+    },
+    "tests.unit.test_formatters.BaseFormatterTestCase::test_it_asserts_description": {
+     "pass": 200
+    },
+    "tests.unit.test_formatters.OtherFormattersTestCase::test_formatters_are_listed": {
+     "pass": 200
+    },
+    "tests.unit.test_formatters.OtherFormattersTestCase::test_it_has_code": {
+     "pass": 200
+    },
+    "tests.unit.test_formatters.OtherFormattersTestCase::test_it_has_description": {
+     "pass": 200
+    },
+    "tests.unit.test_formatters.PythonFormatterTest::test_it_generates_regexp_that_can_match_empty_input": {
+     "pass": 200
+    },
+    "tests.unit.test_formatters.PythonFormatterTest::test_it_generates_regexp_that_can_match_input_strings": {
+     "fail": 200
+    },
+    "tests.unit.test_formatters.PythonFormatterTest::test_it_generates_regexps_that_can_match_special_characters": {
+     "pass": 200
+    },
+    "tests.unit.test_formatters.PythonWordMatchingFormatterTest::test_it_generates_regexp_that_can_match_empty_input": {
+     "pass": 200
+    },
+    "tests.unit.test_formatters.PythonWordMatchingFormatterTest::test_it_generates_regexp_that_can_match_input_words": {
+     "pass": 200
+    },
+    "tests.unit.test_setup.BuildProcess::test_it_builds_sources": {
+     "pass": 200
+    },
+    "tests.unit.test_setup.BuildProcess::test_it_creates_tar_file": {
+     "pass": 200
+    },
+    "tests.unit.test_setup.BuildProcess::test_it_creates_whl_file": {
+     "pass": 200
+    },
+    "tests.unit.test_utils.IterableToRegexp::test_generates_correct_regexp_from_iterable_of_strings": {
+     "pass": 11,
+     "fail": 189
+    },
+    "tests.unit.test_utils.IterableToRegexp::test_it_defaults_to_python_formatter": {
+     "pass": 200
+    },
+    "tests.unit.test_utils.IterableToRegexp::test_it_ignores_empty_strings": {
+     "pass": 200
+    },
+    "tests.unit.prefix_tree.test_letter_range_utils.CollapseLettersIntoRangesTest::test_hyphen_is_first": {
+     "pass": 200
+    },
+    "tests.unit.prefix_tree.test_letter_range_utils.CollapseLettersIntoRangesTest::test_no_range_is_not_collapsed_and_sorted": {
+     "pass": 200
+    },
+    "tests.unit.prefix_tree.test_letter_range_utils.CollapseLettersIntoRangesTest::test_one_letter_is_not_collapsed": {
+     "pass": 200
+    },
+    "tests.unit.prefix_tree.test_letter_range_utils.CollapseLettersIntoRangesTest::test_special_characters_are_escaped": {
+     "pass": 200
+    },
+    "tests.unit.prefix_tree.test_letter_range_utils.CollapseLettersIntoRangesTest::test_three_consecutive_are_collapsed": {
+     "pass": 200
+    },
+    "tests.unit.prefix_tree.test_letter_range_utils.CollapseLettersIntoRangesTest::test_three_consecutive_non_alphanumeric_are_not_collapsed": {
+     "pass": 200
+    },
+    "tests.unit.prefix_tree.test_letter_range_utils.CollapseLettersIntoRangesTest::test_two_consecutive_are_not_collapsed": {
+     "pass": 200
+    },
+    "tests.unit.prefix_tree.test_letter_range_utils.CollapseLettersIntoRangesTest::test_unfinished_alnum_ranges": {
+     "pass": 200
+    },
+    "tests.unit.prefix_tree.test_primitives.Compress::test_compresses_strings_correctly": {
+     "pass": 200
+    },
+    "tests.unit.prefix_tree.test_tree.PrefixTreeTest::test_accepts_individual_strings": {
+     "pass": 61,
+     "fail": 139
+    },
+    "tests.unit.prefix_tree.test_tree.PrefixTreeTest::test_accepts_iterable_of_strings": {
+     "pass": 63,
+     "fail": 137
+    },
+    "tests.unit.prefix_tree.test_tree.PrefixTreeTest::test_can_be_instantiated_with_initial_iterable_of_strings": {
+     "pass": 1,
+     "fail": 199
+    },
+    "tests.unit.prefix_tree.test_tree.PrefixTreeTest::test_correctly_encodes_strings_with_special_characters": {
+     "pass": 200
+    },
+    "tests.unit.prefix_tree.test_tree.PrefixTreeTest::test_it_ignores_empty_strings": {
+     "pass": 200
+    }
+   }
+  }
+ },
+ "alone": false,
+ "whole": true,
+ "alternate": true,
+ "seconds": 727.2
+}

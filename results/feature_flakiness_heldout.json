@@ -1,0 +1,267 @@
+{
+ "kept_functions": 20556,
+ "flaky_functions": 181,
+ "flaky_functions_with_no_feature": 147,
+ "suites": 1281,
+ "suites_with_flaky": 85,
+ "features": {
+  "random": {
+   "label": "Calls a random generator",
+   "use": 1641,
+   "share": 8.0,
+   "flaky": 7,
+   "flaky_rate": 0.43,
+   "without": 18915,
+   "flaky_without": 174,
+   "flaky_rate_without": 0.92,
+   "suites_use": 313,
+   "suites_use_flaky": 13,
+   "suite_flaky_rate": 4.2,
+   "suite_flaky_rate_ci": [
+    2.4,
+    7.0
+   ],
+   "projects_with_flaky": [
+    "fistro",
+    "pelicun",
+    "pylabeledrf",
+    "scikit-procrustes",
+    "setigen",
+    "spreading_dye_sampler",
+    "torch-layer-normalization"
+   ],
+   "suite_flaky_rate_without": 7.4,
+   "recall": 15.3,
+   "precision": 4.2,
+   "fisher_p": 0.04924518228196918
+  },
+  "random_unseeded": {
+   "label": "without a seed in the test or module",
+   "use": 422,
+   "share": 2.1,
+   "flaky": 7,
+   "flaky_rate": 1.66,
+   "without": 20134,
+   "flaky_without": 174,
+   "flaky_rate_without": 0.86,
+   "suites_use": 125,
+   "suites_use_flaky": 7,
+   "suite_flaky_rate": 5.6,
+   "suite_flaky_rate_ci": [
+    2.7,
+    11.1
+   ],
+   "projects_with_flaky": [
+    "pelicun",
+    "setigen",
+    "torch-layer-normalization"
+   ],
+   "suite_flaky_rate_without": 6.7,
+   "recall": 8.2,
+   "precision": 5.6,
+   "fisher_p": 0.8493578667673425
+  },
+  "clock": {
+   "label": "Reads the real clock",
+   "use": 2,
+   "share": 0.0,
+   "flaky": 0,
+   "flaky_rate": 0.0,
+   "without": 20554,
+   "flaky_without": 181,
+   "flaky_rate_without": 0.88,
+   "suites_use": 8,
+   "suites_use_flaky": 0,
+   "suite_flaky_rate": 0.0,
+   "suite_flaky_rate_ci": [
+    0,
+    32.4
+   ],
+   "projects_with_flaky": [],
+   "suite_flaky_rate_without": 6.7,
+   "recall": 0.0,
+   "precision": 0.0,
+   "fisher_p": 1.0
+  },
+  "sleep": {
+   "label": "Sleeps for real",
+   "use": 9,
+   "share": 0.0,
+   "flaky": 0,
+   "flaky_rate": 0.0,
+   "without": 20547,
+   "flaky_without": 181,
+   "flaky_rate_without": 0.88,
+   "suites_use": 12,
+   "suites_use_flaky": 1,
+   "suite_flaky_rate": 8.3,
+   "suite_flaky_rate_ci": [
+    1.5,
+    35.4
+   ],
+   "projects_with_flaky": [
+    "python-timemarker"
+   ],
+   "suite_flaky_rate_without": 6.6,
+   "recall": 1.2,
+   "precision": 8.3,
+   "fisher_p": 0.562896364454832
+  },
+  "concurrency": {
+   "label": "Threads, processes, or asyncio",
+   "use": 1,
+   "share": 0.0,
+   "flaky": 0,
+   "flaky_rate": 0.0,
+   "without": 20555,
+   "flaky_without": 181,
+   "flaky_rate_without": 0.88,
+   "suites_use": 5,
+   "suites_use_flaky": 0,
+   "suite_flaky_rate": 0.0,
+   "suite_flaky_rate_ci": [
+    0,
+    43.4
+   ],
+   "projects_with_flaky": [],
+   "suite_flaky_rate_without": 6.7,
+   "recall": 0.0,
+   "precision": 0.0,
+   "fisher_p": 1.0
+  },
+  "module_state": {
+   "label": "Reloads a module or edits sys.modules",
+   "use": 135,
+   "share": 0.7,
+   "flaky": 9,
+   "flaky_rate": 6.67,
+   "without": 20421,
+   "flaky_without": 172,
+   "flaky_rate_without": 0.84,
+   "suites_use": 70,
+   "suites_use_flaky": 17,
+   "suite_flaky_rate": 24.3,
+   "suite_flaky_rate_ci": [
+    15.8,
+    35.5
+   ],
+   "projects_with_flaky": [
+    "event-bus",
+    "jmcm",
+    "pypfm",
+    "python-timemarker",
+    "torch-embed-sim",
+    "torch-gpt-2",
+    "uhashring"
+   ],
+   "suite_flaky_rate_without": 5.6,
+   "recall": 20.0,
+   "precision": 24.3,
+   "fisher_p": 8.936542621355096e-07
+  },
+  "filesystem": {
+   "label": "Writes files outside tmp_path",
+   "use": 14,
+   "share": 0.1,
+   "flaky": 0,
+   "flaky_rate": 0.0,
+   "without": 20542,
+   "flaky_without": 181,
+   "flaky_rate_without": 0.88,
+   "suites_use": 15,
+   "suites_use_flaky": 0,
+   "suite_flaky_rate": 0.0,
+   "suite_flaky_rate_ci": [
+    0,
+    20.4
+   ],
+   "projects_with_flaky": [],
+   "suite_flaky_rate_without": 6.7,
+   "recall": 0.0,
+   "precision": 0.0,
+   "fisher_p": 0.6171104090885839
+  },
+  "hash_or_id": {
+   "label": "Calls hash() or id()",
+   "use": 39,
+   "share": 0.2,
+   "flaky": 4,
+   "flaky_rate": 10.26,
+   "without": 20517,
+   "flaky_without": 177,
+   "flaky_rate_without": 0.86,
+   "suites_use": 39,
+   "suites_use_flaky": 8,
+   "suite_flaky_rate": 20.5,
+   "suite_flaky_rate_ci": [
+    10.8,
+    35.5
+   ],
+   "projects_with_flaky": [
+    "kevinarpe-rambutan3",
+    "pylabeledrf",
+    "torch-embed-sim"
+   ],
+   "suite_flaky_rate_without": 6.2,
+   "recall": 9.4,
+   "precision": 20.5,
+   "fisher_p": 0.003041560869457065
+  },
+  "monkeypatch": {
+   "label": "Uses monkeypatch or mock.patch",
+   "use": 1528,
+   "share": 7.4,
+   "flaky": 17,
+   "flaky_rate": 1.11,
+   "without": 19028,
+   "flaky_without": 164,
+   "flaky_rate_without": 0.86,
+   "suites_use": 433,
+   "suites_use_flaky": 41,
+   "suite_flaky_rate": 9.5,
+   "suite_flaky_rate_ci": [
+    7.1,
+    12.6
+   ],
+   "projects_with_flaky": [
+    "cuckoopy",
+    "data-partitioner",
+    "docci",
+    "event-bus",
+    "fistro",
+    "jmcm",
+    "kevinarpe-rambutan3",
+    "kindle-maker",
+    "pelicun",
+    "pylabeledrf",
+    "python-timemarker",
+    "spreading_dye_sampler",
+    "torch-embed-sim",
+    "torch-gpt-2"
+   ],
+   "suite_flaky_rate_without": 5.2,
+   "recall": 48.2,
+   "precision": 9.5,
+   "fisher_p": 0.0043695615665338226
+  },
+  "freeze": {
+   "label": "Freezes the clock",
+   "use": 0,
+   "share": 0.0,
+   "flaky": 0,
+   "flaky_rate": null,
+   "without": 20556,
+   "flaky_without": 181,
+   "flaky_rate_without": 0.88,
+   "suites_use": 0,
+   "suites_use_flaky": 0,
+   "suite_flaky_rate": null,
+   "suite_flaky_rate_ci": null,
+   "projects_with_flaky": [],
+   "suite_flaky_rate_without": 6.6,
+   "recall": 0.0,
+   "precision": null,
+   "fisher_p": null
+  }
+ }
+}

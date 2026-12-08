@@ -1,0 +1,65 @@
+{
+ "project": "setigen",
+ "install_ok": true,
+ "dev_file": "tests",
+ "od_test": "test_very_hres_chi2",
+ "runs": 200,
+ "configs": {
+  "baseline": {
+   "runs_done": 200,
+   "gen_first_runs": 0,
+   "od_test": {
+    "pass": 185,
+    "fail": 15,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.test_noise_generation::test_very_hres_chi2": {
+     "dev_first": 15
+    },
+    "tests.test_noise_generation::test_hres_chi2": {
+     "dev_first": 2
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "tests.test_cband_h5::test_setup_from_h5": {
+     "pass": 200
+    },
+    "tests.test_custom_parameters::test_setup_no_data": {
+     "pass": 200
+    },
+    "tests.test_custom_parameters::test_fil_io": {
+     "pass": 200
+    },
+    "tests.test_custom_parameters::test_h5_io": {
+     "pass": 200
+    },
+    "tests.test_custom_parameters::test_constant_signal_from_add_signal": {
+     "pass": 200
+    },
+    "tests.test_custom_parameters::test_constant_signal_from_add_constant_signal": {
+     "pass": 200
+    },
+    "tests.test_custom_parameters::test_signal_from_arrays": {
+     "pass": 200
+    },
+    "tests.test_custom_parameters::test_signal_from_floats": {
+     "pass": 200
+    },
+    "tests.test_noise_generation::test_hres_chi2": {
+     "pass": 198,
+     "fail": 2
+    },
+    "tests.test_noise_generation::test_very_hres_chi2": {
+     "pass": 185,
+     "fail": 15
+    }
+   }
+  }
+ },
+ "alone": false,
+ "whole": true,
+ "alternate": true,
+ "seconds": 215.9
+}

@@ -336,8 +336,8 @@ is used); `quality_fixtures_od` the order dependent arm with M1/M2. Aggregate wi
 
 ## Final report additions (December 2026)
 
-Run ids and purposes of every run below are in `logs/runs_final.txt`. The report is `final/final.tex` (inputs
-`related.tex`, `design.tex`, `results.tex`), built with `tectonic final.tex` or `latexmk -pdf final.tex`.
+Run ids and purposes of every run below are in `logs/runs_final.txt`. The report is `final/final.tex` (one file, bibliography
+`final/refs.bib`), built with `tectonic final.tex` or `latexmk -pdf final.tex`.
 
 - `results/final_noreseed/<project>.json`: `matched_run.py --mode noreseed`, every held out and order dependent arm
   suite with a flaky test, 200 runs as the main protocol except that odd (shuffled) runs pass
@@ -362,3 +362,11 @@ Run ids and purposes of every run below are in `logs/runs_final.txt`. The report
 - `results/krun_curves.json`, `final/figs/*.pdf`: `scripts/final_figures.py`, the vector figures.
 - `results/final_numbers.json`: `scripts/final_numbers.py`, every number of the final report that comes from the
   December runs (diagnosis by mode, M2+, cleaner patch, clock control, strict mutation score).
+- `results/dev_baseline_known_flaky/<project>.json`: `od_devsuite.yml` with `whole=1` and `alternate=1` over the 41
+  known flaky projects, the whole developer test directory without a generated file, 200 runs with the main
+  protocol (seeds 7000+i, even runs file order, odd runs shuffled). Developer row of Table 2; filtered-intervaltree
+  and pyalcs fail to import, data-partitioner collects no test, piripherals and fossor had not finished.
+- `results/review_stats.json`: `scripts/review_stats.py`, project-clustered intervals, fixture sign tests, file-order
+  rates, per-model causes by file, the library comparison, and the developer baseline (`devbase`).
+- `results/feature_flakiness_heldout.json`: `scripts/feature_flakiness_matched.py`, the feature table (Fisher's exact
+  test per feature over held-out files).

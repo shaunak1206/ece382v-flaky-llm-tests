@@ -1,0 +1,53 @@
+{
+ "project": "python-matlab-functions",
+ "install_ok": true,
+ "dev_file": "tests",
+ "od_test": "test_sub2ind",
+ "runs": 200,
+ "configs": {
+  "baseline": {
+   "runs_done": 200,
+   "gen_first_runs": 0,
+   "od_test": {
+    "pass": 194,
+    "fail": 6,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.test_normxcorr2.Test::testxcorr2_big": {
+     "dev_first": 200
+    },
+    "tests.test_normxcorr2.Test::testxcorr2_small": {
+     "dev_first": 200
+    },
+    "tests.test_subind.Test::test_ind2sub": {
+     "dev_first": 6
+    },
+    "tests.test_subind.Test::test_sub2ind": {
+     "dev_first": 6
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "tests.test_normxcorr2.Test::testxcorr2_big": {
+     "fail": 200
+    },
+    "tests.test_normxcorr2.Test::testxcorr2_small": {
+     "fail": 200
+    },
+    "tests.test_subind.Test::test_ind2sub": {
+     "pass": 194,
+     "fail": 6
+    },
+    "tests.test_subind.Test::test_sub2ind": {
+     "pass": 194,
+     "fail": 6
+    }
+   }
+  }
+ },
+ "alone": false,
+ "whole": true,
+ "alternate": true,
+ "seconds": 97.1
+}

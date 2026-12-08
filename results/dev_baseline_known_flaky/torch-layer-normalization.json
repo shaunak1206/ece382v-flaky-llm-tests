@@ -1,0 +1,46 @@
+{
+ "project": "torch-layer-normalization",
+ "install_ok": true,
+ "dev_file": "tests",
+ "od_test": "test_fit",
+ "runs": 200,
+ "configs": {
+  "baseline": {
+   "runs_done": 200,
+   "gen_first_runs": 0,
+   "od_test": {
+    "pass": 192,
+    "fail": 8,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.test_layer_normalization.TestLayerNormalization::test_fit": {
+     "dev_first": 8
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "tests.test_layer_normalization.TestLayerNormalization::test_all_zeros": {
+     "pass": 200
+    },
+    "tests.test_layer_normalization.TestLayerNormalization::test_first_step": {
+     "pass": 200
+    },
+    "tests.test_layer_normalization.TestLayerNormalization::test_first_step_without_param": {
+     "pass": 200
+    },
+    "tests.test_layer_normalization.TestLayerNormalization::test_fit": {
+     "pass": 192,
+     "fail": 8
+    },
+    "tests.test_layer_normalization.TestLayerNormalization::test_save_load": {
+     "pass": 200
+    }
+   }
+  }
+ },
+ "alone": false,
+ "whole": true,
+ "alternate": true,
+ "seconds": 528.6
+}

@@ -1,0 +1,407 @@
+{
+ "project": "pelicun",
+ "install_ok": true,
+ "dev_file": "pelicun/tests",
+ "od_test": "test_MVN_MLE_small_alpha",
+ "runs": 200,
+ "configs": {
+  "baseline": {
+   "runs_done": 200,
+   "gen_first_runs": 0,
+   "od_test": {
+    "pass": 197,
+    "fail": 3,
+    "error": 0
+   },
+   "dev_failing": {
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_central_tendencies": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_EDP_uncertainty_basic": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_EDP_uncertainty_detection_limit": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_EDP_uncertainty_failed_analyses": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_EDP_uncertainty_3D": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_EDP_uncertainty_single_sample": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_EDP_uncertainty_zero_variance": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_QNT_uncertainty_independent": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_QNT_uncertainty_dependencies": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_FRAG_uncertainty_dependencies": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_FRAG_uncertainty_dependencies_PG": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_FRAG_uncertainty_dependencies_DIR": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_FRAG_uncertainty_dependencies_LOC": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_FRAG_uncertainty_dependencies_ATC": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_FRAG_uncertainty_dependencies_CSG": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_FRAG_uncertainty_dependencies_DS": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_DV_uncertainty_dependencies": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_DV_uncertainty_dependencies_with_partial_DV_data": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_db::test_convert_P58_data_to_json": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_db::test_create_HAZUS_json_files": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_file_io::test_read_SimCenter_DL_input_minimum_input": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_file_io::test_read_SimCenter_DL_input_full_input": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_file_io::test_read_SimCenter_DL_input_non_standard_units": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_file_io::test_read_SimCenter_DL_input_unknown_unit": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_file_io::test_read_SimCenter_DL_input_injuries_only": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_file_io::test_read_SimCenter_DL_input_unknown_component_unit": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_file_io::test_read_SimCenter_DL_input_no_realizations": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_file_io::test_read_SimCenter_EDP_input": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_file_io::test_read_population_distribution": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_file_io::test_read_component_DL_data": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_model::test_FragilityFunction_Pexc_lognormal_unit_mean_unit_std": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_model::test_FragilityFunction_Pexc_lognormal_non_trivial_case": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_model::test_FragilityFunction_Pexc_lognormal_zero_input": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_model::test_FragilityFunction_Pexc_lognormal_nonzero_scalar_input": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_model::test_FragilityFunction_Pexc_multiple_damage_states_with_correlation": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_model::test_FragilityFunction_DSG_ID_given_EDP_general": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_uq::test_TMVN_sampling_non_truncated": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_uq::test_TMVN_sampling_truncated_wide_limits": {
+     "dev_first": 200
+    },
+    "pelicun.tests.test_uq::test_RandomVariable_sample_distribution_multinomial": {
+     "dev_first": 1
+    },
+    "pelicun.tests.test_uq::test_MVN_MLE_baseline": {
+     "dev_first": 1
+    },
+    "pelicun.tests.test_uq::test_MVN_MLE_truncated": {
+     "dev_first": 1
+    },
+    "pelicun.tests.test_uq::test_MVN_MLE_small_alpha": {
+     "dev_first": 3
+    },
+    "pelicun.tests.test_model::test_DamageState_red_tag_sampling": {
+     "dev_first": 1
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_central_tendencies": {
+     "fail": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_EDP_uncertainty_basic": {
+     "fail": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_EDP_uncertainty_detection_limit": {
+     "fail": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_EDP_uncertainty_failed_analyses": {
+     "fail": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_EDP_uncertainty_3D": {
+     "fail": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_EDP_uncertainty_single_sample": {
+     "fail": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_EDP_uncertainty_zero_variance": {
+     "fail": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_QNT_uncertainty_independent": {
+     "fail": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_QNT_uncertainty_dependencies": {
+     "fail": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_FRAG_uncertainty_dependencies": {
+     "fail": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_FRAG_uncertainty_dependencies_PG": {
+     "fail": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_FRAG_uncertainty_dependencies_DIR": {
+     "fail": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_FRAG_uncertainty_dependencies_LOC": {
+     "fail": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_FRAG_uncertainty_dependencies_ATC": {
+     "fail": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_FRAG_uncertainty_dependencies_CSG": {
+     "fail": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_FRAG_uncertainty_dependencies_DS": {
+     "fail": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_DV_uncertainty_dependencies": {
+     "fail": 200
+    },
+    "pelicun.tests.test_control::test_FEMA_P58_Assessment_DV_uncertainty_dependencies_with_partial_DV_data": {
+     "fail": 200
+    },
+    "pelicun.tests.test_db::test_convert_P58_data_to_json": {
+     "fail": 200
+    },
+    "pelicun.tests.test_db::test_create_HAZUS_json_files": {
+     "fail": 200
+    },
+    "pelicun.tests.test_file_io::test_read_SimCenter_DL_input_minimum_input": {
+     "fail": 200
+    },
+    "pelicun.tests.test_file_io::test_read_SimCenter_DL_input_full_input": {
+     "fail": 200
+    },
+    "pelicun.tests.test_file_io::test_read_SimCenter_DL_input_non_standard_units": {
+     "fail": 200
+    },
+    "pelicun.tests.test_file_io::test_read_SimCenter_DL_input_unknown_unit": {
+     "fail": 200
+    },
+    "pelicun.tests.test_file_io::test_read_SimCenter_DL_input_injuries_only": {
+     "fail": 200
+    },
+    "pelicun.tests.test_file_io::test_read_SimCenter_DL_input_unknown_component_unit": {
+     "fail": 200
+    },
+    "pelicun.tests.test_file_io::test_read_SimCenter_DL_input_no_realizations": {
+     "fail": 200
+    },
+    "pelicun.tests.test_file_io::test_read_SimCenter_EDP_input": {
+     "fail": 200
+    },
+    "pelicun.tests.test_file_io::test_read_population_distribution": {
+     "fail": 200
+    },
+    "pelicun.tests.test_file_io::test_read_component_DL_data": {
+     "fail": 200
+    },
+    "pelicun.tests.test_model::test_FragilityFunction_Pexc_lognormal_unit_mean_unit_std": {
+     "fail": 200
+    },
+    "pelicun.tests.test_model::test_FragilityFunction_Pexc_lognormal_non_trivial_case": {
+     "fail": 200
+    },
+    "pelicun.tests.test_model::test_FragilityFunction_Pexc_lognormal_zero_input": {
+     "fail": 200
+    },
+    "pelicun.tests.test_model::test_FragilityFunction_Pexc_lognormal_nonzero_scalar_input": {
+     "fail": 200
+    },
+    "pelicun.tests.test_model::test_FragilityFunction_Pexc_multiple_damage_states_with_correlation": {
+     "fail": 200
+    },
+    "pelicun.tests.test_model::test_FragilityFunction_DSG_ID_given_EDP_general": {
+     "fail": 200
+    },
+    "pelicun.tests.test_model::test_FragilityFunction_DSG_given_EDP_insufficient_samples": {
+     "pass": 200
+    },
+    "pelicun.tests.test_model::test_ConsequenceFunction_fixed_median_value": {
+     "pass": 200
+    },
+    "pelicun.tests.test_model::test_ConsequenceFunction_bounded_linear_median_value": {
+     "pass": 200
+    },
+    "pelicun.tests.test_model::test_ConsequenceFunction_sample_unit_DV": {
+     "pass": 200
+    },
+    "pelicun.tests.test_model::test_ConsequenceFunction_sample_unit_DV_insufficient_samples": {
+     "pass": 200
+    },
+    "pelicun.tests.test_model::test_DamageState_weight": {
+     "pass": 200
+    },
+    "pelicun.tests.test_model::test_DamageState_description": {
+     "pass": 200
+    },
+    "pelicun.tests.test_model::test_DamageState_repair_cost_sampling": {
+     "pass": 200
+    },
+    "pelicun.tests.test_model::test_DamageState_reconstruction_time_sampling": {
+     "pass": 200
+    },
+    "pelicun.tests.test_model::test_DamageState_red_tag_sampling": {
+     "pass": 199,
+     "fail": 1
+    },
+    "pelicun.tests.test_model::test_DamageState_injury_sampling": {
+     "pass": 200
+    },
+    "pelicun.tests.test_model::test_DamageStateGroup_kind": {
+     "pass": 200
+    },
+    "pelicun.tests.test_model::test_PerformanceGroup_Pexc": {
+     "pass": 200
+    },
+    "pelicun.tests.test_model::test_FragilityGroup_description_and_name": {
+     "pass": 200
+    },
+    "pelicun.tests.test_uq::test_TMVN_sampling_alpha_error": {
+     "pass": 200
+    },
+    "pelicun.tests.test_uq::test_TMVN_sampling_alpha_warning": {
+     "pass": 200
+    },
+    "pelicun.tests.test_uq::test_TMVN_sampling_multiple_iterations": {
+     "pass": 200
+    },
+    "pelicun.tests.test_uq::test_TMVN_sampling_non_truncated": {
+     "fail": 200
+    },
+    "pelicun.tests.test_uq::test_TMVN_sampling_truncated_wide_limits": {
+     "fail": 200
+    },
+    "pelicun.tests.test_uq::test_TMVN_sampling_truncated_narrow_limits": {
+     "pass": 200
+    },
+    "pelicun.tests.test_uq::test_MVN_CDF_univariate": {
+     "pass": 200
+    },
+    "pelicun.tests.test_uq::test_MVN_CDF_multivariate": {
+     "pass": 200
+    },
+    "pelicun.tests.test_uq::test_MVN_MLE_baseline": {
+     "pass": 199,
+     "fail": 1
+    },
+    "pelicun.tests.test_uq::test_MVN_MLE_minimum_sample_size": {
+     "pass": 200
+    },
+    "pelicun.tests.test_uq::test_MVN_MLE_censored": {
+     "pass": 200
+    },
+    "pelicun.tests.test_uq::test_MVN_MLE_truncated": {
+     "pass": 199,
+     "fail": 1
+    },
+    "pelicun.tests.test_uq::test_MVN_MLE_truncated_and_censored": {
+     "pass": 200
+    },
+    "pelicun.tests.test_uq::test_MVN_MLE_small_alpha": {
+     "pass": 197,
+     "fail": 3
+    },
+    "pelicun.tests.test_uq::test_RandomVariable_incorrect_none_defined": {
+     "pass": 200
+    },
+    "pelicun.tests.test_uq::test_RandomVariable_incorrect_censored_data_definition": {
+     "pass": 200
+    },
+    "pelicun.tests.test_uq::test_RandomVariable_incorrect_normal_lognormal_definition": {
+     "pass": 200
+    },
+    "pelicun.tests.test_uq::test_RandomVariable_truncation_limit_conversion": {
+     "pass": 200
+    },
+    "pelicun.tests.test_uq::test_RandomVariable_incorrect_multinomial_definition": {
+     "pass": 200
+    },
+    "pelicun.tests.test_uq::test_RandomVariable_theta_attribute": {
+     "pass": 200
+    },
+    "pelicun.tests.test_uq::test_RandomVariable_COV_attribute": {
+     "pass": 200
+    },
+    "pelicun.tests.test_uq::test_RandomVariable_simple_attributes": {
+     "pass": 200
+    },
+    "pelicun.tests.test_uq::test_RandomVariable_fit_distribution_simple": {
+     "pass": 200
+    },
+    "pelicun.tests.test_uq::test_RandomVariable_fit_distribution_truncated": {
+     "pass": 200
+    },
+    "pelicun.tests.test_uq::test_RandomVariable_fit_distribution_truncated_and_censored": {
+     "pass": 200
+    },
+    "pelicun.tests.test_uq::test_RandomVariable_fit_distribution_log_and_linear": {
+     "pass": 200
+    },
+    "pelicun.tests.test_uq::test_RandomVariable_fit_distribution_lognormal": {
+     "pass": 200
+    },
+    "pelicun.tests.test_uq::test_RandomVariable_sample_distribution_mixed_normal": {
+     "pass": 200
+    },
+    "pelicun.tests.test_uq::test_RandomVariable_sample_distribution_pre_and_post_truncation": {
+     "pass": 200
+    },
+    "pelicun.tests.test_uq::test_RandomVariable_sample_distribution_multinomial": {
+     "pass": 199,
+     "fail": 1
+    },
+    "pelicun.tests.test_uq::test_RandomVariable_orthotope_density": {
+     "pass": 200
+    },
+    "pelicun.tests.test_uq::test_RandomVariableSubset_orthotope_density": {
+     "pass": 200
+    }
+   }
+  }
+ },
+ "alone": false,
+ "whole": true,
+ "alternate": true,
+ "seconds": 3109.0
+}

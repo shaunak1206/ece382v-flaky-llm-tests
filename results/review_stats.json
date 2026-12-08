@@ -1,0 +1,607 @@
+{
+ "cluster": {
+  "held out sonnet": {
+   "files": 328,
+   "with flaky": 8,
+   "pct": 2.4,
+   "ci": [
+    0.6,
+    4.9
+   ]
+  },
+  "held out haiku": {
+   "files": 319,
+   "with flaky": 15,
+   "pct": 4.7,
+   "ci": [
+    1.6,
+    8.9
+   ]
+  },
+  "held out gpt54mini": {
+   "files": 324,
+   "with flaky": 22,
+   "pct": 6.8,
+   "ci": [
+    2.5,
+    12.0
+   ]
+  },
+  "held out gpt41mini": {
+   "files": 310,
+   "with flaky": 40,
+   "pct": 12.9,
+   "ci": [
+    5.2,
+    22.1
+   ]
+  },
+  "held out all": {
+   "files": 1281,
+   "with flaky": 85,
+   "pct": 6.6,
+   "ci": [
+    3.6,
+    10.1
+   ]
+  },
+  "od sonnet": {
+   "files": 108,
+   "with flaky": 3,
+   "pct": 2.8,
+   "ci": [
+    0.0,
+    8.3
+   ]
+  },
+  "od haiku": {
+   "files": 108,
+   "with flaky": 0,
+   "pct": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "od gpt54mini": {
+   "files": 104,
+   "with flaky": 1,
+   "pct": 1.0,
+   "ci": [
+    0.0,
+    2.9
+   ]
+  },
+  "od gpt41mini": {
+   "files": 102,
+   "with flaky": 11,
+   "pct": 10.8,
+   "ci": [
+    2.9,
+    21.2
+   ]
+  },
+  "od all": {
+   "files": 422,
+   "with flaky": 15,
+   "pct": 3.6,
+   "ci": [
+    1.4,
+    6.2
+   ]
+  },
+  "gap gpt41mini minus sonnet": [
+   3.2,
+   19.4
+  ]
+ },
+ "fixtures": {
+  "sonnet heldoutseed": {
+   "projects better": 2,
+   "projects worse": 0,
+   "sign p": 0.5
+  },
+  "haiku heldoutseed": {
+   "projects better": 7,
+   "projects worse": 0,
+   "sign p": 0.0156
+  },
+  "gpt54mini heldoutseed": {
+   "projects better": 1,
+   "projects worse": 0,
+   "sign p": 1.0
+  },
+  "gpt41mini heldoutseed": {
+   "projects better": 7,
+   "projects worse": 1,
+   "sign p": 0.0703
+  },
+  "all heldoutseed": {
+   "project-models better": 17,
+   "worse": 1,
+   "sign p": 0.00014495849609375
+  },
+  "sonnet heldoutiso": {
+   "projects better": 4,
+   "projects worse": 0,
+   "sign p": 0.125
+  },
+  "haiku heldoutiso": {
+   "projects better": 8,
+   "projects worse": 0,
+   "sign p": 0.0078
+  },
+  "gpt54mini heldoutiso": {
+   "projects better": 7,
+   "projects worse": 0,
+   "sign p": 0.0156
+  },
+  "gpt41mini heldoutiso": {
+   "projects better": 9,
+   "projects worse": 1,
+   "sign p": 0.0215
+  },
+  "all heldoutiso": {
+   "project-models better": 28,
+   "worse": 1,
+   "sign p": 1.1175870895385742e-07
+  }
+ },
+ "file_order": {
+  "sonnet": {
+   "files": 328,
+   "with a test failing in file order": 4,
+   "pct": 1.2
+  },
+  "haiku": {
+   "files": 319,
+   "with a test failing in file order": 9,
+   "pct": 2.8
+  },
+  "gpt54mini": {
+   "files": 324,
+   "with a test failing in file order": 5,
+   "pct": 1.5
+  },
+  "gpt41mini": {
+   "files": 310,
+   "with a test failing in file order": 31,
+   "pct": 10.0
+  }
+ },
+ "causes": {
+  "randomness unseeded": {
+   "gpt41mini": {
+    "tests": 45,
+    "files": 26,
+    "projects": 8
+   },
+   "haiku": {
+    "tests": 9,
+    "files": 8,
+    "projects": 5
+   },
+   "sonnet": {
+    "tests": 4,
+    "files": 4,
+    "projects": 3
+   }
+  },
+  "randomness salted hash": {
+   "gpt54mini": {
+    "tests": 1,
+    "files": 1,
+    "projects": 1
+   },
+   "gpt41mini": {
+    "tests": 7,
+    "files": 7,
+    "projects": 4
+   },
+   "haiku": {
+    "tests": 6,
+    "files": 5,
+    "projects": 2
+   },
+   "sonnet": {
+    "tests": 1,
+    "files": 1,
+    "projects": 1
+   }
+  },
+  "test order dependency": {
+   "gpt41mini": {
+    "tests": 4,
+    "files": 3,
+    "projects": 2
+   },
+   "gpt54mini": {
+    "tests": 61,
+    "files": 14,
+    "projects": 7
+   },
+   "haiku": {
+    "tests": 17,
+    "files": 1,
+    "projects": 1
+   },
+   "sonnet": {
+    "tests": 2,
+    "files": 2,
+    "projects": 2
+   }
+  },
+  "time": {
+   "gpt41mini": {
+    "tests": 11,
+    "files": 8,
+    "projects": 1
+   },
+   "gpt54mini": {
+    "tests": 7,
+    "files": 6,
+    "projects": 1
+   }
+  },
+  "unstable object hash": {
+   "gpt41mini": {
+    "tests": 3,
+    "files": 3,
+    "projects": 1
+   },
+   "gpt54mini": {
+    "tests": 1,
+    "files": 1,
+    "projects": 1
+   },
+   "haiku": {
+    "tests": 2,
+    "files": 2,
+    "projects": 1
+   }
+  },
+  "other": {
+   "sonnet": {
+    "tests": 11,
+    "files": 1,
+    "projects": 1
+   }
+  }
+ },
+ "library": {
+  "files": 84,
+  "files with flaky": 5,
+  "projects": 3,
+  "ci": [
+   0.0,
+   14.3
+  ],
+  "kept tests": 8368,
+  "flaky tests": 15,
+  "developer libraries with flaky": 2
+ },
+ "devbase": {
+  "total": {
+   "tests other": 1431,
+   "projects": 38,
+   "tests": 1488,
+   "flaky": 57,
+   "flaky other": 22,
+   "files": 99,
+   "files flaky other": 16,
+   "projects flaky other": 15,
+   "selecting test flips": 35,
+   "projects without a result": 1,
+   "files ci": [
+    9.6,
+    25.0
+   ]
+  },
+  "projects": {
+   "Intervallum": {
+    "runs": 200,
+    "tests": 39,
+    "flaky": 1,
+    "flaky other": 0,
+    "files": 3,
+    "files flaky other": 0
+   },
+   "analytic_shrinkage": {
+    "runs": 200,
+    "tests": 5,
+    "flaky": 2,
+    "flaky other": 1,
+    "files": 1,
+    "files flaky other": 1
+   },
+   "coo": {
+    "runs": 200,
+    "tests": 89,
+    "flaky": 2,
+    "flaky other": 1,
+    "files": 2,
+    "files flaky other": 1
+   },
+   "cuckoopy": {
+    "runs": 200,
+    "tests": 15,
+    "flaky": 1,
+    "flaky other": 0,
+    "files": 2,
+    "files flaky other": 0
+   },
+   "darkchess": {
+    "runs": 200,
+    "tests": 1,
+    "flaky": 1,
+    "flaky other": 0,
+    "files": 1,
+    "files flaky other": 0
+   },
+   "data-genie.git": {
+    "runs": 200,
+    "tests": 40,
+    "flaky": 2,
+    "flaky other": 1,
+    "files": 6,
+    "files flaky other": 1
+   },
+   "docci": {
+    "runs": 200,
+    "tests": 14,
+    "flaky": 1,
+    "flaky other": 0,
+    "files": 3,
+    "files flaky other": 0
+   },
+   "event-bus": {
+    "runs": 200,
+    "tests": 9,
+    "flaky": 1,
+    "flaky other": 0,
+    "files": 8,
+    "files flaky other": 0
+   },
+   "filtered-intervaltree": {
+    "runs": 200,
+    "tests": 0,
+    "flaky": 0,
+    "flaky other": 0,
+    "files": 0,
+    "files flaky other": 0
+   },
+   "fistro": {
+    "runs": 200,
+    "tests": 8,
+    "flaky": 1,
+    "flaky other": 0,
+    "files": 1,
+    "files flaky other": 0
+   },
+   "fuzzylogic": {
+    "runs": 200,
+    "tests": 48,
+    "flaky": 2,
+    "flaky other": 1,
+    "files": 2,
+    "files flaky other": 1
+   },
+   "gamble.git": {
+    "runs": 200,
+    "tests": 14,
+    "flaky": 1,
+    "flaky other": 0,
+    "files": 2,
+    "files flaky other": 0
+   },
+   "homog": {
+    "runs": 200,
+    "tests": 29,
+    "flaky": 1,
+    "flaky other": 0,
+    "files": 2,
+    "files flaky other": 0
+   },
+   "jmcm": {
+    "runs": 200,
+    "tests": 5,
+    "flaky": 2,
+    "flaky other": 1,
+    "files": 3,
+    "files flaky other": 1
+   },
+   "keplertools": {
+    "runs": 200,
+    "tests": 8,
+    "flaky": 3,
+    "flaky other": 2,
+    "files": 2,
+    "files flaky other": 1
+   },
+   "kevinarpe-rambutan3": {
+    "runs": 200,
+    "tests": 44,
+    "flaky": 2,
+    "flaky other": 1,
+    "files": 11,
+    "files flaky other": 1
+   },
+   "kindle-maker": {
+    "runs": 200,
+    "tests": 6,
+    "flaky": 1,
+    "flaky other": 0,
+    "files": 2,
+    "files flaky other": 0
+   },
+   "langsplit": {
+    "runs": 200,
+    "tests": 11,
+    "flaky": 1,
+    "flaky other": 0,
+    "files": 1,
+    "files flaky other": 0
+   },
+   "limix-lmm": {
+    "runs": 200,
+    "tests": 1,
+    "flaky": 1,
+    "flaky other": 0,
+    "files": 1,
+    "files flaky other": 0
+   },
+   "pelicun": {
+    "runs": 200,
+    "tests": 44,
+    "flaky": 5,
+    "flaky other": 4,
+    "files": 2,
+    "files flaky other": 2
+   },
+   "pyalcs": {
+    "runs": 200,
+    "tests": 0,
+    "flaky": 0,
+    "flaky other": 0,
+    "files": 0,
+    "files flaky other": 0
+   },
+   "pybnn": {
+    "runs": 200,
+    "tests": 17,
+    "flaky": 2,
+    "flaky other": 1,
+    "files": 5,
+    "files flaky other": 1
+   },
+   "pydrobert-speech": {
+    "runs": 200,
+    "tests": 699,
+    "flaky": 1,
+    "flaky other": 0,
+    "files": 5,
+    "files flaky other": 0
+   },
+   "pylabeledrf": {
+    "runs": 200,
+    "tests": 2,
+    "flaky": 2,
+    "flaky other": 1,
+    "files": 1,
+    "files flaky other": 1
+   },
+   "pymemorydb": {
+    "runs": 200,
+    "tests": 17,
+    "flaky": 1,
+    "flaky other": 0,
+    "files": 1,
+    "files flaky other": 0
+   },
+   "pypfm": {
+    "runs": 200,
+    "tests": 4,
+    "flaky": 1,
+    "flaky other": 0,
+    "files": 1,
+    "files flaky other": 0
+   },
+   "python-matlab-functions": {
+    "runs": 200,
+    "tests": 2,
+    "flaky": 2,
+    "flaky other": 1,
+    "files": 1,
+    "files flaky other": 1
+   },
+   "python-timemarker": {
+    "runs": 200,
+    "tests": 8,
+    "flaky": 1,
+    "flaky other": 0,
+    "files": 1,
+    "files flaky other": 0
+   },
+   "pytsmp": {
+    "runs": 200,
+    "tests": 104,
+    "flaky": 2,
+    "flaky other": 1,
+    "files": 2,
+    "files flaky other": 1
+   },
+   "r_map": {
+    "runs": 200,
+    "tests": 23,
+    "flaky": 1,
+    "flaky other": 0,
+    "files": 7,
+    "files flaky other": 0
+   },
+   "scikit-procrustes": {
+    "runs": 200,
+    "tests": 100,
+    "flaky": 3,
+    "flaky other": 2,
+    "files": 1,
+    "files flaky other": 1
+   },
+   "setigen": {
+    "runs": 200,
+    "tests": 10,
+    "flaky": 2,
+    "flaky other": 1,
+    "files": 3,
+    "files flaky other": 1
+   },
+   "spreading_dye_sampler": {
+    "runs": 200,
+    "tests": 5,
+    "flaky": 0,
+    "flaky other": 0,
+    "files": 1,
+    "files flaky other": 0
+   },
+   "torch-embed-sim": {
+    "runs": 200,
+    "tests": 1,
+    "flaky": 1,
+    "flaky other": 0,
+    "files": 1,
+    "files flaky other": 0
+   },
+   "torch-gpt-2": {
+    "runs": 200,
+    "tests": 5,
+    "flaky": 1,
+    "flaky other": 0,
+    "files": 3,
+    "files flaky other": 0
+   },
+   "torch-layer-normalization": {
+    "runs": 200,
+    "tests": 5,
+    "flaky": 1,
+    "flaky other": 0,
+    "files": 1,
+    "files flaky other": 0
+   },
+   "uhashring": {
+    "runs": 200,
+    "tests": 18,
+    "flaky": 1,
+    "flaky other": 0,
+    "files": 3,
+    "files flaky other": 0
+   },
+   "words-to-regular-expression": {
+    "runs": 200,
+    "tests": 38,
+    "flaky": 4,
+    "flaky other": 3,
+    "files": 7,
+    "files flaky other": 1
+   }
+  }
+ }
+}

@@ -15,7 +15,10 @@ import matplotlib.pyplot as plt
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = f"{ROOT}/final/figs"
-plt.rcParams.update({"font.family": "serif", "font.size": 8, "axes.spines.top": False, "axes.spines.right": False,
+import matplotlib.font_manager as _fm
+for _f in glob.glob(os.path.expanduser("~/Library/Caches/TectonicProject.Tectonic/bundles/data/*/LinLibertine_R.otf"))[:1]:
+    _fm.fontManager.addfont(_f)  # the body font of acmart, so the figure matches the text
+plt.rcParams.update({"font.family": "serif", "font.serif": ["Linux Libertine O", "Times New Roman"], "font.size": 8, "axes.spines.top": False, "axes.spines.right": False,
                      "pdf.fonttype": 42, "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
                      "axes.edgecolor": "#444444", "axes.labelcolor": "#222222", "xtick.color": "#444444", "ytick.color": "#444444"})
 COL = {"plain": "#555555", "M1": "#E69F00", "M2": "#0072B2", "M2+": "#009E73"}
@@ -40,6 +43,8 @@ def prevalence():
 
 
 def krun():
+    """Of the held out tests that both pass and fail in their 200 runs (kept or not), how many a check of k runs
+    would keep: file order (even runs), shuffled (odd runs), and our alternating run order, k = 1..10."""
     seqs = []
     for f in sorted(glob.glob(f"{ROOT}/results/matched_heldout/*.json")):
         j = json.load(open(f))
@@ -48,25 +53,24 @@ def krun():
             for t, v in s["tests"].items():
                 q = v.get("sequence", "")
                 if "P" in q and set(q) & {"F", "E"}: seqs.append(q)
-    K = range(1, 21)
+    K = range(1, 11)
     def keep(sel):
         return [sum(1 for q in seqs if len(sel(q)) >= k and all(c == "P" for c in sel(q)[:k])) for k in K]
     curves = {"file order": keep(lambda q: q[0::2]), "shuffled": keep(lambda q: q[1::2]), "alternating": keep(lambda q: q)}
-    fig, ax = plt.subplots(figsize=(3.35, 1.9))
-    style = {"file order": ("#555555", "-"), "alternating": ("#CC79A7", "-"), "shuffled": ("#56B4E9", "-")}
-    dy = {"file order": 0, "alternating": 6, "shuffled": -6}
+    fig, ax = plt.subplots(figsize=(3.35, 1.5))
+    style = {"file order": "#555555", "alternating": "#CC79A7", "shuffled": "#0072B2"}
+    dy = {"file order": 0, "alternating": 7, "shuffled": -7}
     for name, ys in curves.items():
-        c, ls = style[name]
-        ax.plot(list(K), ys, ls, color=c, lw=1.6, marker="o", ms=2.4)
-        ax.text(20.4, ys[-1] + dy[name], f"{name} ({ys[-1]})", va="center", fontsize=6.8, color="#222222")
-    ax.set_xlim(1, 27); ax.set_xticks([1, 3, 5, 10, 15, 20]); ax.set_ylim(0, len(seqs) * 0.85)
-    ax.set_xlabel("Filter runs $k$ (a test is kept if it passes all $k$)"); ax.set_ylabel("Flaky tests kept")
+        ax.plot(list(K), ys, "-", color=style[name], lw=1.5, marker="o", ms=2.4)
+        ax.text(10.3, ys[-1] + dy[name], f"{name} ({ys[-1]})", va="center", fontsize=7, color="#222222")
+    ax.set_xlim(1, 13.6); ax.set_xticks(list(K)); ax.set_ylim(0, len(seqs) * 0.85)
+    ax.set_xlabel("Check runs k (a test is kept if it passes all k)"); ax.set_ylabel("Tests kept (of 253)")
     ax.grid(axis="y", color="#e6e6e6", lw=0.5); ax.set_axisbelow(True)
     fig.tight_layout(pad=0.3); fig.savefig(f"{OUT}/fig_krun.pdf"); plt.close(fig)
     json.dump({"flaky_tests": len(seqs), "k": list(K), **curves}, open(f"{ROOT}/results/krun_curves.json", "w"), indent=1)
-    print("krun", len(seqs), {n: [c[0], c[2], c[4], c[9], c[19]] for n, c in curves.items()})
+    print("krun", len(seqs), {n: c for n, c in curves.items()})
 
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    prevalence(); krun()
+    krun()

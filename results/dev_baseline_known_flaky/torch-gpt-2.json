@@ -1,0 +1,46 @@
+{
+ "project": "torch-gpt-2",
+ "install_ok": true,
+ "dev_file": "tests",
+ "od_test": "test_train_and_gen",
+ "runs": 200,
+ "configs": {
+  "baseline": {
+   "runs_done": 200,
+   "gen_first_runs": 0,
+   "od_test": {
+    "pass": 195,
+    "fail": 5,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.test_gen.TestGen::test_train_and_gen": {
+     "dev_first": 5
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "tests.test_gen.TestGen::test_train_and_gen": {
+     "pass": 195,
+     "fail": 5
+    },
+    "tests.test_loader.TestLoader::test_load_from_checkpoint": {
+     "pass": 200
+    },
+    "tests.test_loader.TestLoader::test_load_from_checkpoint_shorter": {
+     "pass": 200
+    },
+    "tests.test_loader.TestLoader::test_same": {
+     "pass": 200
+    },
+    "tests.test_net.TestNet::test_init": {
+     "pass": 200
+    }
+   }
+  }
+ },
+ "alone": false,
+ "whole": true,
+ "alternate": true,
+ "seconds": 1494.0
+}

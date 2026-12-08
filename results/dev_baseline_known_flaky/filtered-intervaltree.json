@@ -1,0 +1,45 @@
+{
+ "project": "filtered-intervaltree",
+ "install_ok": true,
+ "dev_file": "test",
+ "od_test": "test_compare_addition",
+ "runs": 200,
+ "configs": {
+  "baseline": {
+   "runs_done": 200,
+   "gen_first_runs": 0,
+   "od_test": {
+    "pass": 0,
+    "fail": 0,
+    "error": 0
+   },
+   "dev_failing": {
+    "::test.test_easy_hashes": {
+     "dev_first": 200
+    },
+    "::test.test_filterable_interval_tree": {
+     "dev_first": 200
+    },
+    "::test.test_rb_tree": {
+     "dev_first": 200
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "::test.test_easy_hashes": {
+     "error": 200
+    },
+    "::test.test_filterable_interval_tree": {
+     "error": 200
+    },
+    "::test.test_rb_tree": {
+     "error": 200
+    }
+   }
+  }
+ },
+ "alone": false,
+ "whole": true,
+ "alternate": true,
+ "seconds": 51.9
+}

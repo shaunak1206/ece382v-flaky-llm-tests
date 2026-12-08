@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""Statistics added to the final report after review: intervals that respect clustering by project, project level tests
+of the fixtures, file order only prevalence, and root causes counted by file.
+
+  cluster      95% interval of the share of files with a kept flaky test from a bootstrap over projects (10,000 draws,
+               seed 0), per model for the held out files and the order dependent arm, and for the Sonnet 5.5 minus
+               GPT 4.1 mini gap
+  fixtures     per model, projects with fewer files with a kept flaky test under M1 (M2) than plain against projects
+               with more, and the exact two sided sign test over them; the same pooled over models (a project per model)
+  file_order   files with a kept test that fails in at least one file order run (even runs), per model: the prevalence
+               a CI that never reorders tests would see
+  causes       files and projects behind each root cause and model (rule_categories.py categories)
+  library      the library study at the file level (results/scale_summary.json)
+  devbase      developer suite baseline of the known flaky code study (results/dev_baseline_known_flaky/, od_devsuite.py
+               --whole --suites none --runs 200 --alternate): developer tests and test files that pass and fail in the
+               200 runs, with and without the flaky developer test that selected the project
+
+Writes results/review_stats.json and prints it.
+  python scripts/review_stats.py
+"""
+import collections, json, os, random, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import final_numbers as fn  # noqa: E402
+import report3_numbers as r3  # noqa: E402
+from scipy.stats import binomtest  # noqa: E402
+
+MODELS = ["sonnet", "haiku", "gpt54mini", "gpt41mini"]
+
+
+def boot(rows, n=10000, seed=0):
+    """rows: project -> (files with a kept flaky test, imported files). Percentile interval of the pooled share."""
+    ps = sorted(rows); rng = random.Random(seed); xs = []
+    for _ in range(n):
+        s = [rows[rng.choice(ps)] for _ in ps]
+        k, m = sum(a for a, _ in s), sum(b for _, b in s)
+        xs.append(100 * k / m if m else 0)
+    xs.sort()
+    return [round(xs[int(0.025 * n)], 1), round(xs[int(0.975 * n) - 1], 1)]
+
+
+def per_project(rows, model, cond):
+    out = collections.defaultdict(lambda: [0, 0])
+    for x in rows:
+        if x["model"] == model and x["cond"] == cond and x["imported"]:
+            out[x["project"]][0] += bool(x["flaky"]); out[x["project"]][1] += 1
+    return {p: tuple(v) for p, v in out.items()}
+
+
+def cluster():
+    held = r3.load(["matched_heldout"], "heldout")
+    od = r3.load(["matched_od", "matched_od_random"], "od")
+    out = {}
+    for arm, rows, cond in (("held out", held, "heldout"), ("od", od, "od")):
+        for m in MODELS:
+            pp = per_project(rows, m, cond)
+            k, n = sum(a for a, _ in pp.values()), sum(b for _, b in pp.values())
+            out[f"{arm} {m}"] = {"files": n, "with flaky": k, "pct": round(100 * k / n, 1), "ci": boot(pp)}
+        pp = collections.defaultdict(lambda: [0, 0])
+        for m in MODELS:
+            for p, (a, b) in per_project(rows, m, cond).items():
+                pp[p][0] += a; pp[p][1] += b
+        pp = {p: tuple(v) for p, v in pp.items()}
+        k, n = sum(a for a, _ in pp.values()), sum(b for _, b in pp.values())
+        out[f"{arm} all"] = {"files": n, "with flaky": k, "pct": round(100 * k / n, 1), "ci": boot(pp)}
+    # gap Sonnet minus GPT 4.1 mini, resampling the 41 projects jointly
+    a, b = per_project(held, "sonnet", "heldout"), per_project(held, "gpt41mini", "heldout")
+    ps = sorted(set(a) | set(b)); rng = random.Random(1); xs = []
+    for _ in range(10000):
+        s = [rng.choice(ps) for _ in ps]
+        ka, na = sum(a.get(p, (0, 0))[0] for p in s), sum(a.get(p, (0, 0))[1] for p in s)
+        kb, nb = sum(b.get(p, (0, 0))[0] for p in s), sum(b.get(p, (0, 0))[1] for p in s)
+        xs.append(100 * (kb / nb - ka / na))
+    xs.sort()
+    out["gap gpt41mini minus sonnet"] = [round(xs[250], 1), round(xs[9749], 1)]
+    return out
+
+
+def fixtures():
+    held = r3.load(["matched_heldout"], "heldout")
+    out, pooled = {}, collections.Counter()
+    for fx in ("heldoutseed", "heldoutiso"):
+        for m in MODELS:
+            a, b = per_project(held, m, "heldout"), per_project(held, m, fx)
+            better = sum(1 for p in a if a[p][0] > b.get(p, (0, 0))[0])
+            worse = sum(1 for p in a if a[p][0] < b.get(p, (0, 0))[0])
+            out[f"{m} {fx}"] = {"projects better": better, "projects worse": worse,
+                                "sign p": round(binomtest(better, better + worse).pvalue, 4) if better + worse else None}
+            pooled[(fx, "better")] += better; pooled[(fx, "worse")] += worse
+        bt, wr = pooled[(fx, "better")], pooled[(fx, "worse")]
+        out[f"all {fx}"] = {"project-models better": bt, "worse": wr, "sign p": binomtest(bt, bt + wr).pvalue}
+    return out
+
+
+def file_order():
+    held = r3.load(["matched_heldout"], "heldout")
+    res = fn.load_dir("matched_heldout")
+    out = {}
+    for m in MODELS:
+        n = k = 0
+        for p, ss in res.items():
+            for sid, s in ss.items():
+                if not sid.startswith(f"{m}_heldout_") or all(t.startswith("::") for t in s["tests"]):
+                    continue
+                n += 1
+                first = set(s["first_run_failed"])
+                k += any(v["kind"] == "flaky" and v.get("fails_file_order", 0) > 0 for t, v in s["tests"].items() if t not in first)
+        out[m] = {"files": n, "with a test failing in file order": k, "pct": round(100 * k / n, 1)}
+    return out
+
+
+def causes():
+    cats = fn.categories()
+    out = collections.defaultdict(lambda: collections.defaultdict(lambda: {"tests": 0, "files": set(), "projects": set()}))
+    for (p, sid, t), (arm, model, cat) in cats.items():
+        if arm != "held out":
+            continue
+        c = out[cat][model]; c["tests"] += 1; c["files"].add((p, sid)); c["projects"].add(p)
+    return {cat: {m: {"tests": v["tests"], "files": len(v["files"]), "projects": len(v["projects"])} for m, v in d.items()}
+            for cat, d in out.items()}
+
+
+def library():
+    j = json.load(open(f"{ROOT}/results/scale_summary.json"))
+    gen = [x for x in j["flaky"] if x["cond"] != "human"]
+    files = {(x["cond"], x["proj"]) for x in gen}
+    pp = collections.defaultdict(lambda: [0, 0])  # 7 conditions x 12 libraries, one file each
+    libs = sorted({s.split("/")[1] for s in json.load(open(f"{ROOT}/results/characterize.json"))["suites"] if s.startswith("human/")})
+    conds = [c for c in j["pooled"] if c != "human"]
+    for lib in libs:
+        for c in conds:
+            pp[lib][0] += (c, lib) in files; pp[lib][1] += 1
+    pp = {p: tuple(v) for p, v in pp.items()}
+    tests = sum(v["tests"] for c, v in j["pooled"].items() if c != "human")
+    return {"files": len(conds) * len(libs), "files with flaky": len(files), "projects": len({p for _, p in files}),
+            "ci": boot(pp), "kept tests": tests, "flaky tests": len(gen),
+            "developer libraries with flaky": len({x["proj"] for x in j["flaky"] if x["cond"] == "human"})}
+
+
+def devbase(d=f"{ROOT}/results/dev_baseline_known_flaky"):
+    if not os.path.isdir(d):
+        return None
+    tot = collections.Counter(); per = {}; pp = {}
+    for f in sorted(os.listdir(d)):
+        if not f.endswith(".json"):
+            continue
+        j = json.load(open(f"{d}/{f}")); c = j.get("configs", {}).get("baseline")
+        if not c or not c.get("tests"):
+            tot["projects without a result"] += 1; continue
+        sel = j["od_test"]
+        ran = {t: v for t, v in c["tests"].items() if v.get("pass")}
+        flaky = {t for t, v in ran.items() if v.get("fail", 0) + v.get("error", 0)}
+        other = {t for t in flaky if t.split("::")[-1].split("[")[0] != sel}
+        def fileof(t):  # junit classname: dotted module path, then any test class names
+            parts = t.split("::")[0].split(".")
+            while len(parts) > 1 and parts[-1][:1].isupper():
+                parts.pop()
+            return ".".join(parts)
+        files = {fileof(t) for t in ran}
+        tot["tests other"] += sum(t.split("::")[-1].split("[")[0] != sel for t in ran)
+        pp[j["project"]] = (len({fileof(t) for t in other}), len(files))
+        per[j["project"]] = {"runs": c["runs_done"], "tests": len(ran), "flaky": len(flaky), "flaky other": len(other),
+                             "files": len(files), "files flaky other": len({fileof(t) for t in other})}
+        tot["projects"] += 1; tot["tests"] += len(ran); tot["flaky"] += len(flaky); tot["flaky other"] += len(other)
+        tot["files"] += len(files); tot["files flaky other"] += len({fileof(t) for t in other})
+        tot["projects flaky other"] += bool(other); tot["selecting test flips"] += any(
+            t.split("::")[-1].split("[")[0] == sel for t in flaky)
+    tot["files ci"] = boot({p: v for p, v in pp.items() if v[1]})
+    return {"total": dict(tot), "projects": per}
+
+
+def main():
+    out = {"cluster": cluster(), "fixtures": fixtures(), "file_order": file_order(), "causes": causes(),
+           "library": library(), "devbase": devbase()}
+    json.dump(out, open(f"{ROOT}/results/review_stats.json", "w"), indent=1)
+    print(json.dumps(out, indent=1))
+
+
+if __name__ == "__main__":
+    main()

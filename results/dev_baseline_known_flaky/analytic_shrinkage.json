@@ -1,0 +1,50 @@
+{
+ "project": "analytic_shrinkage",
+ "install_ok": true,
+ "dev_file": "nonlinshrink/test",
+ "od_test": "test_demean",
+ "runs": 200,
+ "configs": {
+  "baseline": {
+   "runs_done": 200,
+   "gen_first_runs": 0,
+   "od_test": {
+    "pass": 198,
+    "fail": 2,
+    "error": 0
+   },
+   "dev_failing": {
+    "nonlinshrink.test.test_analytic_shrinkage::test_ols": {
+     "dev_first": 8
+    },
+    "nonlinshrink.test.test_analytic_shrinkage::test_demean": {
+     "dev_first": 2
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "nonlinshrink.test.test_analytic_shrinkage::test_analytic_shrinkage": {
+     "pass": 200
+    },
+    "nonlinshrink.test.test_analytic_shrinkage::test_demean": {
+     "pass": 198,
+     "fail": 2
+    },
+    "nonlinshrink.test.test_analytic_shrinkage::test_ols": {
+     "pass": 192,
+     "fail": 8
+    },
+    "nonlinshrink.test.test_analytic_shrinkage::test_singular": {
+     "pass": 200
+    },
+    "nonlinshrink.test.test_analytic_shrinkage::test_large_p": {
+     "pass": 200
+    }
+   }
+  }
+ },
+ "alone": false,
+ "whole": true,
+ "alternate": true,
+ "seconds": 62.4
+}

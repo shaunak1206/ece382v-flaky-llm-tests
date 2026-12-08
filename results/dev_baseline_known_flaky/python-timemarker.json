@@ -1,0 +1,55 @@
+{
+ "project": "python-timemarker",
+ "install_ok": true,
+ "dev_file": "tests",
+ "od_test": "test_twotag_pctg",
+ "runs": 200,
+ "configs": {
+  "baseline": {
+   "runs_done": 200,
+   "gen_first_runs": 0,
+   "od_test": {
+    "pass": 199,
+    "fail": 1,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.test_timer.TestPctgTimer::test_twotag_pctg": {
+     "dev_first": 1
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "tests.test_timer.TestBasics::test_instantiate": {
+     "pass": 200
+    },
+    "tests.test_timer.TestBasics::test_contextmgr": {
+     "pass": 200
+    },
+    "tests.test_timer.TestExceptions::test_badtag": {
+     "pass": 200
+    },
+    "tests.test_timer.TestPctgTimer::test_onetag_pctg": {
+     "pass": 200
+    },
+    "tests.test_timer.TestPctgTimer::test_twotag_pctg": {
+     "pass": 199,
+     "fail": 1
+    },
+    "tests.test_timer.TestRawTimer::test_onetag_raw": {
+     "pass": 200
+    },
+    "tests.test_timer.TestRawTimer::test_twotag_raw": {
+     "pass": 200
+    },
+    "tests.test_timer.TestTagging::test_tag_aggregation": {
+     "pass": 200
+    }
+   }
+  }
+ },
+ "alone": false,
+ "whole": true,
+ "alternate": true,
+ "seconds": 233.4
+}
