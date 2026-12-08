@@ -131,21 +131,24 @@ def causes():
             for cat, d in out.items()}
 
 
-def library():
+def library(skip=("human",)):
+    """skip=("human", "llm_tests") leaves out the agent condition (outside the scenario)."""
     j = json.load(open(f"{ROOT}/results/scale_summary.json"))
-    gen = [x for x in j["flaky"] if x["cond"] != "human"]
+    gen = [x for x in j["flaky"] if x["cond"] not in skip]
     files = {(x["cond"], x["proj"]) for x in gen}
     pp = collections.defaultdict(lambda: [0, 0])  # 7 conditions x 12 libraries, one file each
     libs = sorted({s.split("/")[1] for s in json.load(open(f"{ROOT}/results/characterize.json"))["suites"] if s.startswith("human/")})
-    conds = [c for c in j["pooled"] if c != "human"]
+    conds = [c for c in j["pooled"] if c not in skip]
     for lib in libs:
         for c in conds:
             pp[lib][0] += (c, lib) in files; pp[lib][1] += 1
     pp = {p: tuple(v) for p, v in pp.items()}
-    tests = sum(v["tests"] for c, v in j["pooled"].items() if c != "human")
+    tests = sum(v["tests"] for c, v in j["pooled"].items() if c not in skip)
     return {"files": len(conds) * len(libs), "files with flaky": len(files), "projects": len({p for _, p in files}),
             "ci": boot(pp), "kept tests": tests, "flaky tests": len(gen),
-            "developer libraries with flaky": len({x["proj"] for x in j["flaky"] if x["cond"] == "human"})}
+            "developer libraries with flaky": len({x["proj"] for x in j["flaky"] if x["cond"] == "human"}),
+            # chance each flaky generated test is caught in 200 runs, as the developer tests ran
+            "expected flaky at 200 runs": sum(1 - (1 - x["rate"]) ** 200 for x in gen)}
 
 
 def devbase(d=f"{ROOT}/results/dev_baseline_known_flaky"):
@@ -217,7 +220,7 @@ def devbase(d=f"{ROOT}/results/dev_baseline_known_flaky"):
 
 def main():
     out = {"cluster": cluster(), "fixtures": fixtures(), "file_order": file_order(), "causes": causes(),
-           "library": library(), "devbase": devbase()}
+           "library": library(), "library in scenario": library(("human", "llm_tests")), "devbase": devbase()}
     json.dump(out, open(f"{ROOT}/results/review_stats.json", "w"), indent=1)
     print(json.dumps(out, indent=1))
 
