@@ -20,6 +20,9 @@ on:
       list:
         description: "project list file in results/gruber"
         default: "matched_projects.txt"
+      drop:
+        description: "optional JSON file of tests to leave out of the mutant runs (strict score)"
+        default: ""
 
 jobs:
   plan:
@@ -53,7 +56,7 @@ jobs:
         run: |
           mkdir -p out
           python3 scripts/e2_quality.py "${{ matrix.project }}" --work /tmp/qw --suites "${{ inputs.suites }}" \
-            --mutants "${{ inputs.mutants }}" $( [ "${{ inputs.fixtures }}" = "1" ] && echo --fixtures ) --out "out/${{ matrix.project }}.json" || true
+            --mutants "${{ inputs.mutants }}" $( [ "${{ inputs.fixtures }}" = "1" ] && echo --fixtures ) $( [ -n "${{ inputs.drop }}" ] && echo --drop "${{ inputs.drop }}" ) --out "out/${{ matrix.project }}.json" || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

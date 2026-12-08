@@ -28,7 +28,7 @@ import rerun  # NOISE_CONFIGS and stressng_cmd, shared with the library study
 ROOT = gr.ROOT
 
 
-def run_suite(py, repo, target_dir, timeout_s, seed, randomize):
+def run_suite(py, repo, target_dir, timeout_s, seed, randomize, mode="main"):
     fd, xml = tempfile.mkstemp(suffix=".xml"); os.close(fd)
     # src layout projects that are not installable (fuzzylogic) put src/ on sys.path in their own tests
     path = os.pathsep.join([repo] + ([f"{repo}/src"] if os.path.isdir(f"{repo}/src") else []))
@@ -37,6 +37,10 @@ def run_suite(py, repo, target_dir, timeout_s, seed, randomize):
     cmd = [py, "-m", "pytest", "-q", "-p", "no:cacheprovider", "--continue-on-collection-errors", f"--timeout={timeout_s}",
            "-o", "python_files=test_*.py", "--junitxml", xml]
     cmd += ["-p", "randomly", f"--randomly-seed={seed}"] if randomize else ["-p", "no:randomly"]
+    if randomize and mode == "noreseed":
+        cmd += ["--randomly-dont-reset-seed"]  # shuffle the order only; random, NumPy, Faker are not reseeded per test
+    if mode == "forked":
+        cmd += ["--forked"]  # pytest-forked: every test in its own forked process, so no in-process state is shared
     rc, out = gr.sh(cmd + [target_dir], cwd=repo, timeout=900, env=env)
     res, msgs = {}, {}
     try:
@@ -62,6 +66,10 @@ def main():
     ap.add_argument("--suites", default="*", help="comma separated globs over suite ids, e.g. '*_guard_*'")
     ap.add_argument("--stress", action="store_true", help="run every suite run under stress-ng, config i mod 10 of "
                     "rerun.py's NOISE_CONFIGS (the library study's 10 configurations), started before and stopped after the run")
+    ap.add_argument("--mode", default="main", choices=["main", "noreseed", "forked"],
+                    help="main: the protocol of the study. noreseed: odd (shuffled) runs pass --randomly-dont-reset-seed, so "
+                    "they change the order and nothing else. forked: every run also passes --forked (pytest-forked), one "
+                    "process per test. Both skip the developer test control.")
     ap.add_argument("--start", type=int, default=0, help="first run index; a suite too slow for one CI job runs as "
                     "several jobs over disjoint run ranges with the same seeds, joined by scripts/join_runs.py")
     a = ap.parse_args()
@@ -74,13 +82,14 @@ def main():
     gr.sh(["git", "-C", repo, "checkout", "-q", "FETCH_HEAD"])
     log = []
     ok, py = gr.install(repo, venv, log)
-    gr.sh(["uv", "pip", "install", "-q", "-p", py, "pytest-randomly<3.16", "freezegun", "pytest-mock"])
+    gr.sh(["uv", "pip", "install", "-q", "-p", py, "pytest-randomly<3.16", "freezegun", "pytest-mock"]
+          + (["pytest-forked==1.6.0"] if a.mode == "forked" else []))
     gr.fix_missing_modules(py, repo, r["Test_filename"], log)
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
-    res = {"stress": a.stress, "project": a.project, "sha": r["Project_Hash"], "category": r["flakiness category"], "install_ok": ok, "suites": {}}
+    res = {"mode": a.mode, "stress": a.stress, "project": a.project, "sha": r["Project_Hash"], "category": r["flakiness category"], "install_ok": ok, "suites": {}}
     # control: the known flaky human test, same number of runs, file order
     hc = collections.Counter(); hm = []
-    for i in range(a.runs):
+    for i in range(a.runs if a.mode == "main" else 0):
         out_res, _ = gr.run_once(py, repo, r["Test_funcname"], r["Test_filename"], 120)
         sts = [s for _, s, _ in out_res]
         st = "fail" if "fail" in sts else "error" if "error" in sts else "pass" if "pass" in sts else "skip"
@@ -90,14 +99,17 @@ def main():
         if i == 0 and (not out_res or all(s == "error" for s in sts)): break
     res["human"] = {"runs": sum(hc.values()), "passed": hc["pass"], "failed": hc["fail"], "errors": hc["error"],
                     "reproduced": hc["pass"] > 0 and hc["fail"] + hc["error"] > 0, "messages": hm}
-    sdirs = sorted({d for pat in a.suites.split(",") for d in glob.glob(f"{ROOT}/matched/{a.project}/{pat}/")})
+    pats = a.suites.split(",")
+    if a.suites.startswith("@"):  # @file.json: {project: [suite ids]}, the suites to run in each project
+        pats = json.load(open(f"{ROOT}/{a.suites[1:]}")).get(a.project, [])
+    sdirs = sorted({d for pat in pats for d in glob.glob(f"{ROOT}/matched/{a.project}/{pat}/")})
     for sdir in sdirs:
         sid = os.path.basename(sdir.rstrip("/"))
         model, prompt, sample = (sid.split("_") + ["", "", ""])[:3]
         dst = f"{repo}/zz_{sid}"; shutil.rmtree(dst, ignore_errors=True); os.makedirs(dst)
-        for f in glob.glob(f"{sdir}/*.py"):
+        for f in glob.glob(f"{sdir}/*.py") + glob.glob(f"{sdir}/cleaners.json"):
             # a conftest.py is copied only for the M1 and M2 mitigation suites (mitigations/seed_conftest.py, isolate_conftest.py)
-            if os.path.basename(f) == "__init__.py" or (os.path.basename(f) == "conftest.py" and not prompt.endswith(("seed", "iso"))): continue
+            if os.path.basename(f) == "__init__.py" or (os.path.basename(f) == "conftest.py" and not prompt.endswith(("seed", "iso", "isoplus", "clean"))): continue
             shutil.copy(f, dst)
         hist = collections.defaultdict(collections.Counter); first_fail = []
         # per run outcome of every test, one letter per run in run order (P pass, F fail, E error, S skip, - missing),
@@ -112,7 +124,7 @@ def main():
                                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
                 time.sleep(1)
             try:
-                out_res, tail = run_suite(py, repo, f"zz_{sid}", a.timeout, seed, randomize=(i % 2 == 1))
+                out_res, tail = run_suite(py, repo, f"zz_{sid}", a.timeout, seed, randomize=(i % 2 == 1), mode=a.mode)
             finally:
                 if noise:
                     os.killpg(noise.pid, signal.SIGKILL); noise.wait()

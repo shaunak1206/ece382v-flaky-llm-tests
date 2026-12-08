@@ -123,7 +123,10 @@ def main():
     ap.add_argument("--work", default="/tmp/quality_work"); ap.add_argument("--out", required=True)
     ap.add_argument("--suites", default="*_plain_*"); ap.add_argument("--mutants", type=int, default=40)
     ap.add_argument("--fixtures", action="store_true", help="also measure M1/M2 copies (*seed, *iso), with their conftest.py")
+    ap.add_argument("--drop", help="JSON file {project: {suite id: [test ids]}}: leave these tests out of the mutant runs "
+                    "(the strict mutation score: only tests that never failed in the 200 runs may kill a mutant)")
     a = ap.parse_args()
+    drop = json.load(open(a.drop)).get(a.project, {}) if a.drop else {}
     r = gr.row_for(a.project); t0 = time.time()
     T = json.load(open(f"{ROOT}/matched/targets.json"))[a.project]
     d = f"{a.work}/{a.project}"; repo = f"{d}/repo"; venv = f"{d}/venv"
@@ -149,6 +152,8 @@ def main():
         fixture = sid.split("_")[1].endswith(("seed", "iso"))
         if fixture and not a.fixtures:
             continue  # same tests as plain
+        if a.drop and sid not in drop:
+            continue  # strict run: only suites with a test to leave out (the others score the same as before)
         dst = f"{repo}/zz_{sid}"; shutil.rmtree(dst, ignore_errors=True); os.makedirs(dst)
         shutil.copy(f"{sdir}/test_gen.py", dst)
         if fixture:
@@ -156,6 +161,8 @@ def main():
         cov_json = f"{d}/cov_{sid}.json"
         _, clean = pytest(py, repo, [f"zz_{sid}"], ["--cov=.", f"--cov-report=json:{cov_json}", "--cov-config=/dev/null"], wall=900)
         passing = sorted(t for t, s in clean.items() if s == "pass")
+        dropped = [t for t in passing if t in set(drop.get(sid, []))]
+        passing = [t for t in passing if t not in set(dropped)]
         covered = stmts = 0
         if os.path.exists(cov_json):
             cj = json.load(open(cov_json))["files"]
@@ -164,7 +171,8 @@ def main():
                 if v:
                     covered += v["summary"]["covered_lines"]; stmts += v["summary"]["num_statements"]
         s = {"tests": len(clean), "passing": len(passing), "covered": covered, "statements": stmts,
-             "coverage": round(100 * covered / stmts, 1) if stmts else None, "mutants": 0, "killed": 0, "timeouts": 0}
+             "coverage": round(100 * covered / stmts, 1) if stmts else None, "mutants": 0, "killed": 0, "timeouts": 0,
+             "dropped": dropped}
         if passing:
             ids = node_ids(sid, passing)
             for f, m in picked:

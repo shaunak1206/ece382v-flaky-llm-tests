@@ -24,6 +24,9 @@ on:
       list:
         description: "project list file (matched_projects.txt, or matched_projects_od.txt for the order dependent arm)"
         default: "matched_projects.txt"
+      mode:
+        description: "main, noreseed (shuffled runs keep the seeds), or forked (one process per test)"
+        default: "main"
 
 jobs:
   plan:
@@ -60,7 +63,7 @@ jobs:
         run: |
           mkdir -p out
           python3 scripts/matched_run.py "${{ matrix.project }}" --work /tmp/mw --runs "${{ inputs.runs }}" \
-            --suites "${{ inputs.suites }}" --start "${{ inputs.start || 0 }}" ${{ inputs.stress == '1' && '--stress' || '' }} --out "out/${{ matrix.project }}.json" || true
+            --suites "${{ inputs.suites }}" --start "${{ inputs.start || 0 }}" --mode "${{ inputs.mode || 'main' }}" ${{ inputs.stress == '1' && '--stress' || '' }} --out "out/${{ matrix.project }}.json" || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
