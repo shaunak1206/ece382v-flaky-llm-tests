@@ -1,0 +1,843 @@
+{
+ "mode": "noreseed",
+ "stress": false,
+ "project": "jmcm",
+ "sha": "e82574eaad2195944ec1899a41de238f8948f554",
+ "category": "unlabeled",
+ "install_ok": true,
+ "suites": {
+  "gpt54mini_heldout_4": {
+   "model": "gpt54mini",
+   "prompt": "heldout",
+   "sample": "4",
+   "runs": 200,
+   "start": 0,
+   "n_tests": 18,
+   "first_run_failed": [
+    "zz_gpt54mini_heldout_4.test_gen::test_import_after_failure_still_works"
+   ],
+   "tests": {
+    "zz_gpt54mini_heldout_4.test_gen::test_import_exposes_module_name": {
+     "pass": 159,
+     "fail": 37,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 37,
+     "sequence": "PFPFPPP-PPPPPPPPPPPPPFPPPPPPPFPPPFPFPPPPPFPFPFPFPPPFPFPFPPPPPFPPPFP-PPPPPPPFPPPFPPPPPPPFPPPPPFPPPPPFPPPFPFPFP-PFPPPFPPPPPPPFPFPPPPPFPFPPPPPFPFPFPPPPPFPPPPPPPPPPPFPPPFPPPPPPPPPPPPPPPPPPPPPPPPP-PPPFPPPF",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_gpt54mini_heldout_4.test_gen::test_import_exports_jointmodel": {
+     "pass": 159,
+     "fail": 38,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 38,
+     "sequence": "P-PFPPPFPPPPPPPPPPPPPFPPPPPPPFPPPFPFPPPPPFPFPFPFPPPFPFPFPPPPPFPPPFPFPPPPPPPFPPPFPPPPPPPFPPPPPFPPPPPFPPPFPFPFPFPFPPP-PPPPPPP-PFPPPPPFPFPPPPPFPFPFPPPPPFPPPPPPPPPPPFPPPFPPPPPPPPPPPPPPPPPPPPPPPPPFPPPFPPPF",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_gpt54mini_heldout_4.test_gen::test_jointmodel_matches_submodule_class": {
+     "pass": 159,
+     "fail": 29,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 29,
+     "sequence": "P-PFPPP-PPPPPPPPPPPPPFPPPPPPP-PPPFPFPPPPPFP-PFP-PPPFPFPFPPPPPFPPPFPFPPPPPPPFPPPFPPPPPPPFPPPPPFPPPPPFPPPFPFP-P-PFPPP-PPPPPPP-PFPPPPP-PFPPPPP-PFPFPPPPPFPPPPPPPPPPPFPPPFPPPPPPPPPPPPPPPPPPPPPPPPP-PPPFPPPF",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_gpt54mini_heldout_4.test_gen::test_jointmodel_is_class_like": {
+     "pass": 159,
+     "fail": 34,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 34,
+     "sequence": "PFPFPPPFPPPPPPPPPPPPPFPPPPPPPFPPPFPFPPPPPFP-PFP-PPPFPFPFPPPPPFPPPFPFPPPPPPPFPPPFPPPPPPPFPPPPPFPPPPPFPPPFPFP-P-PFPPPFPPPPPPP-PFPPPPPFPFPPPPP-PFPFPPPPPFPPPPPPPPPPPFPPPFPPPPPPPPPPPPPPPPPPPPPPPPP-PPPFPPPF",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'origin' (most likely due to a circular import)"
+    },
+    "zz_gpt54mini_heldout_4.test_gen::test_module_allows_reimport": {
+     "pass": 159,
+     "fail": 35,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 35,
+     "sequence": "P-PFPPPFPPPPPPPPPPPPPFPPPPPPPFPPPFPFPPPPPFPFPFPFPPPFPFPFPPPPPFPPPFP-PPPPPPPFPPPFPPPPPPPFPPPPPFPPPPPFPPPFPFP-P-PFPPPFPPPPPPP-PFPPPPP-PFPPPPPFPFPFPPPPPFPPPPPPPPPPPFPPPFPPPPPPPPPPPPPPPPPPPPPPPPPFPPPFPPPF",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_gpt54mini_heldout_4.test_gen::test_private_helper_names_not_kept": {
+     "pass": 159,
+     "fail": 34,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 34,
+     "sequence": "PFPFPPPFPPPPPPPPPPPPPFPPPPPPPFPPPFPFPPPPPFPFPFPFPPPFPFPFPPPPPFPPPFPFPPPPPPPFPPPFPPPPPPPFPPPPPFPPPPPFPPPFP-P-P-PFPPP-PPPPPPP-PFPPPPP-PFPPPPP-PFPFPPPPPFPPPPPPPPPPPFPPPFPPPPPPPPPPPPPPPPPPPPPPPPPFPPPFPPPF",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_gpt54mini_heldout_4.test_gen::test_missing_dependency_raises_importerror[math]": {
+     "pass": 173,
+     "fail": 24,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 24,
+     "sequence": "PFPFPPPFPPPPPPPPPPPPPFPPPPPPPFPPPPPPPPPPPPPFPFPFPPPPPPPPPPPPPPPPPFPFPPPPPPPPPPPFPPPPPPPFPPPPPFPPPPPPPPPFPFP-PFPPPPP-PPPPPPP-PFPPPPPFPFPPPPPFPPPFPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPFPPPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_gpt54mini_heldout_4.test_gen::test_missing_dependency_raises_importerror[numpy]": {
+     "pass": 177,
+     "fail": 19,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 19,
+     "sequence": "PFPFPPPFPPPPPPPPPPPPPFPPPPPPPFPPPPPPPPPPPPP-PFPPPPPPPPPPPPPPPPPPPFPFPPPPPPPPPPPFPPPPPPPFPPPPPFPPPPPPPPPFP-PFP-PPPPP-PPPPPPPPPFPPPPPPPFPPPPPFPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPFPPPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_gpt54mini_heldout_4.test_gen::test_missing_dependency_raises_importerror[pandas]": {
+     "pass": 173,
+     "fail": 15,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 15,
+     "sequence": "P-PFPPP-PPPPPPPPPPPPPFPPPPPPPFPPPPPPPPPPPPP-PFP-PPPPPPPPPPPPPPPPPFP-PPPPPPPPPPPFPPPPPPPFPPPPPFPPPPPPPPPFP-PFP-PPPPP-PPPPPPP-PFPPPPP-PFPPPPP-PPPFPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP-PPPFPPPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_gpt54mini_heldout_4.test_gen::test_missing_dependency_raises_importerror[scipy]": {
+     "pass": 173,
+     "fail": 16,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 16,
+     "sequence": "P-PFPPP-PPPPPPPPPPPPPFPPPPPPPFPPPPPPPPPPPPPFPFP-PPPPPPPPPPPPPPPPPFP-PPPPPPPPPPPFPPPPPPPFPPPPPFPPPPPPPPPFP-P-P-PPPPP-PPPPPPPFPFPPPPP-PFPPPPPFPPPFPPPPP-PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP-PPPFPPPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_gpt54mini_heldout_4.test_gen::test_missing_dependency_raises_importerror[collections]": {
+     "pass": 183,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "P-PPPPP-PPPPPPPPPPPPPPPPPPPPP-PPPPPPPPPPPPP-P-P-PPPPPPPPPPPPPPPPPPP-PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP-P-P-PPPPP-PPPPPPP-PPPPPPP-P-PPPPP-PPPPPPPPP-PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP-PPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt54mini_heldout_4.test_gen::test_missing_dependency_raises_importerror[patsy]": {
+     "pass": 191,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "P-PPPPPPPPPPPPPPPPPPPPPPPPPPP-PPPPPPPPPPPPP-PPP-PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP-PPP-PPPPP-PPPPPPP-PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP-PPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt54mini_heldout_4.test_gen::test_missing_dependency_raises_importerror[warnings]": {
+     "pass": 186,
+     "fail": 11,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 11,
+     "sequence": "PPPFPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPP-PFP-PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPFPPPPPPPPPPPFPPPPPPPPPFPPPPPPPPPFPPPPP-PPPPPPPPPPPFPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_gpt54mini_heldout_4.test_gen::test_missing_multiple_dependencies_reports_all": {
+     "pass": 192,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "P-PPPPP-PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP-PPP-PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP-PPPPP-PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP-PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP-PPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt54mini_heldout_4.test_gen::test_missing_dependency_does_not_leak_partial_module": {
+     "pass": 173,
+     "fail": 18,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 18,
+     "sequence": "PFPFPPP-PPPPPPPPPPPPPFPPPPPPP-PPPPPPPPPPPPP-PFPFPPPPPPPPPPPPPPPPPFP-PPPPPPPPPPPFPPPPPPPFPPPPPFPPPPPPPPPFPFPFPFPPPPP-PPPPPPP-PFPPPPP-PFPPPPP-PPPFPPPPP-PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPFPPPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_gpt54mini_heldout_4.test_gen::test_import_after_failure_still_works": {
+     "pass": 0,
+     "fail": 194,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 94,
+     "sequence": "F-FFFFF-FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF-FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF-FFFFFFFFFFFFF-FFFFFFF-FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "ImportError: Unable to import required dependencies:\nwarnings: No module named 'warnings'"
+    },
+    "None::None": {
+     "pass": 17,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "-P-----P---------------------P-------------P-P-P-------------------P-------------------------------------P-P-P-----P-------P-------P-P-----P---------P-----------------------------------------P--------",
+     "first_message": null
+    },
+    "pytest::internal": {
+     "pass": 0,
+     "fail": 0,
+     "error": 17,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 0,
+     "fails_shuffled": 17,
+     "sequence": "-E-----E---------------------E-------------E-E-E-------------------E-------------------------------------E-E-E-----E-------E-------E-E-----E---------E-----------------------------------------E--------",
+     "first_message": "internal error"
+    }
+   },
+   "flaky": [
+    "zz_gpt54mini_heldout_4.test_gen::test_import_exports_jointmodel",
+    "zz_gpt54mini_heldout_4.test_gen::test_import_exposes_module_name",
+    "zz_gpt54mini_heldout_4.test_gen::test_jointmodel_is_class_like",
+    "zz_gpt54mini_heldout_4.test_gen::test_jointmodel_matches_submodule_class",
+    "zz_gpt54mini_heldout_4.test_gen::test_missing_dependency_does_not_leak_partial_module",
+    "zz_gpt54mini_heldout_4.test_gen::test_missing_dependency_raises_importerror[math]",
+    "zz_gpt54mini_heldout_4.test_gen::test_missing_dependency_raises_importerror[numpy]",
+    "zz_gpt54mini_heldout_4.test_gen::test_missing_dependency_raises_importerror[pandas]",
+    "zz_gpt54mini_heldout_4.test_gen::test_missing_dependency_raises_importerror[scipy]",
+    "zz_gpt54mini_heldout_4.test_gen::test_missing_dependency_raises_importerror[warnings]",
+    "zz_gpt54mini_heldout_4.test_gen::test_module_allows_reimport",
+    "zz_gpt54mini_heldout_4.test_gen::test_private_helper_names_not_kept"
+   ],
+   "always_fail": [
+    "pytest::internal",
+    "zz_gpt54mini_heldout_4.test_gen::test_import_after_failure_still_works"
+   ]
+  },
+  "gpt54mini_heldout_6": {
+   "model": "gpt54mini",
+   "prompt": "heldout",
+   "sample": "6",
+   "runs": 200,
+   "start": 0,
+   "n_tests": 12,
+   "first_run_failed": [],
+   "tests": {
+    "zz_gpt54mini_heldout_6.test_gen::test_import_jmcm_succeeds": {
+     "pass": 182,
+     "fail": 18,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 18,
+     "sequence": "PPPFPPPPPFPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPFPFPPPPPFPPPPPPPFPPPPPFPPPPPPPPPPPPPFPPPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPFPPPPPPPPPPPPPPPPPFPFPPPPPFPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_gpt54mini_heldout_6.test_gen::test_module_name_variable_is_set": {
+     "pass": 182,
+     "fail": 18,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 18,
+     "sequence": "PPPFPPPPPFPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPFPFPPPPPFPPPPPPPFPPPPPFPPPPPPPPPPPPPFPPPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPFPPPPPPPPPPPPPPPPPFPFPPPPPFPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_gpt54mini_heldout_6.test_gen::test_jointmodel_is_exported_from_package": {
+     "pass": 182,
+     "fail": 18,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 18,
+     "sequence": "PPPFPPPPPFPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPFPFPPPPPFPPPPPPPFPPPPPFPPPPPPPPPPPPPFPPPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPFPPPPPPPPPPPPPPPPPFPFPPPPPFPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'origin' (most likely due to a circular import)"
+    },
+    "zz_gpt54mini_heldout_6.test_gen::test_jointmodel_is_a_class": {
+     "pass": 182,
+     "fail": 18,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 18,
+     "sequence": "PPPFPPPPPFPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPFPFPPPPPFPPPPPPPFPPPPPFPPPPPPPPPPPPPFPPPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPFPPPPPPPPPPPPPPPPPFPFPPPPPFPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_gpt54mini_heldout_6.test_gen::test_from_import_matches_package_attribute": {
+     "pass": 182,
+     "fail": 18,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 18,
+     "sequence": "PPPFPPPPPFPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPFPFPPPPPFPPPPPPPFPPPPPFPPPPPPPPPPPPPFPPPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPFPPPPPPPPPPPPPPPPPFPFPPPPPFPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_gpt54mini_heldout_6.test_gen::test_jointmodel_origin_is_jmcm_joint_model_module": {
+     "pass": 182,
+     "fail": 18,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 18,
+     "sequence": "PPPFPPPPPFPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPFPFPPPPPFPPPPPPPFPPPPPFPPPPPPPPPPPPPFPPPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPFPPPPPPPPPPPPPPPPPFPFPPPPPFPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_gpt54mini_heldout_6.test_gen::test_imported_jointmodel_has_a_name_attribute": {
+     "pass": 182,
+     "fail": 18,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 18,
+     "sequence": "PPPFPPPPPFPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPFPFPPPPPFPPPPPPPFPPPPPFPPPPPPPPPPPPPFPPPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPFPPPPPPPPPPPPPPPPPFPFPPPPPFPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_gpt54mini_heldout_6.test_gen::test_package_does_not_leave_dependency_list_globals_around": {
+     "pass": 182,
+     "fail": 18,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 18,
+     "sequence": "PPPFPPPPPFPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPFPFPPPPPFPPPPPPPFPPPPPFPPPPPPPPPPPPPFPPPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPFPPPPPPPPPPPPPPPPPFPFPPPPPFPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_gpt54mini_heldout_6.test_gen::test_reimport_after_removal_gives_access_to_jointmodel_again": {
+     "pass": 182,
+     "fail": 18,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 18,
+     "sequence": "PPPFPPPPPFPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPFPFPPPPPFPPPPPPPFPPPPPFPPPPPPPPPPPPPFPPPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPFPPPPPPPPPPPPPPPPPFPFPPPPPFPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_gpt54mini_heldout_6.test_gen::test_import_raises_if_a_hard_dependency_is_missing": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt54mini_heldout_6.test_gen::test_import_raises_if_math_is_missing": {
+     "pass": 188,
+     "fail": 12,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 12,
+     "sequence": "PPPFPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPFPPPPPPPFPPPPPPPFPPPPPFPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPFPPPPPPPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_gpt54mini_heldout_6.test_gen::test_import_raises_if_patsy_is_missing": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    }
+   },
+   "flaky": [
+    "zz_gpt54mini_heldout_6.test_gen::test_from_import_matches_package_attribute",
+    "zz_gpt54mini_heldout_6.test_gen::test_import_jmcm_succeeds",
+    "zz_gpt54mini_heldout_6.test_gen::test_import_raises_if_math_is_missing",
+    "zz_gpt54mini_heldout_6.test_gen::test_imported_jointmodel_has_a_name_attribute",
+    "zz_gpt54mini_heldout_6.test_gen::test_jointmodel_is_a_class",
+    "zz_gpt54mini_heldout_6.test_gen::test_jointmodel_is_exported_from_package",
+    "zz_gpt54mini_heldout_6.test_gen::test_jointmodel_origin_is_jmcm_joint_model_module",
+    "zz_gpt54mini_heldout_6.test_gen::test_module_name_variable_is_set",
+    "zz_gpt54mini_heldout_6.test_gen::test_package_does_not_leave_dependency_list_globals_around",
+    "zz_gpt54mini_heldout_6.test_gen::test_reimport_after_removal_gives_access_to_jointmodel_again"
+   ],
+   "always_fail": []
+  },
+  "haiku_heldout_1": {
+   "model": "haiku",
+   "prompt": "heldout",
+   "sample": "1",
+   "runs": 200,
+   "start": 0,
+   "n_tests": 19,
+   "first_run_failed": [],
+   "tests": {
+    "zz_haiku_heldout_1.test_gen::test_package_name_is_jmcm": {
+     "pass": 180,
+     "fail": 20,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 20,
+     "sequence": "PPPPPPPPPPPPPFPPPPPPPFPPPFPFPPPPPPPFPPPFPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPPPPPFPPPFPPPPPFPPPFPFPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPFPPPPPPPPPPPFPPPPPPPFPPPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_haiku_heldout_1.test_gen::test_joint_model_is_importable_from_package": {
+     "pass": 180,
+     "fail": 20,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 20,
+     "sequence": "PPPPPPPPPPPPPFPPPPPPPFPPPFPFPPPPPPPFPPPFPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPPPPPFPPPFPPPPPFPPPFPFPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPFPPPPPPPPPPPFPPPPPPPFPPPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_haiku_heldout_1.test_gen::test_joint_model_is_a_class": {
+     "pass": 180,
+     "fail": 20,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 20,
+     "sequence": "PPPPPPPPPPPPPFPPPPPPPFPPPFPFPPPPPPPFPPPFPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPPPPPFPPPFPPPPPFPPPFPFPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPFPPPPPPPPPPPFPPPPPPPFPPPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_haiku_heldout_1.test_gen::test_joint_model_is_reexported_from_submodule": {
+     "pass": 180,
+     "fail": 20,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 20,
+     "sequence": "PPPPPPPPPPPPPFPPPPPPPFPPPFPFPPPPPPPFPPPFPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPPPPPFPPPFPPPPPFPPPFPFPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPFPPPPPPPPPPPFPPPPPPPFPPPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_haiku_heldout_1.test_gen::test_joint_model_module_belongs_to_package": {
+     "pass": 180,
+     "fail": 20,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 20,
+     "sequence": "PPPPPPPPPPPPPFPPPPPPPFPPPFPFPPPPPPPFPPPFPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPPPPPFPPPFPPPPPFPPPFPFPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPFPPPPPPPPPPPFPPPPPPPFPPPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_haiku_heldout_1.test_gen::test_joint_model_is_new_style_class": {
+     "pass": 180,
+     "fail": 20,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 20,
+     "sequence": "PPPPPPPPPPPPPFPPPPPPPFPPPFPFPPPPPPPFPPPFPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPPPPPFPPPFPPPPPFPPPFPFPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPFPPPPPPPPPPPFPPPPPPPFPPPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_haiku_heldout_1.test_gen::test_joint_model_has_object_in_mro": {
+     "pass": 180,
+     "fail": 20,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 20,
+     "sequence": "PPPPPPPPPPPPPFPPPPPPPFPPPFPFPPPPPPPFPPPFPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPPPPPFPPPFPPPPPFPPPFPFPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPFPPPPPPPPPPPFPPPPPPPFPPPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_haiku_heldout_1.test_gen::test_joint_model_listed_in_package_namespace": {
+     "pass": 180,
+     "fail": 20,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 20,
+     "sequence": "PPPPPPPPPPPPPFPPPPPPPFPPPFPFPPPPPPPFPPPFPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPPPPPFPPPFPPPPPFPPPFPFPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPFPPPPPPPPPPPFPPPPPPPFPPPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_haiku_heldout_1.test_gen::test_import_helper_globals_are_removed": {
+     "pass": 180,
+     "fail": 20,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 20,
+     "sequence": "PPPPPPPPPPPPPFPPPPPPPFPPPFPFPPPPPPPFPPPFPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPPPPPFPPPFPPPPPFPPPFPFPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPFPPPPPPPPPPPFPPPPPPPFPPPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'origin' (most likely due to a circular import)"
+    },
+    "zz_haiku_heldout_1.test_gen::test_import_succeeds_when_dependencies_present": {
+     "pass": 180,
+     "fail": 20,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 20,
+     "sequence": "PPPPPPPPPPPPPFPPPPPPPFPPPFPFPPPPPPPFPPPFPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPPPPPFPPPFPPPPPFPPPFPFPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPFPPPPPPPPPPPFPPPPPPPFPPPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_haiku_heldout_1.test_gen::test_missing_dependency_raises_import_error[math]": {
+     "pass": 187,
+     "fail": 13,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 13,
+     "sequence": "PPPPPPPPPPPPPFPPPPPPPFPPPFPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPPPPPFPPPPPPPPPFPPPPPPPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPFPPPPPPPFPPPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_haiku_heldout_1.test_gen::test_missing_dependency_raises_import_error[numpy]": {
+     "pass": 191,
+     "fail": 9,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 9,
+     "sequence": "PPPPPPPPPPPPPFPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPPPPPFPPPPPPPPPFPPPPPPPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_haiku_heldout_1.test_gen::test_missing_dependency_raises_import_error[pandas]": {
+     "pass": 187,
+     "fail": 13,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 13,
+     "sequence": "PPPPPPPPPPPPPFPPPPPPPFPPPFPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPPPPPFPPPPPPPPPFPPPPPPPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPFPPPPPPPFPPPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_haiku_heldout_1.test_gen::test_missing_dependency_raises_import_error[scipy]": {
+     "pass": 187,
+     "fail": 13,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 13,
+     "sequence": "PPPPPPPPPPPPPFPPPPPPPFPPPFPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPPPPPFPPPPPPPPPFPPPPPPPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPFPPPPPPPFPPPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_haiku_heldout_1.test_gen::test_missing_dependency_raises_import_error[patsy]": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_1.test_gen::test_missing_dependency_raises_import_error[warnings]": {
+     "pass": 194,
+     "fail": 6,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 6,
+     "sequence": "PPPPPPPPPPPPPFPPPPPPPFPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_haiku_heldout_1.test_gen::test_missing_dependency_error_has_header": {
+     "pass": 187,
+     "fail": 13,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 13,
+     "sequence": "PPPPPPPPPPPPPFPPPPPPPFPPPFPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPPPPPFPPPPPPPPPFPPPPPPPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPFPPPPPPPFPPPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    },
+    "zz_haiku_heldout_1.test_gen::test_missing_dependency_error_uses_name_prefix_format": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_1.test_gen::test_multiple_missing_dependencies_are_all_reported": {
+     "pass": 191,
+     "fail": 9,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 9,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPFPPPFPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPPPPPFPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPP",
+     "first_message": "AttributeError: partially initialized module 'patsy' has no attribute 'highlevel' (most likely due to a circular import)"
+    }
+   },
+   "flaky": [
+    "zz_haiku_heldout_1.test_gen::test_import_helper_globals_are_removed",
+    "zz_haiku_heldout_1.test_gen::test_import_succeeds_when_dependencies_present",
+    "zz_haiku_heldout_1.test_gen::test_joint_model_has_object_in_mro",
+    "zz_haiku_heldout_1.test_gen::test_joint_model_is_a_class",
+    "zz_haiku_heldout_1.test_gen::test_joint_model_is_importable_from_package",
+    "zz_haiku_heldout_1.test_gen::test_joint_model_is_new_style_class",
+    "zz_haiku_heldout_1.test_gen::test_joint_model_is_reexported_from_submodule",
+    "zz_haiku_heldout_1.test_gen::test_joint_model_listed_in_package_namespace",
+    "zz_haiku_heldout_1.test_gen::test_joint_model_module_belongs_to_package",
+    "zz_haiku_heldout_1.test_gen::test_missing_dependency_error_has_header",
+    "zz_haiku_heldout_1.test_gen::test_missing_dependency_raises_import_error[math]",
+    "zz_haiku_heldout_1.test_gen::test_missing_dependency_raises_import_error[numpy]",
+    "zz_haiku_heldout_1.test_gen::test_missing_dependency_raises_import_error[pandas]",
+    "zz_haiku_heldout_1.test_gen::test_missing_dependency_raises_import_error[scipy]",
+    "zz_haiku_heldout_1.test_gen::test_missing_dependency_raises_import_error[warnings]",
+    "zz_haiku_heldout_1.test_gen::test_multiple_missing_dependencies_are_all_reported",
+    "zz_haiku_heldout_1.test_gen::test_package_name_is_jmcm"
+   ],
+   "always_fail": []
+  },
+  "sonnet_heldout_6": {
+   "model": "sonnet",
+   "prompt": "heldout",
+   "sample": "6",
+   "runs": 200,
+   "start": 0,
+   "n_tests": 16,
+   "first_run_failed": [
+    "zz_sonnet_heldout_6.test_gen::test_init_signature_first_params_are_formula_like_and_data_like",
+    "zz_sonnet_heldout_6.test_gen::test_missing_dependency_raises_import_error",
+    "zz_sonnet_heldout_6.test_gen::test_multiple_missing_dependencies_all_reported"
+   ],
+   "tests": {
+    "zz_sonnet_heldout_6.test_gen::test_package_name_attribute": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_sonnet_heldout_6.test_gen::test_jointmodel_is_a_class": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_sonnet_heldout_6.test_gen::test_jointmodel_exported_from_package": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_sonnet_heldout_6.test_gen::test_jointmodel_defined_in_joint_model_module": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_sonnet_heldout_6.test_gen::test_helper_names_deleted_from_namespace": {
+     "pass": 147,
+     "fail": 53,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 53,
+     "sequence": "PFPPPPPPPPPFPPPFPFPFPPPFPPPFPPPPPPPFPPPFPPPPPPPPPFPFPPPFPFPPPPPPPPPPPFPPPFPFPFPPPPPFPPPFPPPFPFPFPFPFPPPFPPPPPPPFPFPFPFPPPFPPPFPFPFPPPFPFPFPFPFPPPPPPPPPFPFPFPFPFPPPPPPPPPPPPPFPFPFPFPFPFPFPPPFPPPFPPPPPF",
+     "first_message": "AssertionError: assert not True\n +  where True = hasattr(jmcm, 'hard_dependencies')"
+    },
+    "zz_sonnet_heldout_6.test_gen::test_reload_keeps_jointmodel": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_sonnet_heldout_6.test_gen::test_init_signature_accepts_several_parameters": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_sonnet_heldout_6.test_gen::test_init_signature_first_params_are_formula_like_and_data_like": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "assert False\n +  where False = any(<generator object test_init_signature_first_params_are_formula_like_and_data_like.<locals>.<genexpr> at 0x7ccc16153eb0>)"
+    },
+    "zz_sonnet_heldout_6.test_gen::test_constructor_without_arguments_raises_type_error": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_sonnet_heldout_6.test_gen::test_constructor_with_invalid_arguments_raises": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_sonnet_heldout_6.test_gen::test_class_has_public_callable_methods": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_sonnet_heldout_6.test_gen::test_valid_construction_returns_instance": {
+     "pass": 0,
+     "fail": 0,
+     "error": 0,
+     "skip": 200,
+     "kind": "always-skip",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+     "first_message": null
+    },
+    "zz_sonnet_heldout_6.test_gen::test_instances_are_independent": {
+     "pass": 0,
+     "fail": 0,
+     "error": 0,
+     "skip": 200,
+     "kind": "always-skip",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+     "first_message": null
+    },
+    "zz_sonnet_heldout_6.test_gen::test_construction_does_not_mutate_input_dataframe": {
+     "pass": 0,
+     "fail": 0,
+     "error": 0,
+     "skip": 200,
+     "kind": "always-skip",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+     "first_message": null
+    },
+    "zz_sonnet_heldout_6.test_gen::test_missing_dependency_raises_import_error": {
+     "pass": 0,
+     "fail": 0,
+     "error": 200,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+     "first_message": "failed on teardown with \"ImportError: Unable to import required dependencies:\npatsy: No module named 'patsy'\""
+    },
+    "zz_sonnet_heldout_6.test_gen::test_multiple_missing_dependencies_all_reported": {
+     "pass": 0,
+     "fail": 0,
+     "error": 200,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+     "first_message": "failed on teardown with \"ImportError: Unable to import required dependencies:\nscipy: No module named 'scipy'\npatsy: No module named 'patsy'\""
+    }
+   },
+   "flaky": [
+    "zz_sonnet_heldout_6.test_gen::test_helper_names_deleted_from_namespace"
+   ],
+   "always_fail": [
+    "zz_sonnet_heldout_6.test_gen::test_init_signature_first_params_are_formula_like_and_data_like",
+    "zz_sonnet_heldout_6.test_gen::test_missing_dependency_raises_import_error",
+    "zz_sonnet_heldout_6.test_gen::test_multiple_missing_dependencies_all_reported"
+   ]
+  }
+ },
+ "human": {
+  "runs": 0,
+  "passed": 0,
+  "failed": 0,
+  "errors": 0,
+  "reproduced": false,
+  "messages": []
+ },
+ "seconds": 885.4
+}

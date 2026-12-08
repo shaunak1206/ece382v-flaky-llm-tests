@@ -1,0 +1,705 @@
+{
+ "mode": "forked",
+ "stress": false,
+ "project": "pylabeledrf",
+ "sha": "23e2c2b2c73d35b6c87dd332b45da8d31c0ea63f",
+ "category": "random",
+ "install_ok": true,
+ "suites": {
+  "gpt41mini_heldout_1": {
+   "model": "gpt41mini",
+   "prompt": "heldout",
+   "sample": "1",
+   "runs": 200,
+   "start": 0,
+   "n_tests": 17,
+   "first_run_failed": [
+    "zz_gpt41mini_heldout_1.test_gen::test_collapse_node_ELRF_valid_and_invalid",
+    "zz_gpt41mini_heldout_1.test_gen::test_computeLRF_islands_mismatch_raises",
+    "zz_gpt41mini_heldout_1.test_gen::test_extend_node_valid_behavior",
+    "zz_gpt41mini_heldout_1.test_gen::test_mutateLabeledTree_no_modifies_input",
+    "zz_gpt41mini_heldout_1.test_gen::test_mutateLabeledTree_p_flip_one_always_flips",
+    "zz_gpt41mini_heldout_1.test_gen::test_mutateLabeledTree_p_flip_zero_never_flips"
+   ],
+   "tests": {
+    "zz_gpt41mini_heldout_1.test_gen::test_computeLRF_identical_trees_equal_zero": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_computeLRF_single_flip_difference": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_computeLRF_different_tree_topologies": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_computeLRF_islands_mismatch_raises": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_computeLRF_islands_mismatch_raises():\n        # Manually construct scenario with mismatch number of islands to test error\n        # This is tricky - so make two trees with different numbers of good edges\n    \n        # Tree 1 simpler, tree 2 more complex -> likely different number of island"
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_mutateLabeledTree_no_modifies_input": {
+     "pass": 34,
+     "fail": 166,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 83,
+     "fails_shuffled": 83,
+     "sequence": "FPFFFFFFPFFFPFFFFFFPFFPFFFFPFPFFFFFFFFFFFFFPFPFFPFFFFFFFFFFFFFFFFFPPPPFFFFFFFFFFFFPPFFFPFFFFFFFFFFPFFPFFFFFFPPFFFFFFFFFFFFPFFFFFPFFFFFFFFFFFFFFPFFFFPFFFPPFFFFFFPFFFFFFPFFFFFFPFFFPFFFFPFFFPPFFFFFFFFFFF",
+     "first_message": "def test_mutateLabeledTree_no_modifies_input():\n        # Verify mutateLabeledTree returns a new tree and does not modify original input\n        t = dendropy.Tree.get(data=\"((A,B),(C,D));\", schema='newick')\n        for node in t.internal_nodes():\n            node.label = 'speciation'\n        t.seed_"
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_mutateLabeledTree_prob_flip_behavior": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_flip_node_speciation_to_duplication_and_back": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_flip_node_invalid_label_raises": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_collapse_node_LRF_collapses_edge": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_collapse_node_ELRF_valid_and_invalid": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dce03d009a0>\n\n    def test_collapse_node_ELRF_valid_and_invalid(monkeypatch):\n        # Setup tree with two internal nodes: one with label equal to parent, one not\n        t = dendropy.Tree.get(data=_make_simple_tree_newick(), schema='newic"
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_extend_node_invalid_degree_raises": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_extend_node_valid_behavior": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dce03d00850>\n\n    def test_extend_node_valid_behavior(monkeypatch):\n        # patch random.shuffle and randint to deterministic behavior\n        calls = []\n        def fake_shuffle(x):\n            calls.append(list(x))\n        def fake_rand"
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_mutateLabeledTree_zero_edits_returns_clone": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_mutateLabeledTree_invalid_model_raises": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_computeLRF_with_trees_no_common_goodedges": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_mutateLabeledTree_p_flip_zero_never_flips": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dce03d00f10>\n\n    def test_mutateLabeledTree_p_flip_zero_never_flips(monkeypatch):\n        # If p_flip = 0, flips never occur\n        t = dendropy.Tree.get(data=_make_simple_tree_newick(), schema='newick')\n        for node in t.internal_nod"
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_mutateLabeledTree_p_flip_one_always_flips": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dce03b72040>\n\n    def test_mutateLabeledTree_p_flip_one_always_flips(monkeypatch):\n        # If p_flip = 1, always flips happen\n        t = dendropy.Tree.get(data=_make_simple_tree_newick(), schema='newick')\n        for node in t.internal_n"
+    }
+   },
+   "flaky": [
+    "zz_gpt41mini_heldout_1.test_gen::test_mutateLabeledTree_no_modifies_input"
+   ],
+   "always_fail": [
+    "zz_gpt41mini_heldout_1.test_gen::test_collapse_node_ELRF_valid_and_invalid",
+    "zz_gpt41mini_heldout_1.test_gen::test_computeLRF_islands_mismatch_raises",
+    "zz_gpt41mini_heldout_1.test_gen::test_extend_node_valid_behavior",
+    "zz_gpt41mini_heldout_1.test_gen::test_mutateLabeledTree_p_flip_one_always_flips",
+    "zz_gpt41mini_heldout_1.test_gen::test_mutateLabeledTree_p_flip_zero_never_flips"
+   ]
+  },
+  "gpt41mini_heldout_2": {
+   "model": "gpt41mini",
+   "prompt": "heldout",
+   "sample": "2",
+   "runs": 200,
+   "start": 0,
+   "n_tests": 19,
+   "first_run_failed": [
+    "zz_gpt41mini_heldout_2.test_gen::test_collapse_node_LRF",
+    "zz_gpt41mini_heldout_2.test_gen::test_collapse_node_unsupported_model",
+    "zz_gpt41mini_heldout_2.test_gen::test_computeLRF_different_topologies",
+    "zz_gpt41mini_heldout_2.test_gen::test_computeLRF_raise_unequal_number_of_islands",
+    "zz_gpt41mini_heldout_2.test_gen::test_computeLRF_raises_for_unprocessed_island_in_t2",
+    "zz_gpt41mini_heldout_2.test_gen::test_computeLRF_simple_difference_substitution",
+    "zz_gpt41mini_heldout_2.test_gen::test_extend_node_invalid_degree_raises",
+    "zz_gpt41mini_heldout_2.test_gen::test_extend_node_success",
+    "zz_gpt41mini_heldout_2.test_gen::test_extend_node_unsupported_model_raises"
+   ],
+   "tests": {
+    "zz_gpt41mini_heldout_2.test_gen::test_computeLRF_identical_trees_zero_distance": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_computeLRF_simple_difference_substitution": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_computeLRF_simple_difference_substitution():\n        t1 = make_tree(\"((A,B),(C,D));\", [\"speciation\", \"duplication\"])\n        t2 = make_tree(\"((A,B),(C,D));\", [\"duplication\", \"duplication\"])\n        dist = computeLRF(t1, t2)\n>       assert dist > 0\nE       assert 0 > 0\n\nzz_gpt41mini_heldout_"
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_computeLRF_different_topologies": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_computeLRF_different_topologies():\n        t1 = make_tree(\"((A,B),(C,D));\", [\"speciation\", \"speciation\"])\n        t2 = make_tree(\"((A,C),(B,D));\", [\"speciation\", \"speciation\"])\n        dist = computeLRF(t1, t2)\n>       assert dist > 0\nE       assert 0 > 0\n\nzz_gpt41mini_heldout_2/test_gen.py"
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_computeLRF_no_goodedges_single_island": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_computeLRF_raise_unequal_number_of_islands": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_computeLRF_raise_unequal_number_of_islands():\n        # Create trees with artificial bipartitions to trigger island count mismatch\n        t1 = make_tree(\"((A,B),(C,D));\", [\"speciation\"])\n        t2 = make_tree(\"((A,B),(C,D));\", [\"speciation\"])\n        # Manually break t2 islands by changin"
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_mutateLabeledTree_flips_and_collapses": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_mutateLabeledTree_expand_collapse": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_flip_node_changes_label": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_flip_node_raises_for_invalid_label": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_collapse_node_LRF": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_collapse_node_LRF():\n        t = make_tree(\"((A,B),(C,D));\", [\"speciation\", \"duplication\"])\n>       n = next(t.internal_nodes())\nE       TypeError: 'list' object is not an iterator\n\nzz_gpt41mini_heldout_2/test_gen.py:108: TypeError"
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_collapse_node_ELRF_valid": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_collapse_node_ELRF_invalid_raises": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_collapse_node_unsupported_model": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_collapse_node_unsupported_model():\n        t = make_tree(\"((A,B),(C,D));\", [\"speciation\", \"duplication\"])\n>       n = next(t.internal_nodes())\nE       TypeError: 'list' object is not an iterator\n\nzz_gpt41mini_heldout_2/test_gen.py:142: TypeError"
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_extend_node_invalid_degree_raises": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_extend_node_invalid_degree_raises():\n        t = make_tree(\"((A,B),(C,D));\", [\"speciation\", \"duplication\"])\n>       n = next(t.internal_nodes())\nE       TypeError: 'list' object is not an iterator\n\nzz_gpt41mini_heldout_2/test_gen.py:148: TypeError"
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_extend_node_success": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_extend_node_success():\n        t = make_tree(\"((A,B,C),(D,E,F));\", [\"speciation\", \"duplication\", \"speciation\"])\n>       n = next(t.internal_nodes())\nE       TypeError: 'list' object is not an iterator\n\nzz_gpt41mini_heldout_2/test_gen.py:159: TypeError"
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_extend_node_unsupported_model_raises": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_extend_node_unsupported_model_raises():\n        t = make_tree(\"((A,B,C),(D,E,F));\", [\"speciation\", \"duplication\", \"speciation\"])\n>       n = next(t.internal_nodes())\nE       TypeError: 'list' object is not an iterator\n\nzz_gpt41mini_heldout_2/test_gen.py:169: TypeError"
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_mutateLabeledTree_returns_new_tree_not_same_object": {
+     "pass": 180,
+     "fail": 20,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 10,
+     "fails_shuffled": 10,
+     "sequence": "PPPPPPPPPPPPPPFPPPFPPPFPPPPPPPPPPFPPPPPPPPPPPPPPPFPPPFPPPPPPPPPPPPPPPPPFPPFPPPPFPPPPPPPPPPPPPPFPPPPPPPPPFPPPPPPPPPPFPPPPPFPPFPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPFPPPFPPPPPPPPFPFPPPPPPPPPPP",
+     "first_message": "def test_mutateLabeledTree_returns_new_tree_not_same_object():\n        t = make_tree(\"((A,B),(C,D));\", [\"speciation\", \"duplication\"])\n>       mt = mutateLabeledTree(t, n=2, p_flip=0.5)\n\nzz_gpt41mini_heldout_2/test_gen.py:175: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _"
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_mutateLabeledTree_no_edits_returns_identical_tree": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_computeLRF_raises_for_unprocessed_island_in_t2": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70521ed1aca0>\n\n    def test_computeLRF_raises_for_unprocessed_island_in_t2(monkeypatch):\n        # To force the condition with False in processed2 and raise error\n        t = make_tree(\"((A,B),(C,D));\", [\"speciation\", \"duplication\"])\n    \n  "
+    }
+   },
+   "flaky": [
+    "zz_gpt41mini_heldout_2.test_gen::test_mutateLabeledTree_returns_new_tree_not_same_object"
+   ],
+   "always_fail": [
+    "zz_gpt41mini_heldout_2.test_gen::test_collapse_node_LRF",
+    "zz_gpt41mini_heldout_2.test_gen::test_collapse_node_unsupported_model",
+    "zz_gpt41mini_heldout_2.test_gen::test_computeLRF_different_topologies",
+    "zz_gpt41mini_heldout_2.test_gen::test_computeLRF_raise_unequal_number_of_islands",
+    "zz_gpt41mini_heldout_2.test_gen::test_computeLRF_raises_for_unprocessed_island_in_t2",
+    "zz_gpt41mini_heldout_2.test_gen::test_computeLRF_simple_difference_substitution",
+    "zz_gpt41mini_heldout_2.test_gen::test_extend_node_invalid_degree_raises",
+    "zz_gpt41mini_heldout_2.test_gen::test_extend_node_success",
+    "zz_gpt41mini_heldout_2.test_gen::test_extend_node_unsupported_model_raises"
+   ]
+  },
+  "gpt41mini_heldout_7": {
+   "model": "gpt41mini",
+   "prompt": "heldout",
+   "sample": "7",
+   "runs": 200,
+   "start": 0,
+   "n_tests": 18,
+   "first_run_failed": [
+    "zz_gpt41mini_heldout_7.test_gen::test_computeLRF_island_mismatch_raises",
+    "zz_gpt41mini_heldout_7.test_gen::test_computeLRF_large_balanced_tree",
+    "zz_gpt41mini_heldout_7.test_gen::test_computeLRF_symmetric_difference_with_substitution",
+    "zz_gpt41mini_heldout_7.test_gen::test_computeLRF_unlabeled_internal_nodes_error",
+    "zz_gpt41mini_heldout_7.test_gen::test_extend_node_invalid_model_raises",
+    "zz_gpt41mini_heldout_7.test_gen::test_mutateLabeledTree_no_edits_returns_same_topology"
+   ],
+   "tests": {
+    "zz_gpt41mini_heldout_7.test_gen::test_computeLRF_identical_trees": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_computeLRF_simple_duplication_flip": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_computeLRF_different_topology": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_computeLRF_unlabeled_internal_nodes_error": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_computeLRF_unlabeled_internal_nodes_error():\n        # Internal nodes missing labels, should raise error because identify_labelled_bipartitions expects labels\n        newick = \"((A,B),(C,D));\"\n        # Leave internal nodes unlabeled\n        taxa = dendropy.TaxonNamespace()\n        t1 = den"
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_computeLRF_island_mismatch_raises": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_computeLRF_island_mismatch_raises():\n        # Force island count mismatch by providing trees with different leaf sets\n        newick1 = \"((A,B),(C,D));\"\n        newick2 = \"((A,B),(C,E));\"\n        labels = ['speciation','speciation']\n        taxa1 = dendropy.TaxonNamespace()\n        taxa2 ="
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_mutateLabeledTree_no_edits_returns_same_topology": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_mutateLabeledTree_no_edits_returns_same_topology():\n        # With 0 edits, tree returned should be identical in labels and topology\n        newick = \"((A,B),(C,D));\"\n        labels = ['speciation', 'duplication']\n        t = tree_from_newick(newick, labels)\n        t_out = mutateLabeledTre"
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_mutateLabeledTree_flip_node_changes_label": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_mutateLabeledTree_collapse_and_extend_modify_tree": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_mutateLabeledTree_invalid_model_raises": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_flip_node_speciation_to_duplication_and_back": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_flip_node_invalid_label_raises": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_extend_node_invalid_model_raises": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_extend_node_invalid_model_raises():\n        from pylabeledrf.computeLRF import extend_node\n        newick = \"(((A,B),C),(D,E));\"\n        labels = ['speciation', 'duplication', 'speciation']\n        t = tree_from_newick(newick, labels)\n>       node = next(n for n in t.internal_nodes() if len"
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_extend_node_insufficient_degree_raises": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_computeLRF_large_balanced_tree": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_computeLRF_large_balanced_tree():\n        # Create balanced tree with 8 leaves and all 'speciation' labels\n        newick = \"((((A,B),(C,D)),((E,F),(G,H))));\"\n        labels = ['speciation'] * 7  # internal nodes excluding root\n        t1 = tree_from_newick(newick, labels)\n        t2 = tree"
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_computeLRF_symmetric_difference_with_substitution": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_computeLRF_symmetric_difference_with_substitution():\n        # Create two similar trees but with disjoint label sets for islands\n        newick = \"((A,B),(C,D));\"\n        labels1 = ['speciation', 'duplication']\n        labels2 = ['duplication', 'speciation']\n        t1 = tree_from_newick(ne"
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_computeLRF_single_island": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_mutateLabeledTree_multiple_edits": {
+     "pass": 132,
+     "fail": 68,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 36,
+     "fails_shuffled": 32,
+     "sequence": "PFFFPFPFPPPFPPPFPPPPPFPPPFPFPPPPPPFFFFFPPPPPPPPPPPFPPFFFFFFPPFPFFPFFPPPPFPFPFPFFFPPPFPPPPPPFFFPPPPPPPPPPPFPPPFPPFPPPFPPFPPFPPFFPPPFPFPPPPPFPPPPFPPFPPPFFFPPPFPFFFPFPFPPPFPPFPPPPPFPPPPFPPPFFFPPPPFPFPPPP",
+     "first_message": "def test_mutateLabeledTree_multiple_edits():\n        # Test multiple edits with default p_flip split\n        newick = \"(((A,B),C),(D,E));\"\n        labels = ['speciation', 'duplication', 'speciation']\n        t = tree_from_newick(newick, labels)\n>       t_out = mutateLabeledTree(t, n=5, p_flip=0.3)\n\n"
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_computeLRF_invalid_island_processed2_unprocessed": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    }
+   },
+   "flaky": [
+    "zz_gpt41mini_heldout_7.test_gen::test_mutateLabeledTree_multiple_edits"
+   ],
+   "always_fail": [
+    "zz_gpt41mini_heldout_7.test_gen::test_computeLRF_island_mismatch_raises",
+    "zz_gpt41mini_heldout_7.test_gen::test_computeLRF_large_balanced_tree",
+    "zz_gpt41mini_heldout_7.test_gen::test_computeLRF_symmetric_difference_with_substitution",
+    "zz_gpt41mini_heldout_7.test_gen::test_computeLRF_unlabeled_internal_nodes_error",
+    "zz_gpt41mini_heldout_7.test_gen::test_extend_node_invalid_model_raises",
+    "zz_gpt41mini_heldout_7.test_gen::test_mutateLabeledTree_no_edits_returns_same_topology"
+   ]
+  }
+ },
+ "human": {
+  "runs": 0,
+  "passed": 0,
+  "failed": 0,
+  "errors": 0,
+  "reproduced": false,
+  "messages": []
+ },
+ "seconds": 360.1
+}

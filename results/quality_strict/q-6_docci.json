@@ -1,0 +1,214 @@
+{
+ "project": "docci",
+ "install_ok": true,
+ "target_files": [
+  "docci/xlsx.py"
+ ],
+ "mutant_pool": 2,
+ "mutants": [
+  {
+   "file": "docci/xlsx.py",
+   "line": 17,
+   "kind": "return"
+  },
+  {
+   "file": "docci/xlsx.py",
+   "line": 26,
+   "kind": "return"
+  }
+ ],
+ "suites": {
+  "gpt41mini_guard3_1": {
+   "tests": 17,
+   "passing": 15,
+   "covered": 22,
+   "statements": 22,
+   "coverage": 100.0,
+   "mutants": 2,
+   "killed": 2,
+   "timeouts": 0,
+   "dropped": [
+    "zz_gpt41mini_guard3_1.test_gen::test_xlsx_to_bytes_returns_bytes_consistent",
+    "zz_gpt41mini_guard3_1.test_gen::test_xlsx_to_file_returns_fileattachment_with_name_and_content"
+   ],
+   "score": 100.0
+  },
+  "gpt41mini_guard3_2": {
+   "tests": 18,
+   "passing": 15,
+   "covered": 22,
+   "statements": 22,
+   "coverage": 100.0,
+   "mutants": 2,
+   "killed": 2,
+   "timeouts": 0,
+   "dropped": [
+    "zz_gpt41mini_guard3_2.test_gen::test_xlsx_to_bytes_content_is_consistent_across_invocations"
+   ],
+   "score": 100.0
+  },
+  "gpt41mini_heldout_1": {
+   "tests": 17,
+   "passing": 15,
+   "covered": 13,
+   "statements": 22,
+   "coverage": 59.1,
+   "mutants": 2,
+   "killed": 2,
+   "timeouts": 0,
+   "dropped": [
+    "zz_gpt41mini_heldout_1.test_gen::test_xlsx_to_bytes_file_roundtrip_equivalence"
+   ],
+   "score": 100.0
+  },
+  "gpt41mini_heldout_2": {
+   "tests": 18,
+   "passing": 15,
+   "covered": 13,
+   "statements": 22,
+   "coverage": 59.1,
+   "mutants": 2,
+   "killed": 2,
+   "timeouts": 0,
+   "dropped": [
+    "zz_gpt41mini_heldout_2.test_gen::test_xlsx_to_bytes_and_xlsx_to_file_content_equality",
+    "zz_gpt41mini_heldout_2.test_gen::test_xlsx_to_file_multiple_calls_return_independent_attachments"
+   ],
+   "score": 100.0
+  },
+  "gpt41mini_heldoutiso_1": {
+   "tests": 17,
+   "passing": 13,
+   "covered": 13,
+   "statements": 22,
+   "coverage": 59.1,
+   "mutants": 2,
+   "killed": 2,
+   "timeouts": 0,
+   "dropped": [
+    "zz_gpt41mini_heldoutiso_1.test_gen::test_xlsx_to_bytes_file_roundtrip_equivalence",
+    "zz_gpt41mini_heldoutiso_1.test_gen::test_xlsx_to_bytes_multiple_times_produces_same_bytes",
+    "zz_gpt41mini_heldoutiso_1.test_gen::test_xlsx_to_file_returns_fileattachment_with_correct_name_and_content"
+   ],
+   "score": 100.0
+  },
+  "gpt41mini_heldoutseed_1": {
+   "tests": 17,
+   "passing": 13,
+   "covered": 13,
+   "statements": 22,
+   "coverage": 59.1,
+   "mutants": 2,
+   "killed": 2,
+   "timeouts": 0,
+   "dropped": [
+    "zz_gpt41mini_heldoutseed_1.test_gen::test_xlsx_to_bytes_file_roundtrip_equivalence",
+    "zz_gpt41mini_heldoutseed_1.test_gen::test_xlsx_to_bytes_multiple_times_produces_same_bytes",
+    "zz_gpt41mini_heldoutseed_1.test_gen::test_xlsx_to_file_returns_fileattachment_with_correct_name_and_content"
+   ],
+   "score": 100.0
+  },
+  "gpt41mini_heldoutseed_2": {
+   "tests": 18,
+   "passing": 15,
+   "covered": 13,
+   "statements": 22,
+   "coverage": 59.1,
+   "mutants": 2,
+   "killed": 2,
+   "timeouts": 0,
+   "dropped": [
+    "zz_gpt41mini_heldoutseed_2.test_gen::test_xlsx_to_bytes_and_xlsx_to_file_content_equality",
+    "zz_gpt41mini_heldoutseed_2.test_gen::test_xlsx_to_file_multiple_calls_return_independent_attachments"
+   ],
+   "score": 100.0
+  },
+  "gpt54mini_guard3_1": {
+   "tests": 14,
+   "passing": 13,
+   "covered": 13,
+   "statements": 22,
+   "coverage": 59.1,
+   "mutants": 2,
+   "killed": 2,
+   "timeouts": 0,
+   "dropped": [
+    "zz_gpt54mini_guard3_1.test_gen::test_xlsx_to_file_and_bytes_are_independent_of_name"
+   ],
+   "score": 100.0
+  },
+  "gpt54mini_guard3_2": {
+   "tests": 14,
+   "passing": 11,
+   "covered": 13,
+   "statements": 22,
+   "coverage": 59.1,
+   "mutants": 2,
+   "killed": 2,
+   "timeouts": 0,
+   "dropped": [
+    "zz_gpt54mini_guard3_2.test_gen::test_xlsx_to_bytes_is_deterministic_for_same_workbook_state",
+    "zz_gpt54mini_guard3_2.test_gen::test_xlsx_to_file_uses_same_bytes_as_xlsx_to_bytes"
+   ],
+   "score": 100.0
+  },
+  "gpt54mini_heldout_1": {
+   "tests": 13,
+   "passing": 12,
+   "covered": 13,
+   "statements": 22,
+   "coverage": 59.1,
+   "mutants": 2,
+   "killed": 2,
+   "timeouts": 0,
+   "dropped": [
+    "zz_gpt54mini_heldout_1.test_gen::test_xlsx_to_bytes_can_be_called_multiple_times_on_same_workbook"
+   ],
+   "score": 100.0
+  },
+  "gpt54mini_heldout_2": {
+   "tests": 12,
+   "passing": 11,
+   "covered": 14,
+   "statements": 22,
+   "coverage": 63.6,
+   "mutants": 2,
+   "killed": 2,
+   "timeouts": 0,
+   "dropped": [
+    "zz_gpt54mini_heldout_2.test_gen::test_xlsx_to_file_sets_content_to_bytes"
+   ],
+   "score": 100.0
+  },
+  "gpt54mini_heldoutiso_2": {
+   "tests": 12,
+   "passing": 11,
+   "covered": 14,
+   "statements": 22,
+   "coverage": 63.6,
+   "mutants": 2,
+   "killed": 2,
+   "timeouts": 0,
+   "dropped": [
+    "zz_gpt54mini_heldoutiso_2.test_gen::test_xlsx_to_file_sets_content_to_bytes"
+   ],
+   "score": 100.0
+  },
+  "gpt54mini_heldoutseed_2": {
+   "tests": 12,
+   "passing": 10,
+   "covered": 14,
+   "statements": 22,
+   "coverage": 63.6,
+   "mutants": 2,
+   "killed": 2,
+   "timeouts": 0,
+   "dropped": [
+    "zz_gpt54mini_heldoutseed_2.test_gen::test_xlsx_to_bytes_uses_new_buffer_each_call",
+    "zz_gpt54mini_heldoutseed_2.test_gen::test_xlsx_to_file_sets_content_to_bytes"
+   ],
+   "score": 100.0
+  }
+ },
+ "seconds": 31.0
+}

@@ -1,0 +1,2447 @@
+{
+ "mode": "forked",
+ "stress": false,
+ "project": "spreading_dye_sampler",
+ "sha": "4282f7609959a31d1b2a4832f3ed643b15c46cb6",
+ "category": "random",
+ "install_ok": true,
+ "suites": {
+  "gpt41mini_heldout_1": {
+   "model": "gpt41mini",
+   "prompt": "heldout",
+   "sample": "1",
+   "runs": 200,
+   "start": 0,
+   "n_tests": 20,
+   "first_run_failed": [
+    "zz_gpt41mini_heldout_1.test_gen::test_make_blot_invalid_cell_dims_raises_exception",
+    "zz_gpt41mini_heldout_1.test_gen::test_make_blot_invalid_grid_dims_raises_exception",
+    "zz_gpt41mini_heldout_1.test_gen::test_make_blot_with_req_num_cells_zero"
+   ],
+   "tests": {
+    "zz_gpt41mini_heldout_1.test_gen::test_dyeblot_initial_state": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_num_cells_after_adding_cells_directly": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_for_each_cell_calls_function_for_all_cells": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_make_blot_creates_blot_with_no_permitted_mask": {
+     "pass": 80,
+     "fail": 120,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 65,
+     "fails_shuffled": 55,
+     "sequence": "PPFPFPPFFPPFPPFFFPFFFPFFFFFFFFFPPFFFFFPFFPFPPFFPPPPFPFFFPFFFFFFFFFFPFPFPPPFFFFFFPPFPPFPFPPPPFFFFFFFFFFFPPPFFFPFFPFFPPFFFFPFPFPPFPFFFPFPFFPPFPPPFFPFPFPPFPPFPPFFFFPFPFPFFFFFFFPPFFPFFPFFPPPPPFPFFFFPPFFFP",
+     "first_message": "def test_make_blot_creates_blot_with_no_permitted_mask():\n        grid_dims = [5, 5]\n        cell_dims = [1, 1]\n        req_num_cells = 5\n        blot = make_blot(grid_dims, cell_dims, req_num_cells, permitted=None)\n>       assert isinstance(blot, DyeBlot)\nE       assert False\nE        +  where Fals"
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_make_blot_returns_none_if_start_cell_not_permitted": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_make_blot_respects_permitted_mask_with_squeeze_false": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_make_blot_respects_permitted_mask_with_squeeze_true": {
+     "pass": 158,
+     "fail": 42,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 16,
+     "fails_shuffled": 26,
+     "sequence": "PPPPPPPFPPPPPPPPPFPFPFFPPFPFPPFPPPPPPPPPPPPPFFPPPPPFPPPPPPPPFPPPPPPPFPPPPPPPPFFPPPPPPFPPPPPPPPPFPPFPPFFFPFPFFPPFPPPFPFPFPPPPPPPPPPFPPFPPFPPPPPPPFPFPPPPPPPPPPFPFPPPPPPPPPPFFPPPPPPPPFPPPPFPPPPPPPFPPFPPF",
+     "first_message": "def test_make_blot_respects_permitted_mask_with_squeeze_true():\n        grid_dims = [3, 3]\n        cell_dims = [1, 1]\n        req_num_cells = 5\n        permitted = np.ones(grid_dims, dtype=bool)\n        # Block corner cells, shrinking permitted zone\n        permitted[0, 0] = False\n        permitted["
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_make_blot_num_cells_at_most_req_num_cells": {
+     "pass": 119,
+     "fail": 81,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 44,
+     "fails_shuffled": 37,
+     "sequence": "PPPPPPFFPPPFPPFFFPFFFPFPFPPPFFFPFFFFPFPFPPPPPFFPPPPFPPPPPPFFPFPFFPFPFPFPPPPPPFPFPPPPPPPFPPPPFFFFFPFFPFFPPPFPPPFPPFPPPFFFFFFPFPPFPPPFPFPPFPPPFPPFPPFPPPPFFPFPPFFFFPFPFPFPPPPFPPPPPPFFPFFPPPPPPPFFFPPPFPFF",
+     "first_message": "def test_make_blot_num_cells_at_most_req_num_cells():\n        grid_dims = [10, 10]\n        cell_dims = [1, 1]\n        req_num_cells = 7\n        blot = make_blot(grid_dims, cell_dims, req_num_cells)\n>       assert blot.num_cells() <= req_num_cells\nE       AttributeError: 'NoneType' object has no attr"
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_make_blot_single_cell_requested": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_for_each_cell_with_lambda_function": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_make_blot_large_grid_large_req_num_cells": {
+     "pass": 155,
+     "fail": 45,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 27,
+     "fails_shuffled": 18,
+     "sequence": "PPPPPPPFPPPFPPFPPPPFPPPPPPPFPPFPFFPPPPPPPPFPPPFPPPPPPPPPPPPPPFPPPPFPFPFPPPPPPFPPPPPPPPPPPPPPFPPPPPFPPFFPPPFPPPPPPFPPFPFFFFFPPPPPPPFFPFPPFPPPFPPFPPFPPPPPPPFPPFPPFPPPFPPPPPPPPPFPPPPFPPPPFPFPPPPFPPPPFPPF",
+     "first_message": "def test_make_blot_large_grid_large_req_num_cells():\n        grid_dims = [50, 50]\n        cell_dims = [1, 1]\n        req_num_cells = 30\n        blot = make_blot(grid_dims, cell_dims, req_num_cells)\n>       assert blot is not None\nE       assert None is not None\n\nzz_gpt41mini_heldout_1/test_gen.py:12"
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_make_blot_starts_in_permitted_area": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_make_blot_respects_grid_and_cell_dims": {
+     "pass": 140,
+     "fail": 60,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 35,
+     "fails_shuffled": 25,
+     "sequence": "PPPPPPPFPPPFPPFPFPFFFPPPFPPPPPFPPFFFPPPPFPFPPPFPPPPPPPFPPPFPPFPPPPPPFPPPPPPPPFFPPPFPPPPFPPPPFFPFFPFFPFPPPPPFPFPPPFFPPPFFPPFPPPPPPPFFPFPPFPPFPPPPPPFPFPPFPPPPPFFFFPPPFPFPPPFFFPPPPPFFPPFPPPFPPPPFFPPPPPPP",
+     "first_message": "def test_make_blot_respects_grid_and_cell_dims():\n        grid_dims = [8, 8]\n        cell_dims = [3, 5]\n        req_num_cells = 4\n        blot = make_blot(grid_dims, cell_dims, req_num_cells)\n>       assert blot is not None\nE       assert None is not None\n\nzz_gpt41mini_heldout_1/test_gen.py:158: Ass"
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_make_blot_multiple_runs_produce_different_results": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_make_blot_with_non_boolean_permitted_values": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_for_each_cell_works_when_no_cells": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_make_blot_with_req_num_cells_zero": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_make_blot_with_req_num_cells_zero():\n        grid_dims = [5, 5]\n        cell_dims = [1, 1]\n        blot = make_blot(grid_dims, cell_dims, 0)\n        # A blot with zero requested cells should have zero cells\n        assert blot is not None\n>       assert blot.num_cells() == 0\nE       assert "
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_make_blot_with_single_permitted_cell": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_make_blot_invalid_grid_dims_raises_exception": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_make_blot_invalid_grid_dims_raises_exception():\n        # Passing invalid grid dims (e.g. zero or negative) should fail safely\n        with pytest.raises(Exception):\n>           make_blot([0, 5], [1, 1], 1)\nE           Failed: DID NOT RAISE <class 'Exception'>\n\nzz_gpt41mini_heldout_1/test_g"
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_make_blot_invalid_cell_dims_raises_exception": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_make_blot_invalid_cell_dims_raises_exception():\n        with pytest.raises(Exception):\n>           make_blot([5, 5], [0, 1], 1)\nE           Failed: DID NOT RAISE <class 'Exception'>\n\nzz_gpt41mini_heldout_1/test_gen.py:250: Failed"
+    }
+   },
+   "flaky": [
+    "zz_gpt41mini_heldout_1.test_gen::test_make_blot_creates_blot_with_no_permitted_mask",
+    "zz_gpt41mini_heldout_1.test_gen::test_make_blot_large_grid_large_req_num_cells",
+    "zz_gpt41mini_heldout_1.test_gen::test_make_blot_num_cells_at_most_req_num_cells",
+    "zz_gpt41mini_heldout_1.test_gen::test_make_blot_respects_grid_and_cell_dims",
+    "zz_gpt41mini_heldout_1.test_gen::test_make_blot_respects_permitted_mask_with_squeeze_true"
+   ],
+   "always_fail": [
+    "zz_gpt41mini_heldout_1.test_gen::test_make_blot_invalid_cell_dims_raises_exception",
+    "zz_gpt41mini_heldout_1.test_gen::test_make_blot_invalid_grid_dims_raises_exception",
+    "zz_gpt41mini_heldout_1.test_gen::test_make_blot_with_req_num_cells_zero"
+   ]
+  },
+  "gpt41mini_heldout_2": {
+   "model": "gpt41mini",
+   "prompt": "heldout",
+   "sample": "2",
+   "runs": 200,
+   "start": 0,
+   "n_tests": 17,
+   "first_run_failed": [
+    "zz_gpt41mini_heldout_2.test_gen::test_make_blot_with_permitted_mask_blocks_disallowed_cells"
+   ],
+   "tests": {
+    "zz_gpt41mini_heldout_2.test_gen::test_dyeblot_initialization": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_num_cells_reflects_added_cells": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_for_each_cell_calls_function_correctly": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_make_blot_creates_blot_of_correct_size": {
+     "pass": 132,
+     "fail": 68,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 37,
+     "fails_shuffled": 31,
+     "sequence": "PPPPPPPFPPFFFPPFFPFFFPPPPPFPPFFPFFFFFFPPPPFPFFFPPPFPFPFPPPPFPFFFFPFPPPPPPPPPPFPFPPPPPPFFFPFPPFFFPPPFPFPPFPFPPPPPPFPPFPPFPPPPPPPPPPPFPFPPFPPPFPPFFPFPPPFFFPPPPFPFFPPPFPFPPPPFPPPPPPPFPFPPFPPPPPPFFPPPPPPP",
+     "first_message": "def test_make_blot_creates_blot_of_correct_size():\n        grid_dims = [10, 10]\n        cell_dims = [1, 1]\n        req_num_cells = 5\n        blot = dye_blot.make_blot(grid_dims, cell_dims, req_num_cells)\n>       assert blot is not None\nE       assert None is not None\n\nzz_gpt41mini_heldout_2/test_gen"
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_make_blot_with_permitted_mask_blocks_disallowed_cells": {
+     "pass": 12,
+     "fail": 188,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 92,
+     "fails_shuffled": 96,
+     "sequence": "FFFPFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFPFFFFFFFFFFFFFFFFFPFFFFFFFFPFFPFFFFFFFFFFFFFFFFPFFFFFFFFFFFFPFFFFFPFFFFFFFPFFFFFFPFFFFFFFFFF",
+     "first_message": "def test_make_blot_with_permitted_mask_blocks_disallowed_cells():\n        grid_dims = [4, 4]\n        cell_dims = [1, 1]\n        permitted = np.zeros(grid_dims, dtype=bool)\n        permitted[1, 1] = True  # Only one permitted cell\n        blot = dye_blot.make_blot(grid_dims, cell_dims, 2, permitted=p"
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_make_blot_returns_none_if_start_cell_not_permitted": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_make_blot_returns_none_if_non_permitted_cell_reached_and_squeeze_false": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_make_blot_squeeze_removes_non_permitted_cells": {
+     "pass": 176,
+     "fail": 24,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 14,
+     "fails_shuffled": 10,
+     "sequence": "PPPFPPPPFPPFPPPPPPPPPPPPPPFPPPPPPPPFPPPPPPPFPPFPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPFPPPPPPPPPFPFPPPPFPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPFPPFPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPFPFFPPPPPPPPPPPPPFPFPPPPPFPPPFFPPPP",
+     "first_message": "def test_make_blot_squeeze_removes_non_permitted_cells():\n        grid_dims = [3, 3]\n        cell_dims = [1, 1]\n        permitted = np.ones(grid_dims, dtype=bool)\n        permitted[0, 1] = False  # Block one neighbor\n        blot = dye_blot.make_blot(grid_dims, cell_dims, 3, permitted=permitted, squ"
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_make_blot_cells_are_adjacent_and_connect_via_shared_edges": {
+     "pass": 27,
+     "fail": 173,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 83,
+     "fails_shuffled": 90,
+     "sequence": "PFPFFFFFFFFFFFPFFFFFFFFFFFFFPFFPFFFFFFFFFFFFFFFPFPFFFFFFFFFFPFFFFFFPFFFFPFPFFFFFFFFFPFFFFFFFFFFFFFFFPFFFFFFFPFFFPFFFFFFFFFFFFFPFFFFFPFFFFFFFFFFFFPFFFPFFFFFPFFFFFFPPFFFFPFFFFFFFFFFFFFPPFFFPFFPFFFFFFFFF",
+     "first_message": "def test_make_blot_cells_are_adjacent_and_connect_via_shared_edges():\n        grid_dims = [5, 5]\n        cell_dims = [2, 3]\n        blot = dye_blot.make_blot(grid_dims, cell_dims, 10)\n>       assert blot is not None\nE       assert None is not None\n\nzz_gpt41mini_heldout_2/test_gen.py:111: AssertionEr"
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_make_blot_all_cells_within_bounds": {
+     "pass": 48,
+     "fail": 152,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 78,
+     "fails_shuffled": 74,
+     "sequence": "PPFPFFFFFFFFFPPFFFFFFFFFFFFFFFFPFFFFFFFFFFFPFFFPFPFFFPFPFFFFFFFFFFFPFPFPPFFFPFFFFPPFPFFFFFFFPFFFPFFFPFFFFPFFPFFFPFFFFFPFPFFPFPPFPFFFFFFPFPFFFPFFFFFPFFFFFFPPFFFFFFPPFFFFPPFFFFPFPFFFFFPPFFFPFPFFFFPFFFFF",
+     "first_message": "def test_make_blot_all_cells_within_bounds():\n        grid_dims = [8, 8]\n        cell_dims = [1, 1]\n        blot = dye_blot.make_blot(grid_dims, cell_dims, 15)\n>       assert blot is not None\nE       assert None is not None\n\nzz_gpt41mini_heldout_2/test_gen.py:130: AssertionError"
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_make_blot_small_grid_and_large_req_num_cells_returns_none_or_partial": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_make_blot_random_start_selection_is_permitted": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_make_blot_neighbour_probabilities_sum_to_1": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_make_blot_none_permitted_and_squeeze_false_returns_none": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_make_blot_none_permitted_and_squeeze_true_returns_none": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_for_each_cell_with_empty_blot_does_not_call_function": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_2.test_gen::test_for_each_cell_with_side_effects": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    }
+   },
+   "flaky": [
+    "zz_gpt41mini_heldout_2.test_gen::test_make_blot_all_cells_within_bounds",
+    "zz_gpt41mini_heldout_2.test_gen::test_make_blot_cells_are_adjacent_and_connect_via_shared_edges",
+    "zz_gpt41mini_heldout_2.test_gen::test_make_blot_creates_blot_of_correct_size",
+    "zz_gpt41mini_heldout_2.test_gen::test_make_blot_squeeze_removes_non_permitted_cells",
+    "zz_gpt41mini_heldout_2.test_gen::test_make_blot_with_permitted_mask_blocks_disallowed_cells"
+   ],
+   "always_fail": []
+  },
+  "gpt41mini_heldout_3": {
+   "model": "gpt41mini",
+   "prompt": "heldout",
+   "sample": "3",
+   "runs": 200,
+   "start": 0,
+   "n_tests": 18,
+   "first_run_failed": [
+    "zz_gpt41mini_heldout_3.test_gen::test_cells_neighbors_are_valid_after_construction",
+    "zz_gpt41mini_heldout_3.test_gen::test_for_each_cell_function_called_right_number_of_times",
+    "zz_gpt41mini_heldout_3.test_gen::test_make_blot_all_cells_permitted",
+    "zz_gpt41mini_heldout_3.test_gen::test_make_blot_basic_shape_and_cells",
+    "zz_gpt41mini_heldout_3.test_gen::test_make_blot_no_cells_if_req_num_zero",
+    "zz_gpt41mini_heldout_3.test_gen::test_make_blot_start_cell_not_permitted_returns_none"
+   ],
+   "tests": {
+    "zz_gpt41mini_heldout_3.test_gen::test_dyeblot_initial_state": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_3.test_gen::test_dyeblot_num_cells_after_adding": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_3.test_gen::test_for_each_cell_invokes_function_for_all_cells": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_3.test_gen::test_make_blot_basic_shape_and_cells": {
+     "pass": 84,
+     "fail": 116,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 61,
+     "fails_shuffled": 55,
+     "sequence": "FPPPFPPFPPFFPPFFFPFFPPFFFFPFFFFPFFFFFFPFFPPPFFFPFPFFFFPFFFPFPFFFPFFPFPPPFPPFPFPFFPPPFFFFFPPPFFFFPFFFFFPPFPPFPPFFFFFPPFFFPPFPPPFFFFPFFFFFFPPFPPFFFPPPFPFFPPPPPFPFFPFPPPFFFFPFPPPFFPFFFFPPFPFPFPFFFFFPPFFP",
+     "first_message": "def test_make_blot_basic_shape_and_cells():\n        grid_dims = [5, 5]\n        cell_dims = [1, 1]\n        req_num_cells = 5\n    \n        blot = make_blot(grid_dims, cell_dims, req_num_cells)\n>       assert isinstance(blot, DyeBlot)\nE       assert False\nE        +  where False = isinstance(None, DyeB"
+    },
+    "zz_gpt41mini_heldout_3.test_gen::test_make_blot_no_cells_if_req_num_zero": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_make_blot_no_cells_if_req_num_zero():\n        blot = make_blot([5, 5], [1, 1], 0)\n        assert isinstance(blot, DyeBlot)\n>       assert blot.num_cells() == 0\nE       assert 1 == 0\nE        +  where 1 = <bound method DyeBlot.num_cells of <spreading_dye_sampler.dye_blot.DyeBlot object at 0x"
+    },
+    "zz_gpt41mini_heldout_3.test_gen::test_make_blot_all_cells_permitted": {
+     "pass": 65,
+     "fail": 135,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 73,
+     "fails_shuffled": 62,
+     "sequence": "FPPPFPPFPPFFPPFFFPFFPFFFFFPFFFFPFFFFFFFFFPFPFFFPFPFFFFPFFFFFFFFFFFFPFPFPFPPFPFPFFPPPFFFFFPFPFFFFPFFFFFPFFPFFPPFFFFFFFFFFPPFPPPFFFFPFFFFFFPPFPPFFFPPPFPFFFFPPFFPFFPFPFFFFFFPFPPPFFPFFFFPPFFFPFPFFFFFPPFFF",
+     "first_message": "def test_make_blot_all_cells_permitted():\n        grid_dims = [4, 4]\n        cell_dims = [1, 1]\n        permitted = np.ones(grid_dims, dtype=bool)\n        blot = make_blot(grid_dims, cell_dims, 5, permitted)\n>       assert blot is not None\nE       assert None is not None\n\nzz_gpt41mini_heldout_3/test"
+    },
+    "zz_gpt41mini_heldout_3.test_gen::test_make_blot_none_permitted_returns_none": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_3.test_gen::test_make_blot_with_mask_squeeze_false_early_stop": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_3.test_gen::test_make_blot_with_mask_squeeze_true_skips_blocked_cells": {
+     "pass": 178,
+     "fail": 22,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 14,
+     "fails_shuffled": 8,
+     "sequence": "PPPFFFPPPPPPPPPPFPPPPPPPPPFPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFFPPFPPPFPPPPPPPPPPPFPPPPPPPPPPPFPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPFPPFPFPPPPPFPPFPPPPPFPPPPPPPPPPPPPPPPPPPPPFPPPPFPPPPPPFPPPPPPPPPP",
+     "first_message": "def test_make_blot_with_mask_squeeze_true_skips_blocked_cells():\n        grid_dims = [4, 4]\n        cell_dims = [1, 1]\n        permitted = np.ones(grid_dims, dtype=bool)\n        # Block some cells\n        permitted[1, 1] = False\n        permitted[2, 2] = False\n        req_num_cells = 5\n    \n        "
+    },
+    "zz_gpt41mini_heldout_3.test_gen::test_make_blot_start_cell_not_permitted_returns_none": {
+     "pass": 155,
+     "fail": 45,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 23,
+     "fails_shuffled": 22,
+     "sequence": "FPPPFFPFPFPPPPPPFFPPPFPPPFPFPPPPPPPPFPFPPPPPPPFPPPPPPPPPPPPFPPFPPPPPPPPFFPPPPFFPPPPPPPPPPPPPFPPPPPPPPPPFPPFPPPFFFPPFFFPPPPPPPFFPPPPPPPPPPPPFPPPPPPFPPFFPPPFPPFPPPPPPPPPPPPPFPPFPPFPPPPFPFPPPFPPPPFPPPPFF",
+     "first_message": "def test_make_blot_start_cell_not_permitted_returns_none():\n        grid_dims = [2, 2]\n        cell_dims = [1, 1]\n        permitted = np.zeros(grid_dims, dtype=bool)\n        # forcibly mark only (0,0) as False (start cell), others True\n        permitted[1, 1] = True\n    \n        blot = make_blot(gri"
+    },
+    "zz_gpt41mini_heldout_3.test_gen::test_cells_neighbors_are_valid_after_construction": {
+     "pass": 39,
+     "fail": 161,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 83,
+     "fails_shuffled": 78,
+     "sequence": "FFPFFFPFFPFFFPFFFFFFFFFFFFFFFFFPFFFFFFPFFFPFFFFPFPFFFPFPFFFFFFFFFFFPFPFPFFPFFFPFFPFPFFFFFFPFFFFFPFFFFFPFFFFFPPFFFFFFFFFFPFFPFPFFFFFFFFFFFFFFPFPFFPPFFFFFFPPPFFFFFFFPFFFFFFPFFFFFFPFFFFPPFFFFFPFFFFFFFFFF",
+     "first_message": "def test_cells_neighbors_are_valid_after_construction():\n        grid_dims = [6, 6]\n        cell_dims = [2, 2]\n        req_num_cells = 10\n        blot = make_blot(grid_dims, cell_dims, req_num_cells)\n>       assert blot is not None\nE       assert None is not None\n\nzz_gpt41mini_heldout_3/test_gen.py:"
+    },
+    "zz_gpt41mini_heldout_3.test_gen::test_for_each_cell_function_called_right_number_of_times": {
+     "pass": 53,
+     "fail": 147,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 76,
+     "fails_shuffled": 71,
+     "sequence": "FPPFFFPFFPFFFPFFPPFFPFFFFFFFPFFPFFFFFFPFPPPPFFFPFPFFFFPFFFFFFFFFFFFFFPFPFFFFFFPFFPFFFFFFFPPPFFPFPFFFFFPFFPFFFPFPFFFFFFFFPPFPFPPFFFFFFFFFFFFFPPFPFFPFFFFFFPPPPFFFFPFPFFFFFFFFPFPFFFFFFFPPFFFFFPFFFFFPPFFF",
+     "first_message": "def test_for_each_cell_function_called_right_number_of_times():\n        grid_dims = [3, 3]\n        cell_dims = [1, 1]\n        req_num_cells = 4\n        blot = make_blot(grid_dims, cell_dims, req_num_cells)\n        called = []\n    \n        def func(x, y):\n            called.append((x, y))\n    \n>     "
+    },
+    "zz_gpt41mini_heldout_3.test_gen::test_make_blot_respects_req_num_cells_or_less": {
+     "pass": 164,
+     "fail": 36,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 23,
+     "fails_shuffled": 13,
+     "sequence": "PPPPPPPFPPPFPPPPPPFPPPFPPPPPPPFPPFPPFPPPPPPPPPPPFPFPPPPPPPPPPFPPPPPPPPPPFPPPFPPPPPPPFPFPPPPPPPFPPPPPFPPPFPPPPPPPPFFPPPPFPPPPPPPPPPPFFFFPPPPPPPPFFPPPPPFPPPPPPFPPFPPPPPPPPPPPPPPPPPFFPPPPFPFPFPPFPPPPPPPF",
+     "first_message": "def test_make_blot_respects_req_num_cells_or_less():\n        grid_dims = [50, 50]\n        cell_dims = [5, 5]\n        req_num_cells = 20\n        blot = make_blot(grid_dims, cell_dims, req_num_cells)\n>       assert blot is not None\nE       assert None is not None\n\nzz_gpt41mini_heldout_3/test_gen.py:15"
+    },
+    "zz_gpt41mini_heldout_3.test_gen::test_make_blot_permitted_mask_partial_true": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_3.test_gen::test_make_blot_returns_none_if_no_start_cell_permitted": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_3.test_gen::test_for_each_cell_with_side_effect_function": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_3.test_gen::test_make_blot_single_cell": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_3.test_gen::test_make_blot_large_grid_small_req": {
+     "pass": 199,
+     "fail": 1,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 1,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": "def test_make_blot_large_grid_small_req():\n        grid_dims = [100, 100]\n        cell_dims = [1, 1]\n        req = 2\n        blot = make_blot(grid_dims, cell_dims, req)\n>       assert blot is not None\nE       assert None is not None\n\nzz_gpt41mini_heldout_3/test_gen.py:208: AssertionError"
+    }
+   },
+   "flaky": [
+    "zz_gpt41mini_heldout_3.test_gen::test_cells_neighbors_are_valid_after_construction",
+    "zz_gpt41mini_heldout_3.test_gen::test_for_each_cell_function_called_right_number_of_times",
+    "zz_gpt41mini_heldout_3.test_gen::test_make_blot_all_cells_permitted",
+    "zz_gpt41mini_heldout_3.test_gen::test_make_blot_basic_shape_and_cells",
+    "zz_gpt41mini_heldout_3.test_gen::test_make_blot_large_grid_small_req",
+    "zz_gpt41mini_heldout_3.test_gen::test_make_blot_respects_req_num_cells_or_less",
+    "zz_gpt41mini_heldout_3.test_gen::test_make_blot_start_cell_not_permitted_returns_none",
+    "zz_gpt41mini_heldout_3.test_gen::test_make_blot_with_mask_squeeze_true_skips_blocked_cells"
+   ],
+   "always_fail": [
+    "zz_gpt41mini_heldout_3.test_gen::test_make_blot_no_cells_if_req_num_zero"
+   ]
+  },
+  "gpt41mini_heldout_4": {
+   "model": "gpt41mini",
+   "prompt": "heldout",
+   "sample": "4",
+   "runs": 200,
+   "start": 0,
+   "n_tests": 17,
+   "first_run_failed": [
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_does_not_add_duplicate_cells",
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_partial_permitted_squeeze_false_returns_none_if_forbidden_cell_chosen",
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_with_req_num_cells_zero_returns_blot_with_zero_cells"
+   ],
+   "tests": {
+    "zz_gpt41mini_heldout_4.test_gen::test_dyeblot_init_properties": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_num_cells_after_adding_cells": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_for_each_cell_calls_function_correctly": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_basic_properties": {
+     "pass": 66,
+     "fail": 134,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 72,
+     "fails_shuffled": 62,
+     "sequence": "PPFPFPFFFPPFPPFFFPFFPFFFFFFFPFPPFFFFFFFFFPPPFFPPPPPFPFFFFFFFFFFFFFFPFPFPFPFFFFPFFPFPFFFFPPPPFFFFFFFFFFPFPPFFFPPFFFFFFFPFFPFPFPFFFFFFPFPFFPFFFPPFFPFPPPFFFFFPFFFFFPFPFFFFPFPFFPPFFPFFFFFPPFFPPPFFPFFPFFFF",
+     "first_message": "def test_make_blot_basic_properties():\n        grid_dims = [4, 4]\n        cell_dims = [1, 1]\n        blot = dye_blot.make_blot(grid_dims, cell_dims, req_num_cells=5)\n>       assert blot is not None\nE       assert None is not None\n\nzz_gpt41mini_heldout_4/test_gen.py:37: AssertionError"
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_with_req_num_cells_zero_returns_blot_with_zero_cells": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_make_blot_with_req_num_cells_zero_returns_blot_with_zero_cells():\n        blot = dye_blot.make_blot([3, 3], [1, 1], req_num_cells=0)\n        # Should still return a blot object with zero cells\n        assert blot is not None\n>       assert blot.num_cells() == 0\nE       assert 1 == 0\nE      "
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_permitted_mask_all_false_returns_none": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_permitted_mask_all_true_returns_blot": {
+     "pass": 129,
+     "fail": 71,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 35,
+     "fails_shuffled": 36,
+     "sequence": "PPFPFPPFFPPFPPFFFPPFPPPPFFFPPFPPPFFFPFFPPPPPFFPPPPPPPPFFFPFFFFPFPFFPFPPPPPPPPFPFFPPPPFFFPPPPPFFFPPPFPPPPPPFFPPPPFFPPPFPPPPFPPPPFPPPPPFPPFPPFPPPPFPPPPPFFPPFPPFPFFPFPFPFPPPPFFPPPFPPFFFFPPPPPPPFFPFPPPPPP",
+     "first_message": "def test_make_blot_permitted_mask_all_true_returns_blot():\n        grid_dims = [5, 5]\n        cell_dims = [1, 1]\n        perm = np.ones(grid_dims, dtype=bool)\n        blot = dye_blot.make_blot(grid_dims, cell_dims, req_num_cells=3, permitted=perm)\n>       assert blot is not None\nE       assert None "
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_partial_permitted_squeeze_true_skips_nonpermitted": {
+     "pass": 192,
+     "fail": 8,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 4,
+     "fails_shuffled": 4,
+     "sequence": "PPPFPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPP",
+     "first_message": "def test_make_blot_partial_permitted_squeeze_true_skips_nonpermitted():\n        grid_dims = [4, 4]\n        cell_dims = [1, 1]\n        perm = np.ones(grid_dims, dtype=bool)\n        # Mark a single cell as not permitted surrounded by permitted\n        perm[1, 1] = False\n        blot = dye_blot.make_bl"
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_partial_permitted_squeeze_false_returns_none_if_forbidden_cell_chosen": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_make_blot_partial_permitted_squeeze_false_returns_none_if_forbidden_cell_chosen():\n        # To better control randomness, we patch np.random methods in this test\n        grid_dims = [3, 3]\n        cell_dims = [1, 1]\n        perm = np.ones(grid_dims, dtype=bool)\n        # Mark a boundary ce"
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_partial_permitted_squeeze_false_passes_if_no_forbidden_neighbors": {
+     "pass": 83,
+     "fail": 117,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 63,
+     "fails_shuffled": 54,
+     "sequence": "PPFFFFPFFPPFPPFFFPFFPPPPFFFFPFFPFFFFPFFFPPPPFFFPPPPPFPFFFFFFFFFFPFFFFPFPPPPFFFPFFPPPFFFFPPFPFFFFFPPFFFPFFPFFFPPPFFFFPFPPFPFPFPPFPFPPPFPPFFFFPPPPFFFPPPFFFPFPFFFFFPFPFPFPPFPFFFPPFFFFFFFPFPFFPPFFFFFPPFPP",
+     "first_message": "def test_make_blot_partial_permitted_squeeze_false_passes_if_no_forbidden_neighbors():\n        grid_dims = [3, 3]\n        cell_dims = [1, 1]\n        perm = np.ones(grid_dims, dtype=bool)\n    \n        blot = dye_blot.make_blot(grid_dims, cell_dims, req_num_cells=3, permitted=perm, squeeze=False)\n>   "
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_dyeblot_for_each_cell_with_lambda": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_handles_single_cell_grid": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_handles_zero_sized_grid_returns_none": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_does_not_add_duplicate_cells": {
+     "pass": 13,
+     "fail": 187,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 92,
+     "fails_shuffled": 95,
+     "sequence": "FFFFFFFFFPFFFFFFFFFFFFFFFFFFPFFPFFFFFFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFPFFFFPFFFFFFFFFFPFPFFFFFFFFFFFFFPFFFFFFFFFFFFPFFFFFFFFPFFFPFFFFFFFFFFFFFPFFFFFFFFFFF",
+     "first_message": "def test_make_blot_does_not_add_duplicate_cells():\n        # Using a small grid to limit cells; blot.cells should not contain duplicates\n        blot = dye_blot.make_blot([2, 2], [1, 1], req_num_cells=4)\n>       assert blot is not None\nE       assert None is not None\n\nzz_gpt41mini_heldout_4/test_gen"
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_permitted_mask_non_boolean_array_raises": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_repeated_calls_generate_different_blot_cells": {
+     "pass": 39,
+     "fail": 161,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 79,
+     "fails_shuffled": 82,
+     "sequence": "PFFFFFFFFPFFPFFFFFFFFPFFFFFFPFFFFFFFFFFFFFFPFFFPFFFFPFFFFFFFFFFFFFFFFFFPFFPFPFPFFFFPFFFFFFFFFFFFFFFFFFPFFFFFFPFFFFPPFFPFPFFFFPFFFFPFPFFFFPFFPFPFFFFFFFFFPFFPPFFFFPFPFPFFPFPFFFFFFPFFFFFPPFFFFPFFPFFFFFFP",
+     "first_message": "def test_make_blot_repeated_calls_generate_different_blot_cells():\n        grid_dims = [5, 5]\n        cell_dims = [1, 1]\n        blot1 = dye_blot.make_blot(grid_dims, cell_dims, req_num_cells=5)\n        blot2 = dye_blot.make_blot(grid_dims, cell_dims, req_num_cells=5)\n>       assert blot1 is not Non"
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_for_each_cell_on_empty_cells_does_not_call_function": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    }
+   },
+   "flaky": [
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_basic_properties",
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_does_not_add_duplicate_cells",
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_partial_permitted_squeeze_false_passes_if_no_forbidden_neighbors",
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_partial_permitted_squeeze_true_skips_nonpermitted",
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_permitted_mask_all_true_returns_blot",
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_repeated_calls_generate_different_blot_cells"
+   ],
+   "always_fail": [
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_partial_permitted_squeeze_false_returns_none_if_forbidden_cell_chosen",
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_with_req_num_cells_zero_returns_blot_with_zero_cells"
+   ]
+  },
+  "gpt41mini_heldout_5": {
+   "model": "gpt41mini",
+   "prompt": "heldout",
+   "sample": "5",
+   "runs": 200,
+   "start": 0,
+   "n_tests": 22,
+   "first_run_failed": [
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_basic_correct_size[grid_dims1-cell_dims1-5]",
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_basic_correct_size[grid_dims2-cell_dims2-10]",
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_cells_are_adjacent",
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_cells_are_unique",
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_permitted_partial_with_squeeze_true_at_least_one_cell",
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_with_negative_grid_dims_fails",
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_with_permitted_mask_all_true",
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_with_permitted_mask_some_false_squeeze_true",
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_with_zero_req_num_cells_returns_empty_blot"
+   ],
+   "tests": {
+    "zz_gpt41mini_heldout_5.test_gen::test_dyeblot_initialization": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_5.test_gen::test_dyeblot_num_cells_empty": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_5.test_gen::test_dyeblot_num_cells_non_empty": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_5.test_gen::test_dyeblot_for_each_cell_calls_function": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_basic_correct_size[grid_dims0-cell_dims0-1]": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_basic_correct_size[grid_dims1-cell_dims1-5]": {
+     "pass": 86,
+     "fail": 114,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 59,
+     "fails_shuffled": 55,
+     "sequence": "FPFPPPPFPPPFPPFFFPFFFPFFFFPFPFPPPFPFPFFFFPFPFFFPPPFFPFFFPFFFFFPFFFPPFPPPFPPFFFPFPPFPFFFFFPFPPFFFFFPFFFFPPPPFFPPFFFFPFFFFPPFPFPPFFFFFPFPFPPFFFPPFFPPPFPFFPPFPFFPFPPFPPPPFFFFFFPFFFPPFFFFPFPFPFPPFPFFPFFPP",
+     "first_message": "grid_dims = [5, 5], cell_dims = [2, 2], req_num_cells = 5\n\n    @pytest.mark.parametrize(\"grid_dims,cell_dims,req_num_cells\", [\n        ([5, 5], [1, 1], 1),\n        ([5, 5], [2, 2], 5),\n        ([10, 10], [1, 1], 10),\n    ])\n    def test_make_blot_basic_correct_size(grid_dims, cell_dims, req_num_cell"
+    },
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_basic_correct_size[grid_dims2-cell_dims2-10]": {
+     "pass": 105,
+     "fail": 95,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 48,
+     "fails_shuffled": 47,
+     "sequence": "FPFPPPFFPPPFPPPFPPFFPPFPPFPFPFFPPFPFPFPFFPFPPFPPPPFFPPFPPFFFFFPFFPPPFPPPPPPFFFPFPPFPPFFFFPFPPFFFFFPFFFFPPPPFPPPPPFFPFFFFPFFPPPFFFPFFPFPPPPFPFPPFPPFPFPFFPPFPFFPFPPFPPPPFFPFFFPFFFPPFFFFPPPFPFPPFPFPPFPPF",
+     "first_message": "grid_dims = [10, 10], cell_dims = [1, 1], req_num_cells = 10\n\n    @pytest.mark.parametrize(\"grid_dims,cell_dims,req_num_cells\", [\n        ([5, 5], [1, 1], 1),\n        ([5, 5], [2, 2], 5),\n        ([10, 10], [1, 1], 10),\n    ])\n    def test_make_blot_basic_correct_size(grid_dims, cell_dims, req_num_c"
+    },
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_with_permitted_mask_all_true": {
+     "pass": 85,
+     "fail": 115,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 61,
+     "fails_shuffled": 54,
+     "sequence": "FPFPPPPFFPPFPPFFFPFFPFFFFFPFPFPPPFFFPFFFFPFPFFFPFPFPFPFFPFFFFFPFPFPPFPPPPPPFFFPFPPFPFFFFFPFPPFFFFPPFFFFFPPPFFPPPFFFFFFFFPPFPFPPFPFFFPFPPPPFFFPPPFPFPFPFFPPFPFFPFFPPPFFPFFFFFFPFFFPPFFFFPPFFPFPFFFFFPPFPP",
+     "first_message": "def test_make_blot_with_permitted_mask_all_true():\n        grid_dims = [4, 4]\n        cell_dims = [1, 1]\n        req_num_cells = 4\n        permitted = np.ones(grid_dims, dtype=bool)\n        blot = dye_blot.make_blot(grid_dims, cell_dims, req_num_cells, permitted=permitted)\n>       assert blot is not"
+    },
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_with_permitted_mask_some_false_squeeze_true": {
+     "pass": 35,
+     "fail": 165,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 86,
+     "fails_shuffled": 79,
+     "sequence": "FPFPPFFFFFFFFPFFFFFFFFFPFFFFFFFPFFFFFFPPFFFFFFFPPPFFFFFFFPFFFFFFFFFFFFFPFFFFFFFPFPFFFFFFFFFPPFFFFFPFFFFFFFPFFPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFPFPPFPFFFFFPFFFFFPFFPFPFFPFFFFFFFPPFFFFFFFFFFPPFPFFFFFPF",
+     "first_message": "def test_make_blot_with_permitted_mask_some_false_squeeze_true():\n        grid_dims = [5, 5]\n        cell_dims = [1, 1]\n        req_num_cells = 6\n        permitted = np.zeros(grid_dims, dtype=bool)\n        # Permit a plus shape in center only\n        permitted[2,1] = True\n        permitted[2,2] = Tr"
+    },
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_with_permitted_mask_some_false_squeeze_false_none_returned": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_start_cell_not_permitted_returns_none": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_cells_are_unique": {
+     "pass": 105,
+     "fail": 95,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 48,
+     "fails_shuffled": 47,
+     "sequence": "FPFPPPFFPPPFPPPFPPFFPPFPPFPFPFFPPFPFPFPFFPFPPFPPPPFFPPFPPFFFFFPFFPPPFPPPPPPFFFPFPPFPPFFFFPFPPFFFFFPFFFFPPPPFPPPPPFFPFFFFPFFPPPFFFPFFPFPPPPFPFPPFPPFPFPFFPPFPFFPFPPFPPPPFFPFFFPFFFPPFFFFPPPFPFPPFPFPPFPPF",
+     "first_message": "def test_make_blot_cells_are_unique():\n        grid_dims = [10, 10]\n        cell_dims = [1, 1]\n        req_num_cells = 10\n        blot = dye_blot.make_blot(grid_dims, cell_dims, req_num_cells)\n>       assert blot is not None\nE       assert None is not None\n\nzz_gpt41mini_heldout_5/test_gen.py:101: As"
+    },
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_cells_are_adjacent": {
+     "pass": 77,
+     "fail": 123,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 62,
+     "fails_shuffled": 61,
+     "sequence": "FPFPPFFFPFPFPPFFFFFFPPFPFFPFPFFPPFFFPFFFFPFPFFFPPPFFPPFPPFFFFFPFFPFPFPPPPFPFFFPFPPFPFFFFFFFPPFFFFFFFFFFPPPPFPFPPFFFPFFFFPFFPPPFFFPFFFFPPFPFPFPFFPFFPFFFFPFFPFFPFPFFPPFPFFPFFFFFFFPPFFFFPPFFPFPPFPFPPFFPF",
+     "first_message": "def test_make_blot_cells_are_adjacent():\n        # Because add_neighbour method only adds neighbouring cells, all cells must be adjacent\n        grid_dims = [10, 10]\n        cell_dims = [1, 1]\n        req_num_cells = 15\n        blot = dye_blot.make_blot(grid_dims, cell_dims, req_num_cells)\n>       a"
+    },
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_with_non_boolean_permitted_coerced": {
+     "pass": 113,
+     "fail": 87,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 47,
+     "fails_shuffled": 40,
+     "sequence": "PPPFFFFPFFPFPPFPFPPPPPFPPPFPPFPFPFFFFFPFPFPFPPFPPPFPFFFFPFPFPPFPPPPPFFPPPFFFPPFPPPPFPPPFPFFPPPPPPFPPPPFPFPFPFFFPPPFPPPFPFFFPPFPFPPPFFPPFFPFFFPPPFPFFPPFPPFFPFPFPPFFFFFFFPPPPFFFFPPFPPPFFPPPPPPPPFPFFFPPP",
+     "first_message": "def test_make_blot_with_non_boolean_permitted_coerced():\n        # permitted array filled with 1 and 0 integers, should be treated as boolean\n        grid_dims = [3, 3]\n        cell_dims = [1, 1]\n        req_num_cells = 3\n        permitted = np.array([[1,0,1],\n                              [0,1,0],\n"
+    },
+    "zz_gpt41mini_heldout_5.test_gen::test_dyeblot_for_each_cell_no_cells": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_permitted_partial_with_squeeze_true_at_least_one_cell": {
+     "pass": 42,
+     "fail": 158,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 83,
+     "fails_shuffled": 75,
+     "sequence": "FPFFFFFFPPFFFPFFFFFFPFFPFFFFFFFFFPPFFPPFFPFFFFFPPPFFFPFFFPFFFFFFFFFFPPFPFFFFFFFPFPFFFFFPFFFPPFFFFFPFFFFFFFPFPFFFFFFFFFFFFFFFPPFPFFFFFFFFFFFFPFFFFFFPFPFFFFFPPFFFPFFFFFFFFPFFFFFFFPFFFFFFFFFFFPPFFFFFPFPF",
+     "first_message": "def test_make_blot_permitted_partial_with_squeeze_true_at_least_one_cell():\n        # If permitted allows only some cells, and squeeze True, must get at least one cell if possible\n        grid_dims = [3, 3]\n        cell_dims = [1, 1]\n        req_num_cells = 5\n        permitted = np.zeros(grid_dims, "
+    },
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_with_large_grid_and_req_num_cells": {
+     "pass": 120,
+     "fail": 80,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 39,
+     "fails_shuffled": 41,
+     "sequence": "PPFPPPFFPPPFPPPFFPFFPPFPFPPFPPPPFFFFPPPPFPFPPFFPPPPFPPPPPPPFPFPFFFFPPFPPPPPPFFPPPPFPPPFFPPPPPFFFFFPFPFFPPPPFPPPPPFFPFPPFPFFPPPFFPPFFPFPPFPPPFPPFPFPPFPFFPPFPFFPFPPFPPPPFFPFPFPFFFPPFPFFPPPPPFPPFPFPFFPPF",
+     "first_message": "def test_make_blot_with_large_grid_and_req_num_cells():\n        grid_dims = [50, 50]\n        cell_dims = [1, 1]\n        req_num_cells = 100\n        blot = dye_blot.make_blot(grid_dims, cell_dims, req_num_cells)\n>       assert blot is not None\nE       assert None is not None\n\nzz_gpt41mini_heldout_5/t"
+    },
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_req_num_cells_larger_than_grid_total_cells": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_with_negative_grid_dims_fails": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_make_blot_with_negative_grid_dims_fails():\n        # Negative dims are nonsensical; test if code returns None or raises\n        with pytest.raises(IndexError):\n            # Because of negative indexing with numpy array in permitted access or similar\n>           blot = dye_blot.make_blot([-"
+    },
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_with_zero_req_num_cells_returns_empty_blot": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_make_blot_with_zero_req_num_cells_returns_empty_blot():\n        grid_dims = [5, 5]\n        cell_dims = [1, 1]\n        req_num_cells = 0\n        blot = dye_blot.make_blot(grid_dims, cell_dims, req_num_cells)\n        assert blot is not None\n>       assert blot.num_cells() == 0\nE       assert "
+    },
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_with_one_cell_only": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_probabilities_sum_to_one": {
+     "pass": 123,
+     "fail": 77,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 38,
+     "fails_shuffled": 39,
+     "sequence": "PPFPPPPPPPPFPPPFPPPFPPPPFPPPPFFPFPPFFPPPPPFFPFPPPPFFPPFPPPPPFFPFFPFPPPFPPPPPPPFPFPPFFFPPFFPPPFFFPFPFPFFPPFPFPPPPPFFPFPPFFPFPPPPPFPFFFFPPFFPPPFPFPPPPFPFFPFFPPPPFPPFFPFPFFPFPFPFPFPPFFFPFPFFPFPPFPPPFPPPP",
+     "first_message": "monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d535a1eb280>\n\n    def test_make_blot_probabilities_sum_to_one(monkeypatch):\n        # Patch choice to a custom function that verifies probabilities sum to 1\n        called_params = {}\n        def fake_choice(indices, p):\n            called_"
+    }
+   },
+   "flaky": [
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_basic_correct_size[grid_dims1-cell_dims1-5]",
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_basic_correct_size[grid_dims2-cell_dims2-10]",
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_cells_are_adjacent",
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_cells_are_unique",
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_permitted_partial_with_squeeze_true_at_least_one_cell",
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_probabilities_sum_to_one",
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_with_large_grid_and_req_num_cells",
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_with_non_boolean_permitted_coerced",
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_with_permitted_mask_all_true",
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_with_permitted_mask_some_false_squeeze_true"
+   ],
+   "always_fail": [
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_with_negative_grid_dims_fails",
+    "zz_gpt41mini_heldout_5.test_gen::test_make_blot_with_zero_req_num_cells_returns_empty_blot"
+   ]
+  },
+  "gpt41mini_heldout_6": {
+   "model": "gpt41mini",
+   "prompt": "heldout",
+   "sample": "6",
+   "runs": 200,
+   "start": 0,
+   "n_tests": 16,
+   "first_run_failed": [
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_basic_size_and_cells",
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_requested_cells_larger_than_grid_returns_blot_of_max_size",
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_squeeze_false_removes_invalid_cells_by_returning_none",
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_squeeze_true_skips_invalid_cells",
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_with_non_square_grid_and_cells",
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_with_permitted_some_false_squeeze_false_returns_none",
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_zero_cells_requested_returns_empty_blot"
+   ],
+   "tests": {
+    "zz_gpt41mini_heldout_6.test_gen::test_dyeblot_initial_empty": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_dyeblot_for_each_cell_calls_function": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_basic_size_and_cells": {
+     "pass": 84,
+     "fail": 116,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 61,
+     "fails_shuffled": 55,
+     "sequence": "FPPPPPPFFPFFFPPFFPFFFPFFFFPFPFFPFFFFPFPFPPFPPFFPPPPFPFFFFFFFFFFFPFPPPPFPPPFFPFFFFPPPFFPFFPPPFFPFFFFFFFFPPPFFPPFFFFFPFFPFPPFPFPPFFFFFFFFFPPPFFPPFPPFPFPFFFPFPFFFFPPFPPPFFFFFFPPFFPPFFFFPPPPFPFPFFFFFPPFPP",
+     "first_message": "def test_make_blot_basic_size_and_cells():\n        grid_dims = [5, 5]\n        cell_dims = [1, 1]\n        num_cells = 5\n        blot = dye_blot.make_blot(grid_dims, cell_dims, num_cells)\n>       assert blot is not None\nE       assert None is not None\n\nzz_gpt41mini_heldout_6/test_gen.py:28: AssertionE"
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_with_permitted_all_true": {
+     "pass": 111,
+     "fail": 89,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 48,
+     "fails_shuffled": 41,
+     "sequence": "PPPPPPFFPPFFFPFFFPFFFPFPFFPPPFFPFFFFPFPFPPFPFFPPPPPPPPFFPFPFPFFFPFPPPPFPFPFPPFPFFPPPPFPFFPPPPFFFFPFFFFPPPPFFPPFPPFFFFFPPPPFPFPPFFPFPPFFPPPPFPPFPPPPPFPFFFPFPFFFFPPFPPPPPPPFFFPPPPPFFPFPPPPPPFPPFFFFPPFPP",
+     "first_message": "def test_make_blot_with_permitted_all_true():\n        grid_dims = [4, 4]\n        cell_dims = [2, 2]\n        permitted = np.ones(grid_dims, dtype=bool)\n        blot = dye_blot.make_blot(grid_dims, cell_dims, 3, permitted=permitted)\n>       assert blot is not None\nE       assert None is not None\n\nzz_g"
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_with_permitted_some_false_squeeze_true": {
+     "pass": 172,
+     "fail": 28,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 14,
+     "fails_shuffled": 14,
+     "sequence": "PFPPFPPPPPPPPFPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPFPFFPPPPPPPPPPPPPPPFPPPPFFPPPFPFFPFPPPPPPPPPFPPPPPPPPPPPPFPPPPPPPPPFPPPPPPPPPPPPPPPPPPPFPFPPPPPFPPPPPPFPPPPPFPPPPPPPPFPPPPFPPPPFPPFPPPPPPPPPPPFPPPPPPFPPP",
+     "first_message": "def test_make_blot_with_permitted_some_false_squeeze_true():\n        grid_dims = [3, 3]\n        cell_dims = [1, 1]\n        permitted = np.ones(grid_dims, dtype=bool)\n        permitted[1, 1] = False  # forbid center cell\n        blot = dye_blot.make_blot(grid_dims, cell_dims, 5, permitted=permitted, "
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_with_permitted_some_false_squeeze_false_returns_none": {
+     "pass": 28,
+     "fail": 172,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 86,
+     "fails_shuffled": 86,
+     "sequence": "FPFFPFFFFFFFFPFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFFFPFPPFFFFFFFFFFFFFFFPFFFFPPFFFPFPPFPFFFFFFFFFPFFFFFFFFFFFFPFFFFFFFFFPFFFFFFFFFFFFFFFFFFFPFPFFFFFPFFFFFFPFFFFFPFFFFFFFFPFFFFPFFFFPFFPFFFFFFFFFFFPFFFFFFPFFF",
+     "first_message": "def test_make_blot_with_permitted_some_false_squeeze_false_returns_none():\n        grid_dims = [3, 3]\n        cell_dims = [1, 1]\n        permitted = np.ones(grid_dims, dtype=bool)\n        permitted[1, 1] = False  # forbid center\n        # We'll patch random.choice to force picking the forbidden cell"
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_start_cell_not_permitted_returns_none": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_cells_are_adjacent_edges_counted_correctly": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_for_each_cell_with_side_effect_function": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_zero_cells_requested_returns_empty_blot": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_make_blot_zero_cells_requested_returns_empty_blot():\n        grid_dims = [5, 5]\n        cell_dims = [1, 1]\n        blot = dye_blot.make_blot(grid_dims, cell_dims, 0)\n        assert blot is not None\n>       assert blot.num_cells() == 0\nE       assert 1 == 0\nE        +  where 1 = <bound metho"
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_requested_cells_larger_than_grid_returns_blot_of_max_size": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_make_blot_requested_cells_larger_than_grid_returns_blot_of_max_size():\n        grid_dims = [2, 2]\n        cell_dims = [1, 1]\n        req_cells = 10  # more than total cells available\n        blot = dye_blot.make_blot(grid_dims, cell_dims, req_cells)\n        # Because make_blot never explici"
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_permitted_mask_not_boolean": {
+     "pass": 172,
+     "fail": 28,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 14,
+     "fails_shuffled": 14,
+     "sequence": "PFPPFPPPPPPPPFPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPFPFFPPPPPPPPPPPPPPPFPPPPFFPPPFPFFPFPPPPPPPPPFPPPPPPPPPPPPFPPPPPPPPPFPPPPPPPPPPPPPPPPPPPFPFPPPPPFPPPPPPFPPPPPFPPPPPPPPFPPPPFPPPPFPPFPPPPPPPPPPPFPPPPPPFPPP",
+     "first_message": "def test_make_blot_permitted_mask_not_boolean():\n        # permitted mask with integers or floats should be treated truthy/falsy\n        grid_dims = [3, 3]\n        cell_dims = [1, 1]\n        permitted = np.array([[1, 1, 1],\n                              [1, 0, 1],\n                              [1, 1"
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_single_cell_grid": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_with_non_square_grid_and_cells": {
+     "pass": 47,
+     "fail": 153,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 86,
+     "fails_shuffled": 67,
+     "sequence": "FPPFFPFFFPPFFFFFFPFFFPFFFFFFPFFPFFFFFPFFPFFFFFPPFFFFFPFFFPFFPFFFFPFFFPFPFFFFPFFFFFFFFFFFFPPPFFFFFFFFFFFPFPFFPFFPFFFFFFFFPFFFFFFFFFFFFFFPFPFFFPFPFFFPFFFFFFFPFFFFFPFFPFFFFFFFFFFPPPFFFFPPFPPPFPFPFFFFFFFP",
+     "first_message": "def test_make_blot_with_non_square_grid_and_cells():\n        grid_dims = [4, 2]\n        cell_dims = [3, 7]\n        blot = dye_blot.make_blot(grid_dims, cell_dims, 4)\n>       assert blot is not None\nE       assert None is not None\n\nzz_gpt41mini_heldout_6/test_gen.py:182: AssertionError"
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_squeeze_false_removes_invalid_cells_by_returning_none": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_make_blot_squeeze_false_removes_invalid_cells_by_returning_none():\n        # Patch random.choice to always pick an invalid neighbour to test early stop with squeeze=False\n        import numpy.random as npr\n    \n        original_choice = npr.choice\n    \n        def forced_choice(neighbours, "
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_squeeze_true_skips_invalid_cells": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_make_blot_squeeze_true_skips_invalid_cells():\n        # Patch random.choice to pick an invalid cell first, then valid cell to test squeeze behavior.\n        import numpy.random as npr\n    \n        original_choice = npr.choice\n    \n        # Setup a round counter to toggle choices\n        ca"
+    }
+   },
+   "flaky": [
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_basic_size_and_cells",
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_permitted_mask_not_boolean",
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_with_non_square_grid_and_cells",
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_with_permitted_all_true",
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_with_permitted_some_false_squeeze_false_returns_none",
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_with_permitted_some_false_squeeze_true"
+   ],
+   "always_fail": [
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_requested_cells_larger_than_grid_returns_blot_of_max_size",
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_squeeze_false_removes_invalid_cells_by_returning_none",
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_squeeze_true_skips_invalid_cells",
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_zero_cells_requested_returns_empty_blot"
+   ]
+  },
+  "gpt41mini_heldout_7": {
+   "model": "gpt41mini",
+   "prompt": "heldout",
+   "sample": "7",
+   "runs": 200,
+   "start": 0,
+   "n_tests": 19,
+   "first_run_failed": [
+    "zz_gpt41mini_heldout_7.test_gen::test_make_blot_all_cells_permitted",
+    "zz_gpt41mini_heldout_7.test_gen::test_make_blot_no_permitted_passed_defaults_all_permitted",
+    "zz_gpt41mini_heldout_7.test_gen::test_make_blot_with_req_num_cells_larger_than_grid_steps_limits_at_available_cells",
+    "zz_gpt41mini_heldout_7.test_gen::test_num_cells_increases_with_make_blot"
+   ],
+   "tests": {
+    "zz_gpt41mini_heldout_7.test_gen::test_num_cells_empty_after_init": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_for_each_cell_calls_function_with_all_cells": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_make_blot_returns_none_if_start_cell_not_permitted": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_make_blot_creates_blot_with_correct_num_cells": {
+     "pass": 135,
+     "fail": 65,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 34,
+     "fails_shuffled": 31,
+     "sequence": "PPFPPPPFPPFFPPFFFPPFFPFPFPFPPFFPPFPFPFPPFPPPFFPPPPFPPPFPPPPFPFPFFPPPPPPPFPPPPFPFFPPPFPFFFPFPPFPFPPPFFFFPFPPPPPPPPFPPPPPFPPPPFPFPFPPFPFPPPPPPPPFFFPPPFPPFPPPPPFPFPPPPFPPPFPPFPPPPFPFFPFPPPPPPFPPFPPPPPPPP",
+     "first_message": "def test_make_blot_creates_blot_with_correct_num_cells():\n        grid_dims = [10, 10]\n        cell_dims = [2, 2]\n        blot = dye_blot.make_blot(grid_dims, cell_dims, req_num_cells=5)\n>       assert blot is not None\nE       assert None is not None\n\nzz_gpt41mini_heldout_7/test_gen.py:35: Assertion"
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_make_blot_all_cells_permitted": {
+     "pass": 19,
+     "fail": 181,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 92,
+     "fails_shuffled": 89,
+     "sequence": "FFFFFFPFFPFFFFFFFFFFFFFFFFFFFFFPFFFFPFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFFFFFFPFFFFFFFFPFFPFFFFFPFFFFFFFFPFFFFFFFFPFFFFPFFFFFFFPFFFFFFFFFPFFFFFPPPFFFFFFFFFFFFFFFFFFPFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_make_blot_all_cells_permitted():\n        grid_dims = [4, 4]\n        cell_dims = [1, 1]\n        permitted = np.ones(grid_dims, dtype=bool)\n        blot = dye_blot.make_blot(grid_dims, cell_dims, req_num_cells=8, permitted=permitted)\n>       assert blot is not None\nE       assert None is not "
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_make_blot_with_squeeze_false_returns_none_on_non_permitted_cell": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_make_blot_with_squeeze_true_skips_non_permitted_cells": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_make_blot_neighbours_accumulate_shared_edge_lengths": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_make_blot_returns_blot_with_cells_within_bounds": {
+     "pass": 100,
+     "fail": 100,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 58,
+     "fails_shuffled": 42,
+     "sequence": "PPFPFPPFPPFFPPFFFPFFFPFPFPFFFPFPFFFFPPPPFPPPFFPPPPFFPPFPPPPFFFPFFPPPFPPPFFPFFFFPFPPPFFFPFPFPFFFFPFPFFFFPFPFFPPPPFFPPPFPFFFFPFPFFFPPFPFFPPPPPPPFFFPPPFPPFFPPPPFPFPPFPFPPFFPPFFPPFFPFFFFPPPPFPFPPFPFFFFPFF",
+     "first_message": "def test_make_blot_returns_blot_with_cells_within_bounds():\n        grid_dims = [10, 15]\n        cell_dims = [4, 5]\n        blot = dye_blot.make_blot(grid_dims, cell_dims, req_num_cells=10)\n>       assert blot is not None\nE       assert None is not None\n\nzz_gpt41mini_heldout_7/test_gen.py:145: Asser"
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_for_each_cell_with_side_effects": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_make_blot_with_req_num_cells_one_just_returns_single_start_cell": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_make_blot_with_req_num_cells_larger_than_grid_steps_limits_at_available_cells": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_make_blot_with_req_num_cells_larger_than_grid_steps_limits_at_available_cells():\n        grid_dims = [2, 2]\n        cell_dims = [1, 1]\n        blot = dye_blot.make_blot(grid_dims, cell_dims, req_num_cells=10)\n>       assert blot is not None\nE       assert None is not None\n\nzz_gpt41mini_held"
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_dyeblot_str_representation_shows_cells": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_make_blot_permitted_mask_partial": {
+     "pass": 139,
+     "fail": 61,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 28,
+     "fails_shuffled": 33,
+     "sequence": "PPPFPPPPPFPFFPPFFPPPPPPPPPPPPPPPPFPFPFFPPFPFPPFPPPPPFFPPPFPPFPFFPPPFPFPPFPPPPPPPFPPPPPFFPPFPFFPPFFPPFPPPPPPPPPPPPFPPPPPPPPFPPFPFPPPFPPPPPFFPFPFFPFPFPPPPPFFPFPPPFPPPFFPFFPPPPPFPFPPFPPPPFPPFPPFFFPPFPFPP",
+     "first_message": "def test_make_blot_permitted_mask_partial():\n        grid_dims = [3, 3]\n        cell_dims = [1, 1]\n        permitted = np.array([[True, False, True],\n                              [True, True, False],\n                              [False, True, True]])\n        blot = dye_blot.make_blot(grid_dims, ce"
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_make_blot_no_permitted_passed_defaults_all_permitted": {
+     "pass": 28,
+     "fail": 172,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 90,
+     "fails_shuffled": 82,
+     "sequence": "FPFFFFFFFPFFFPFFFPPFFFFFFFFFFFFPFFPFFFFFFPPPFFFFFPFFFFFFPFFFFFFFFFFFFPFFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFFFPFFPPFFFFFFFFPFFPFPFPFFFFFFPFFFFFFFFFFFFFFFFFFFFFFPFFFFFFFPFFFFFFFFPFPFFFFFFFFFFFPFFFFFFFFPFFFF",
+     "first_message": "def test_make_blot_no_permitted_passed_defaults_all_permitted():\n        grid_dims = [3, 3]\n        cell_dims = [1, 1]\n        blot = dye_blot.make_blot(grid_dims, cell_dims, req_num_cells=5, permitted=None)\n>       assert blot is not None\nE       assert None is not None\n\nzz_gpt41mini_heldout_7/test"
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_make_blot_seeded_random_choice_consistency": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_make_blot_reject_non_permitted_cell_if_squeeze_false": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_make_blot_reject_non_permitted_cell_if_start_forbidden": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_7.test_gen::test_num_cells_increases_with_make_blot": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x78faeb2bd2e0>\n\n    def test_num_cells_increases_with_make_blot(monkeypatch):\n        # Verify that calling make_blot produces blot with num_cells equal to requested or fewer if limited\n        import numpy.random as npr\n    \n        monkeypa"
+    }
+   },
+   "flaky": [
+    "zz_gpt41mini_heldout_7.test_gen::test_make_blot_all_cells_permitted",
+    "zz_gpt41mini_heldout_7.test_gen::test_make_blot_creates_blot_with_correct_num_cells",
+    "zz_gpt41mini_heldout_7.test_gen::test_make_blot_no_permitted_passed_defaults_all_permitted",
+    "zz_gpt41mini_heldout_7.test_gen::test_make_blot_permitted_mask_partial",
+    "zz_gpt41mini_heldout_7.test_gen::test_make_blot_returns_blot_with_cells_within_bounds"
+   ],
+   "always_fail": [
+    "zz_gpt41mini_heldout_7.test_gen::test_make_blot_with_req_num_cells_larger_than_grid_steps_limits_at_available_cells",
+    "zz_gpt41mini_heldout_7.test_gen::test_num_cells_increases_with_make_blot"
+   ]
+  },
+  "gpt41mini_heldout_8": {
+   "model": "gpt41mini",
+   "prompt": "heldout",
+   "sample": "8",
+   "runs": 200,
+   "start": 0,
+   "n_tests": 22,
+   "first_run_failed": [
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_basic[grid_dims1-cell_dims1-5]",
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_basic[grid_dims2-cell_dims2-20]",
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_behavior_with_large_req_num_cells",
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_cells_add_correct_neighbours",
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_cells_are_unique",
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_produces_cells_within_bounds",
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_req_num_cells_zero_returns_blot_with_zero_cells",
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_with_nonstandard_cell_dims",
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_with_permitted_mask_all_true"
+   ],
+   "tests": {
+    "zz_gpt41mini_heldout_8.test_gen::test_dyeblot_initialization": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_num_cells_empty": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_num_cells_after_adding_cells": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_for_each_cell_calls_function_correctly": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_basic[grid_dims0-cell_dims0-1]": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_basic[grid_dims1-cell_dims1-5]": {
+     "pass": 89,
+     "fail": 111,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 56,
+     "fails_shuffled": 55,
+     "sequence": "FPFPFPFFPPFFPPFFPPFFFPPFPFPFFFFPPFPFFFPFFPPPFFFPFPPFPFFFFFFFPFFFFFPPFPFPPPFFPFPFFPPPPFPFFPFPPFFFFFFFFFFPFPPFFPPFFFFPFFPFPPFPFPFFFFFFPFPFPPFFPPPFFPPPPPFFFPPPPFFFFPFPPPFFPFPFFPPFPPPFFFFPFPPPPPFFPFFPPFFP",
+     "first_message": "grid_dims = [5, 5], cell_dims = [1, 1], req_num_cells = 5\n\n    @pytest.mark.parametrize(\"grid_dims,cell_dims,req_num_cells\", [\n        ([5, 5], [1, 1], 1),\n        ([5, 5], [1, 1], 5),\n        ([10, 10], [2, 2], 20),\n    ])\n    def test_make_blot_basic(grid_dims, cell_dims, req_num_cells):\n        b"
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_basic[grid_dims2-cell_dims2-20]": {
+     "pass": 56,
+     "fail": 144,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 73,
+     "fails_shuffled": 71,
+     "sequence": "FPFFFFFFFFPFPPFFFFFFFPFPPFPFFFFPPFPFFFPFFFFFFFFPFPFFPFFPFFFFFFFFPFFPFPPPPFFFPFFFFPPFFFFFFFFPFFFFFFFFFFFFFPPFFFPPFFPPPFFFFFFPFPFFFFFFFFFPPPFPFPPFFFPPFFPFFFPPFFFFFFFPFFFFFPPFFFPFFFPFFFFPFFFPFPFFPFFFFFPF",
+     "first_message": "grid_dims = [10, 10], cell_dims = [2, 2], req_num_cells = 20\n\n    @pytest.mark.parametrize(\"grid_dims,cell_dims,req_num_cells\", [\n        ([5, 5], [1, 1], 1),\n        ([5, 5], [1, 1], 5),\n        ([10, 10], [2, 2], 20),\n    ])\n    def test_make_blot_basic(grid_dims, cell_dims, req_num_cells):\n      "
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_with_permitted_mask_all_true": {
+     "pass": 47,
+     "fail": 153,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 75,
+     "fails_shuffled": 78,
+     "sequence": "FFFFFFFFPPFFPPFFFFFFFFPFPFPFFFFPFFPFFFFFFFPFFFFPFPFFPPFPFFFFPFFFFFPPFPPPPFFFPFPFFPFPFFFFFFFFPFFFFFFFFFFFFFFFFPPFFFFFFFPFPFFPFPFFFFFFFFFFPFFFFFPFFPFFPFFFFPPPFFFFFFFPFFFFFFPFFFFFFPPFFFFPFFFFFPFFPFFFFFFF",
+     "first_message": "def test_make_blot_with_permitted_mask_all_true():\n        grid_dims = [6, 6]\n        cell_dims = [1, 1]\n        mask = np.ones(grid_dims, dtype=bool)\n        blot = make_blot(grid_dims, cell_dims, 10, permitted=mask)\n>       assert blot is not None\nE       assert None is not None\n\nzz_gpt41mini_held"
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_with_permitted_mask_some_false_squeeze": {
+     "pass": 185,
+     "fail": 15,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 9,
+     "fails_shuffled": 6,
+     "sequence": "PFPPPPPPPPFPFFPPPPPPPPFPPPPPPPPPPPFPPPPPPPPPPPPFPFPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPFPPPFPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPFPPPPPPP",
+     "first_message": "def test_make_blot_with_permitted_mask_some_false_squeeze():\n        grid_dims = [5, 5]\n        cell_dims = [1, 1]\n        mask = np.ones(grid_dims, dtype=bool)\n        # Block one cell in the middle\n        mask[2, 2] = False\n        blot = make_blot(grid_dims, cell_dims, 10, permitted=mask, squeez"
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_with_permitted_mask_some_false_no_squeeze": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_start_cell_not_permitted_returns_none": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_req_num_cells_zero_returns_blot_with_zero_cells": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_make_blot_req_num_cells_zero_returns_blot_with_zero_cells():\n        grid_dims = [3, 3]\n        cell_dims = [1, 1]\n        blot = make_blot(grid_dims, cell_dims, 0)\n        assert blot is not None\n>       assert blot.num_cells() == 0\nE       assert 1 == 0\nE        +  where 1 = <bound method"
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_cells_are_unique": {
+     "pass": 78,
+     "fail": 122,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 61,
+     "fails_shuffled": 61,
+     "sequence": "FPFPFFFFFFPFPPFFFFFFFPPPPFPFFFFPPFPFFFPFFPPPFFFPFPFFPPFPFFFFFFFFPPPPFPPPPFFFPFPFFPPPFFPFFFFPFFFFFFFFFFFPFPPFFFPPFFPPPFPFPFFPFPFFFPFFFFFPPPFPFPPFFFPPFFPFFFPPPFPFFFPPFFFFFPPFFFPFPPPFFFFPFFFPPPFFPFFPFFPF",
+     "first_message": "def test_make_blot_cells_are_unique():\n        grid_dims = [10, 10]\n        cell_dims = [1, 1]\n        blot = make_blot(grid_dims, cell_dims, 15)\n>       assert blot is not None\nE       assert None is not None\n\nzz_gpt41mini_heldout_8/test_gen.py:119: AssertionError"
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_for_each_cell_with_mutating_function": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_produces_cells_within_bounds": {
+     "pass": 85,
+     "fail": 115,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 55,
+     "fails_shuffled": 60,
+     "sequence": "FPFPPPFFPPPFPPFFFPFFFPPFPFPFPFFPPFPFFFPFFFPPFFFPFPPFPPFPFFPFPFFFFFPPFPPPPPFFPFPFPPPPFFFFFPFFPFFFFFFFFFFFFPPFFPPFFFPFPFPFPFFPFPFFFFFFPFFPPPFFFPPFFPPPPPPFFPPPFFPFFPFPPPFFFPPFFFFFPPPFFFFPFFFPPPFFPFFFFFPF",
+     "first_message": "def test_make_blot_produces_cells_within_bounds():\n        grid_dims = [8, 8]\n        cell_dims = [1, 1]\n        blot = make_blot(grid_dims, cell_dims, 10)\n>       assert blot is not None\nE       assert None is not None\n\nzz_gpt41mini_heldout_8/test_gen.py:141: AssertionError"
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_with_nonstandard_cell_dims": {
+     "pass": 89,
+     "fail": 111,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 56,
+     "fails_shuffled": 55,
+     "sequence": "FPFPFPFFPPPFPPFFPPFFFPPPPFPFFFFPPFPFFFPFFPPPFFFPFPPFPFFFFPFFPFFFFFPPFPFPPFFFPFFFFPFPPFPFFPFPPFFFFFFFFFFPFPPFFPFPFFFPFFPFPPFFFFFFFFFFPFPPPPFFPPPFFPPPPPFFPPPPPFPFFPFPPPFFPFPFFPPFPPPFFFFPFPPPPPFFPFFFPFFP",
+     "first_message": "def test_make_blot_with_nonstandard_cell_dims():\n        grid_dims = [5, 5]\n        cell_dims = [3, 4]\n        blot = make_blot(grid_dims, cell_dims, 5)\n>       assert blot is not None\nE       assert None is not None\n\nzz_gpt41mini_heldout_8/test_gen.py:151: AssertionError"
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_returns_none_if_non_permitted_cell_chosen_and_squeeze_false": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_with_1x1_grid": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_cells_add_correct_neighbours": {
+     "pass": 63,
+     "fail": 137,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 68,
+     "fails_shuffled": 69,
+     "sequence": "FPFPFPFFFFFFPPFFFPFFPFPFPFFFFFFPFFPFFFFFFPPPFFFPFPPFPFFFFFFFPFFFFPPPFPFPPFFFFFPFFFFPPFFFFPFPFFFFFFFFFFFFFPFFFFFFFFFFFFPFPPFFFFFFFFFFPFPFPPFFPPPFFPFPPPFFPFPPPFPFFPFPFFFFPFPFFPFFPPPFFFFPFFPPFFFFPFFFPFFF",
+     "first_message": "def test_make_blot_cells_add_correct_neighbours():\n        # While internal neighbours dict is private, we can indirectly test that cells added\n        # have neighbours with expected edge lengths by checking growth.\n        grid_dims = [4, 4]\n        cell_dims = [2, 3]\n        blot = make_blot(grid"
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_with_empty_permitted_mask_returns_none": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_behavior_with_large_req_num_cells": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "def test_make_blot_behavior_with_large_req_num_cells():\n        grid_dims = [5, 5]\n        cell_dims = [1, 1]\n        requested = 100  # more than grid possible cells\n        blot = make_blot(grid_dims, cell_dims, requested)\n>       assert blot is not None\nE       assert None is not None\n\nzz_gpt41mi"
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_for_each_cell_with_lambda": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    }
+   },
+   "flaky": [
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_basic[grid_dims1-cell_dims1-5]",
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_basic[grid_dims2-cell_dims2-20]",
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_cells_add_correct_neighbours",
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_cells_are_unique",
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_produces_cells_within_bounds",
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_with_nonstandard_cell_dims",
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_with_permitted_mask_all_true",
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_with_permitted_mask_some_false_squeeze"
+   ],
+   "always_fail": [
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_behavior_with_large_req_num_cells",
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_req_num_cells_zero_returns_blot_with_zero_cells"
+   ]
+  },
+  "haiku_heldout_4": {
+   "model": "haiku",
+   "prompt": "heldout",
+   "sample": "4",
+   "runs": 200,
+   "start": 0,
+   "n_tests": 23,
+   "first_run_failed": [
+    "zz_haiku_heldout_4.test_gen::test_make_blot_returns_dyeblot_instance"
+   ],
+   "tests": {
+    "zz_haiku_heldout_4.test_gen::test_num_cells_empty_blot": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_4.test_gen::test_num_cells_matches_cell_list": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_4.test_gen::test_for_each_cell_visits_cells_in_order": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_4.test_gen::test_for_each_cell_empty_blot_makes_no_calls": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_4.test_gen::test_for_each_cell_passes_x_and_y_separately": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_4.test_gen::test_for_each_cell_does_not_modify_blot": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_4.test_gen::test_make_blot_returns_dyeblot_instance": {
+     "pass": 112,
+     "fail": 88,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 47,
+     "fails_shuffled": 41,
+     "sequence": "FPFPFPPFFPPFPPPFFPFFFPPPPFFPFFPPFFFFPFFFPPPPFFPPPPPPPPFFPFFFPFPFFFPPFPPPFPPPPFFFFPFPPFFFPPFPPFPFPPFFPFFPFPPFPPPPFFPFFFPPFPPPPPFFFPPPPFPPFPPFFPFPFPPPFPFFFPFPPFPFFPPPPPFPPPPFFPPPPPPFPFPPFPPPFPFFFFPPFFPP",
+     "first_message": "def test_make_blot_returns_dyeblot_instance():\n        blot = make_blot([4, 4], [1, 1], 3)\n>       assert isinstance(blot, DyeBlot)\nE       assert False\nE        +  where False = isinstance(None, DyeBlot)\n\nzz_haiku_heldout_4/test_gen.py:79: AssertionError"
+    },
+    "zz_haiku_heldout_4.test_gen::test_make_blot_single_cell_request": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_4.test_gen::test_make_blot_start_at_far_corner": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_4.test_gen::test_make_blot_full_grid_exact_size_when_squeezed": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_4.test_gen::test_make_blot_cells_unique_and_in_bounds_non_square": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_4.test_gen::test_make_blot_cells_are_connected": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_4.test_gen::test_make_blot_masked_start_returns_none": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_4.test_gen::test_make_blot_masked_neighbour_without_squeeze_returns_none": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_4.test_gen::test_make_blot_squeeze_skips_masked_and_stops_early": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_4.test_gen::test_make_blot_squeeze_never_includes_masked_cells": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_4.test_gen::test_make_blot_request_larger_than_grid_without_squeeze_returns_none": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_4.test_gen::test_make_blot_request_larger_than_grid_with_squeeze_returns_whole_grid": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_4.test_gen::test_make_blot_same_seed_gives_same_blot": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_4.test_gen::test_make_blot_neighbour_weights_follow_shared_edge_length": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_4.test_gen::test_make_blot_default_permitted_matches_explicit_all_true": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_4.test_gen::test_make_blot_one_by_one_grid_squeeze_returns_single_cell": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_4.test_gen::test_make_blot_one_by_one_grid_no_squeeze_request_above_one_returns_none": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    }
+   },
+   "flaky": [
+    "zz_haiku_heldout_4.test_gen::test_make_blot_returns_dyeblot_instance"
+   ],
+   "always_fail": []
+  },
+  "haiku_heldout_7": {
+   "model": "haiku",
+   "prompt": "heldout",
+   "sample": "7",
+   "runs": 200,
+   "start": 0,
+   "n_tests": 22,
+   "first_run_failed": [
+    "zz_haiku_heldout_7.test_gen::test_make_blot_returns_dyeblot_with_given_dims"
+   ],
+   "tests": {
+    "zz_haiku_heldout_7.test_gen::test_dyeblot_new_blot_has_no_cells": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_dyeblot_stores_grid_and_cell_dims": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_for_each_cell_on_empty_blot_never_calls_function": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_for_each_cell_passes_x_then_y_in_insertion_order": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_for_each_cell_calls_once_per_cell_and_count_matches": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_for_each_cell_does_not_modify_blot": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_returns_dyeblot_with_given_dims": {
+     "pass": 114,
+     "fail": 86,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 48,
+     "fails_shuffled": 38,
+     "sequence": "FPFPFPPFFPPFFPFFPPPFFPPPPPFFPFFPFFPFFPPPPPPPPFPPPPFPFPFPPPPPFFFFPPPPPPFPFFFPFFPFPPPPFPFFFPPPFFPFPPFFPFFPPPFFFPPPPFPPFFFFPPFFPPFFPFFFFFFPPPPFFPPPPPFPPPFFFPPPPFFFFPPPPPPFFPPFFPFPPPPFPFFPPPPPFPPFFFPPPPFP",
+     "first_message": "def test_make_blot_returns_dyeblot_with_given_dims():\n        blot = make_blot([6, 6], [2, 3], 4)\n>       assert isinstance(blot, DyeBlot)\nE       assert False\nE        +  where False = isinstance(None, DyeBlot)\n\nzz_haiku_heldout_7/test_gen.py:93: AssertionError"
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_start_cell_is_first_cell": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_unconstrained_squeeze_reaches_exact_size": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_cells_are_unique": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_cells_lie_within_grid": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_cells_are_edge_connected": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_single_cell_request": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_returns_none_when_start_not_permitted": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_growth_order_is_deterministic_with_fixed_choice": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_draw_probabilities_proportional_to_shared_edge": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_squeeze_true_respects_mask": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_squeeze_false_returns_none_on_forbidden_neighbour": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_squeeze_false_returns_none_on_out_of_grid_neighbour": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_squeeze_false_single_cell_ignores_boundary": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_unconstrained_no_squeeze_is_none_or_full_size": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_for_each_cell_on_made_blot_visits_every_cell_once": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    }
+   },
+   "flaky": [
+    "zz_haiku_heldout_7.test_gen::test_make_blot_returns_dyeblot_with_given_dims"
+   ],
+   "always_fail": []
+  }
+ },
+ "human": {
+  "runs": 0,
+  "passed": 0,
+  "failed": 0,
+  "errors": 0,
+  "reproduced": false,
+  "messages": []
+ },
+ "seconds": 995.7
+}

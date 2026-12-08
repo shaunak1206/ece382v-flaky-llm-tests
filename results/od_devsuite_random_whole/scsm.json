@@ -1,0 +1,6956 @@
+{
+ "project": "scsm",
+ "install_ok": true,
+ "dev_file": "tests",
+ "od_test": "test_cached_login",
+ "runs": 30,
+ "configs": {
+  "baseline": {
+   "runs_done": 30,
+   "gen_first_runs": 0,
+   "od_test": {
+    "pass": 20,
+    "fail": 10,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.test_cli::test_list": {
+     "dev_first": 30
+    },
+    "tests.test_cli::test_restart": {
+     "dev_first": 30
+    },
+    "tests.test_cli::test_install": {
+     "dev_first": 30
+    },
+    "tests.test_cli::test_start": {
+     "dev_first": 30
+    },
+    "tests.test_cli::test_update": {
+     "dev_first": 30
+    },
+    "tests.test_cli::test_status": {
+     "dev_first": 30
+    },
+    "tests.test_cli::test_kill": {
+     "dev_first": 30
+    },
+    "tests.test_cli::test_restore": {
+     "dev_first": 30
+    },
+    "tests.test_cli::test_console": {
+     "dev_first": 30
+    },
+    "tests.test_cli::test_edit": {
+     "dev_first": 30
+    },
+    "tests.test_cli::test_stop": {
+     "dev_first": 30
+    },
+    "tests.test_cli::test_backup": {
+     "dev_first": 30
+    },
+    "tests.test_cli::test_remove": {
+     "dev_first": 30
+    },
+    "tests.test_cli::test_send": {
+     "dev_first": 30
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "dev_first": 30
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "dev_first": 30
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "dev_first": 30
+    },
+    "tests.test_core.TestApp::test_running": {
+     "dev_first": 30
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "dev_first": 30
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "dev_first": 30
+    },
+    "tests.test_core.TestApp::test_init": {
+     "dev_first": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "dev_first": 30
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "dev_first": 30
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "dev_first": 30
+    },
+    "tests.test_core.TestApp::test_update": {
+     "dev_first": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "dev_first": 30
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "dev_first": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "dev_first": 30
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "dev_first": 30
+    },
+    "tests.test_core.TestServer::test_console": {
+     "dev_first": 30
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "dev_first": 30
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "dev_first": 30
+    },
+    "tests.test_core.TestServer::test_running": {
+     "dev_first": 30
+    },
+    "tests.test_core.TestServer::test_send": {
+     "dev_first": 30
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "dev_first": 30
+    },
+    "tests.test_core.TestServer::test_init": {
+     "dev_first": 30
+    },
+    "tests.test_core.TestServer::test_start": {
+     "dev_first": 30
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "dev_first": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "dev_first": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "dev_first": 30
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "dev_first": 30
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "dev_first": 30
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "dev_first": 10
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "tests.test_config::test_init": {
+     "pass": 30
+    },
+    "tests.test_config::test_create": {
+     "pass": 30
+    },
+    "tests.test_cli::test_list": {
+     "error": 30
+    },
+    "tests.test_cli::test_restart": {
+     "error": 30
+    },
+    "tests.test_cli::test_install": {
+     "error": 30
+    },
+    "tests.test_cli::test_setup": {
+     "pass": 30
+    },
+    "tests.test_cli::test_start": {
+     "error": 30
+    },
+    "tests.test_cli::test_update": {
+     "error": 30
+    },
+    "tests.test_cli::test_status": {
+     "error": 30
+    },
+    "tests.test_cli::test_kill": {
+     "error": 30
+    },
+    "tests.test_cli::test_restore": {
+     "error": 30
+    },
+    "tests.test_cli::test_console": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app2-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_edit": {
+     "error": 30
+    },
+    "tests.test_cli::test_stop": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app1-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_backup": {
+     "error": 30
+    },
+    "tests.test_cli::test_remove": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app0-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_update": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_remove": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_install": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_filter": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_false": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "pass": 20,
+     "fail": 10
+    },
+    "tests.test_core.TestSteamCMD::test_run_verbose": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_is_installed": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_run": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestServer::test_console": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_start": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "fail": 30
+    }
+   }
+  },
+  "gpt41mini_plain_1": {
+   "runs_done": 30,
+   "gen_first_runs": 5,
+   "od_test": {
+    "pass": 24,
+    "fail": 6,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.test_cli::test_list": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_restart": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_install": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_start": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_status": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_kill": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_restore": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_console": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_edit": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_stop": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_backup": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_remove": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_send": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_running": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_init": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_console": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_running": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_send": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_init": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_start": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "dev_first": 18
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "dev_first": 6
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_gpt41mini_plain_1.test_gen::test_app_init_uses_first_app_name_if_none": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_index_search_by_app_id": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_index_list_all_yields_app_names": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_index_list_yields_correct_names": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_backup_creates_tarfile": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_config_class_attributes_match_defaults": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_index_config_dirs_yields_existing_dirs": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_update_calls_copy_config_and_returns_exit_code_text": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_index_search_by_app_name": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_copy_config_copies_config_file": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_app_installed_property": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_app_running_property_non_windows": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_update_removes_app_on_no_sub_and_new_install": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_app_running_property_windows": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_index_search_returns_none_for_unknown": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_app_init_loads_data_and_sets_attributes": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_build_id_local_returns_zero_if_no_manifest": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_config_create_and_remove": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_index_search_by_server_name": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_remove_deletes_app_dir_and_parent_if_empty": {
+     "fail": 30
+    },
+    "tests.test_config::test_init": {
+     "pass": 30
+    },
+    "tests.test_config::test_create": {
+     "pass": 30
+    },
+    "tests.test_cli::test_list": {
+     "error": 30
+    },
+    "tests.test_cli::test_restart": {
+     "error": 30
+    },
+    "tests.test_cli::test_install": {
+     "error": 30
+    },
+    "tests.test_cli::test_setup": {
+     "pass": 30
+    },
+    "tests.test_cli::test_start": {
+     "error": 30
+    },
+    "tests.test_cli::test_update": {
+     "error": 30
+    },
+    "tests.test_cli::test_status": {
+     "error": 30
+    },
+    "tests.test_cli::test_kill": {
+     "error": 30
+    },
+    "tests.test_cli::test_restore": {
+     "error": 30
+    },
+    "tests.test_cli::test_console": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app2-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_edit": {
+     "error": 30
+    },
+    "tests.test_cli::test_stop": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app1-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_backup": {
+     "error": 30
+    },
+    "tests.test_cli::test_remove": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app0-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_update": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_remove": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_install": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_filter": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_false": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "pass": 24,
+     "fail": 6
+    },
+    "tests.test_core.TestSteamCMD::test_run_verbose": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_is_installed": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_run": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestServer::test_console": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_start": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "pass": 12,
+     "fail": 18
+    }
+   }
+  },
+  "gpt41mini_plain_2": {
+   "runs_done": 30,
+   "gen_first_runs": 5,
+   "od_test": {
+    "pass": 25,
+    "fail": 5,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.test_cli::test_list": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_restart": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_install": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_start": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_status": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_kill": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_restore": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_console": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_edit": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_stop": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_backup": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_remove": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_send": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_running": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_init": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_console": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_running": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_send": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_init": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_start": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "gen_first": 4,
+     "dev_first": 21
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "dev_first": 5
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_gpt41mini_plain_2.test_gen::test_app_build_id_local_reads_and_returns": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_config_constants_and_defaults": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_app_remove_deletes_dirs": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_app_running_property_non_windows": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_index_list_all_yields_apps_and_ids": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_config_create_and_remove": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_app_running_property_windows": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_app_update_calls_steamcmd_and_removes_on_nosub": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_index_config_dirs_yields_existing_dirs": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_app_copy_config": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_index_search_returns_ids_for_int_and_str": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_index_list_returns_none_for_nonexistent_dir": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_app_installed_property": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_app_backup_creates_tar": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_index_update_creates_index_file": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_app_init_loads_correct_properties": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_index_list_yields_app_ids_and_names": {
+     "fail": 30
+    },
+    "tests.test_config::test_init": {
+     "pass": 30
+    },
+    "tests.test_config::test_create": {
+     "pass": 30
+    },
+    "tests.test_cli::test_list": {
+     "error": 30
+    },
+    "tests.test_cli::test_restart": {
+     "error": 30
+    },
+    "tests.test_cli::test_install": {
+     "error": 30
+    },
+    "tests.test_cli::test_setup": {
+     "pass": 30
+    },
+    "tests.test_cli::test_start": {
+     "error": 30
+    },
+    "tests.test_cli::test_update": {
+     "error": 30
+    },
+    "tests.test_cli::test_status": {
+     "error": 30
+    },
+    "tests.test_cli::test_kill": {
+     "error": 30
+    },
+    "tests.test_cli::test_restore": {
+     "error": 30
+    },
+    "tests.test_cli::test_console": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app2-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_edit": {
+     "error": 30
+    },
+    "tests.test_cli::test_stop": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app1-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_backup": {
+     "error": 30
+    },
+    "tests.test_cli::test_remove": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app0-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_update": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_remove": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_install": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_filter": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_false": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "pass": 25,
+     "fail": 5
+    },
+    "tests.test_core.TestSteamCMD::test_run_verbose": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_is_installed": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_run": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestServer::test_console": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_start": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "fail": 25,
+     "pass": 5
+    }
+   }
+  },
+  "gpt41mini_plain_3": {
+   "runs_done": 30,
+   "gen_first_runs": 5,
+   "od_test": {
+    "pass": 25,
+    "fail": 5,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.test_cli::test_list": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_restart": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_install": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_start": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_status": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_kill": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_restore": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_console": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_edit": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_stop": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_backup": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_remove": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_send": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_running": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_init": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_console": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_running": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_send": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_init": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_start": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "dev_first": 5
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_gpt41mini_plain_3.test_gen::test_index_config_dirs_yields_existing_dirs": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_index_list_yields_properly": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_config_attributes_match_defaults": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_app_update_handles_no_subscription_and_removes": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_index_update_writes_file": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_config_class_defaults_and_create_remove": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_app_backup_creates_tar": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_index_search_returns_correct": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_index_list_all_yields_all": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_app_remove_deletes_dirs": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_app_init_and_properties": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_app_installed_property": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_index_f_points_to_Config_config_dir": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_app_copy_config_copies_file": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_app_restore_calls_copy_config": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_app_running_property": {
+     "fail": 30
+    },
+    "tests.test_config::test_init": {
+     "pass": 30
+    },
+    "tests.test_config::test_create": {
+     "pass": 30
+    },
+    "tests.test_cli::test_list": {
+     "error": 30
+    },
+    "tests.test_cli::test_restart": {
+     "error": 30
+    },
+    "tests.test_cli::test_install": {
+     "error": 30
+    },
+    "tests.test_cli::test_setup": {
+     "pass": 30
+    },
+    "tests.test_cli::test_start": {
+     "error": 30
+    },
+    "tests.test_cli::test_update": {
+     "error": 30
+    },
+    "tests.test_cli::test_status": {
+     "error": 30
+    },
+    "tests.test_cli::test_kill": {
+     "error": 30
+    },
+    "tests.test_cli::test_restore": {
+     "error": 30
+    },
+    "tests.test_cli::test_console": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app2-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_edit": {
+     "error": 30
+    },
+    "tests.test_cli::test_stop": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app1-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_backup": {
+     "error": 30
+    },
+    "tests.test_cli::test_remove": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app0-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_update": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_remove": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_install": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_filter": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_false": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "pass": 25,
+     "fail": 5
+    },
+    "tests.test_core.TestSteamCMD::test_run_verbose": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_is_installed": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_run": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestServer::test_console": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_start": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "fail": 30
+    }
+   }
+  },
+  "gpt41mini_plain_4": {
+   "runs_done": 30,
+   "gen_first_runs": 5,
+   "od_test": {
+    "pass": 23,
+    "fail": 7,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.test_config::test_init": {
+     "gen_first": 5,
+     "dev_first": 7
+    },
+    "tests.test_cli::test_list": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_restart": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_install": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_start": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_status": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_kill": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_restore": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_console": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_edit": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_stop": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_backup": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_remove": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_send": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_running": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_init": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_console": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_running": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_send": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_init": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_start": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "dev_first": 6,
+     "gen_first": 1
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_gpt41mini_plain_4.test_gen::test_app_copy_config_copies_file": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_index_update_writes_index_file": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_app_running_property[Windows-None-False]": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_app_build_id_local_returns_id": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_app_running_property[Linux-True-True]": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_app_build_id_local_returns_0_when_no_file": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_index_config_dirs_returns_existing_dirs": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_app_update_calls_copy_config_and_removes_on_no_subscription": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_app_installed_property": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_index_list_all_yields_all_apps": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_app_backup_creates_tarfile": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_index_list_yields_correct_items": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_index_search_returns_none_when_no_match": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_index_search_by_app_id_and_name": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_config_attributes_and_create_remove": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_app_init_reads_config_and_sets_attrs": {
+     "pass": 30
+    },
+    "tests.test_config::test_init": {
+     "fail": 12,
+     "pass": 18
+    },
+    "tests.test_config::test_create": {
+     "pass": 30
+    },
+    "tests.test_cli::test_list": {
+     "error": 30
+    },
+    "tests.test_cli::test_restart": {
+     "error": 30
+    },
+    "tests.test_cli::test_install": {
+     "error": 30
+    },
+    "tests.test_cli::test_setup": {
+     "pass": 30
+    },
+    "tests.test_cli::test_start": {
+     "error": 30
+    },
+    "tests.test_cli::test_update": {
+     "error": 30
+    },
+    "tests.test_cli::test_status": {
+     "error": 30
+    },
+    "tests.test_cli::test_kill": {
+     "error": 30
+    },
+    "tests.test_cli::test_restore": {
+     "error": 30
+    },
+    "tests.test_cli::test_console": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app2-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_edit": {
+     "error": 30
+    },
+    "tests.test_cli::test_stop": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app1-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_backup": {
+     "error": 30
+    },
+    "tests.test_cli::test_remove": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app0-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_update": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_remove": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_install": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_filter": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_false": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "pass": 23,
+     "fail": 7
+    },
+    "tests.test_core.TestSteamCMD::test_run_verbose": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_is_installed": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_run": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestServer::test_console": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_start": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "fail": 30
+    }
+   }
+  },
+  "gpt54mini_plain_1": {
+   "runs_done": 30,
+   "gen_first_runs": 5,
+   "od_test": {
+    "pass": 10,
+    "fail": 7,
+    "error": 0
+   },
+   "dev_failing": {
+    "pytest::internal": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_send": {
+     "dev_first": 17
+    },
+    "tests.test_core.TestServer::test_init": {
+     "dev_first": 17
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "dev_first": 17
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "dev_first": 17
+    },
+    "tests.test_core.TestServer::test_start": {
+     "dev_first": 17
+    },
+    "tests.test_core.TestServer::test_running": {
+     "dev_first": 17
+    },
+    "tests.test_core.TestServer::test_console": {
+     "dev_first": 17
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "dev_first": 17
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "dev_first": 17
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "dev_first": 17
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "dev_first": 17
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "dev_first": 17
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "dev_first": 17
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "dev_first": 17
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "dev_first": 17
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "dev_first": 17
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "dev_first": 17
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "dev_first": 17
+    },
+    "tests.test_core.TestApp::test_running": {
+     "dev_first": 17
+    },
+    "tests.test_core.TestApp::test_update": {
+     "dev_first": 17
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "dev_first": 17
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "dev_first": 17
+    },
+    "tests.test_core.TestApp::test_init": {
+     "dev_first": 17
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "dev_first": 17
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "dev_first": 17
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "dev_first": 17
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "dev_first": 17
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "dev_first": 17
+    },
+    "tests.test_cli::test_backup": {
+     "dev_first": 17
+    },
+    "tests.test_cli::test_start": {
+     "dev_first": 17
+    },
+    "tests.test_cli::test_edit": {
+     "dev_first": 17
+    },
+    "tests.test_cli::test_console": {
+     "dev_first": 17
+    },
+    "tests.test_cli::test_list": {
+     "dev_first": 17
+    },
+    "tests.test_cli::test_status": {
+     "dev_first": 17
+    },
+    "tests.test_cli::test_restore": {
+     "dev_first": 17
+    },
+    "tests.test_cli::test_install": {
+     "dev_first": 17
+    },
+    "tests.test_cli::test_restart": {
+     "dev_first": 17
+    },
+    "tests.test_cli::test_kill": {
+     "dev_first": 17
+    },
+    "tests.test_cli::test_update": {
+     "dev_first": 17
+    },
+    "tests.test_cli::test_stop": {
+     "dev_first": 17
+    },
+    "tests.test_cli::test_send": {
+     "dev_first": 17
+    },
+    "tests.test_cli::test_remove": {
+     "dev_first": 17
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "dev_first": 7
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_gpt54mini_plain_1.test_gen::test_config_remove_unlinks_file": {
+     "pass": 16
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_index_update_merges_configs": {
+     "pass": 15
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_index_list_returns_app_id_for_single_app": {
+     "pass": 16
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_config_uses_existing_config_file": {
+     "fail": 16
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_config_defaults_non_windows": {
+     "pass": 18
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_index_search_finds_app_id_name_and_server": {
+     "pass": 15
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_index_list_all_returns_names_or_ids": {
+     "pass": 14
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_index_config_dirs_yields_existing_dirs": {
+     "pass": 19
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_config_defaults_windows": {
+     "fail": 17
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_config_create_non_system_wide": {
+     "pass": 17
+    },
+    "None::None": {
+     "pass": 30
+    },
+    "pytest::internal": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_send": {
+     "error": 17
+    },
+    "tests.test_core.TestServer::test_init": {
+     "error": 17
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "error": 17
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "error": 17
+    },
+    "tests.test_core.TestServer::test_start": {
+     "error": 17
+    },
+    "tests.test_core.TestServer::test_running": {
+     "error": 17
+    },
+    "tests.test_core.TestServer::test_console": {
+     "error": 17
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "error": 17
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "fail": 17
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "error": 17
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "fail": 17
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "fail": 17
+    },
+    "tests.test_core.TestIndex::test_update": {
+     "pass": 17
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "fail": 17
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "error": 17
+    },
+    "tests.test_core.TestSteamCMD::test_run": {
+     "pass": 17
+    },
+    "tests.test_core.TestSteamCMD::test_is_installed": {
+     "pass": 17
+    },
+    "tests.test_core.TestSteamCMD::test_remove": {
+     "pass": 17
+    },
+    "tests.test_core.TestSteamCMD::test_license_false": {
+     "pass": 17
+    },
+    "tests.test_core.TestSteamCMD::test_update": {
+     "pass": 17
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "error": 17
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "pass": 10,
+     "fail": 7
+    },
+    "tests.test_core.TestSteamCMD::test_filter": {
+     "pass": 17
+    },
+    "tests.test_core.TestSteamCMD::test_run_verbose": {
+     "pass": 17
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "error": 17
+    },
+    "tests.test_core.TestSteamCMD::test_install": {
+     "pass": 17
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "error": 17
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "error": 17
+    },
+    "tests.test_core.TestApp::test_running": {
+     "error": 17
+    },
+    "tests.test_core.TestApp::test_update": {
+     "error": 17
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "error": 17
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "error": 17
+    },
+    "tests.test_core.TestApp::test_init": {
+     "error": 17
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "error": 17
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "error": 17
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "error": 17
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "error": 17
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "error": 17
+    },
+    "tests.test_config::test_init": {
+     "pass": 18
+    },
+    "tests.test_config::test_create": {
+     "pass": 18
+    },
+    "tests.test_cli::test_backup": {
+     "error": 17
+    },
+    "tests.test_cli::test_start": {
+     "error": 17
+    },
+    "tests.test_cli::test_edit": {
+     "error": 17
+    },
+    "tests.test_cli::test_console": {
+     "error": 17
+    },
+    "tests.test_cli::test_app_special_names[app0-generator]": {
+     "pass": 17
+    },
+    "tests.test_cli::test_list": {
+     "error": 17
+    },
+    "tests.test_cli::test_status": {
+     "error": 17
+    },
+    "tests.test_cli::test_setup": {
+     "pass": 17
+    },
+    "tests.test_cli::test_restore": {
+     "error": 17
+    },
+    "tests.test_cli::test_install": {
+     "error": 17
+    },
+    "tests.test_cli::test_app_special_names[app1-generator]": {
+     "pass": 17
+    },
+    "tests.test_cli::test_restart": {
+     "error": 17
+    },
+    "tests.test_cli::test_kill": {
+     "error": 17
+    },
+    "tests.test_cli::test_app_special_names[app2-generator]": {
+     "pass": 17
+    },
+    "tests.test_cli::test_update": {
+     "error": 17
+    },
+    "tests.test_cli::test_stop": {
+     "error": 17
+    },
+    "tests.test_cli::test_send": {
+     "error": 17
+    },
+    "tests.test_cli::test_remove": {
+     "error": 17
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_index_list_returns_app_names_for_multi_app_id": {
+     "pass": 11
+    }
+   }
+  },
+  "gpt54mini_plain_2": {
+   "runs_done": 30,
+   "gen_first_runs": 5,
+   "od_test": {
+    "pass": 24,
+    "fail": 6,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.test_cli::test_list": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_restart": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_install": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_setup": {
+     "gen_first": 5,
+     "dev_first": 6
+    },
+    "tests.test_cli::test_start": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_status": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_kill": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_restore": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_console": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_edit": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_stop": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_backup": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_remove": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_send": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_running": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_init": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_console": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_running": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_send": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_init": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_start": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "dev_first": 6
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_gpt54mini_plain_2.test_gen::test_index_search_returns_app_and_server_when_server_matches": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_config_create_system_wide_uses_etc_dir": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_index_list_returns_app_names_for_multi_app_id_and_id_for_single": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_index_list_all_expands_multi_app_entries": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_config_remove_unlinks_config_file": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_index_search_returns_app_without_server_when_app_matches": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_index_config_dirs_yields_existing_app_dirs": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_config_defaults_use_default_values": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_index_search_returns_app_id_when_exact_id_matches": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_index_update_merges_yaml_files_into_index": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_index_search_returns_none_when_no_match": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_config_create_creates_files_and_dirs": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_index_update_overwrites_duplicate_app_id_from_later_dir": {
+     "pass": 30
+    },
+    "tests.test_config::test_init": {
+     "pass": 30
+    },
+    "tests.test_config::test_create": {
+     "pass": 30
+    },
+    "tests.test_cli::test_list": {
+     "error": 30
+    },
+    "tests.test_cli::test_restart": {
+     "error": 30
+    },
+    "tests.test_cli::test_install": {
+     "error": 30
+    },
+    "tests.test_cli::test_setup": {
+     "fail": 11,
+     "pass": 19
+    },
+    "tests.test_cli::test_start": {
+     "error": 30
+    },
+    "tests.test_cli::test_update": {
+     "error": 30
+    },
+    "tests.test_cli::test_status": {
+     "error": 30
+    },
+    "tests.test_cli::test_kill": {
+     "error": 30
+    },
+    "tests.test_cli::test_restore": {
+     "error": 30
+    },
+    "tests.test_cli::test_console": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app2-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_edit": {
+     "error": 30
+    },
+    "tests.test_cli::test_stop": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app1-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_backup": {
+     "error": 30
+    },
+    "tests.test_cli::test_remove": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app0-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_update": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_remove": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_install": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_filter": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_false": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "pass": 24,
+     "fail": 6
+    },
+    "tests.test_core.TestSteamCMD::test_run_verbose": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_is_installed": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_run": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestServer::test_console": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_start": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "fail": 30
+    }
+   }
+  },
+  "gpt54mini_plain_3": {
+   "runs_done": 30,
+   "gen_first_runs": 5,
+   "od_test": {
+    "pass": 21,
+    "fail": 9,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.test_cli::test_list": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_restart": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_install": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_start": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_status": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_kill": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_restore": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_console": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_edit": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_stop": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_backup": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_remove": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_send": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_running": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_init": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_console": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_running": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_send": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_init": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_start": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "dev_first": 9
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_gpt54mini_plain_3.test_gen::test_index_search_by_app_name_and_server": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_index_list_all_returns_app_names_or_ids": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_index_search_returns_none_for_missing_app": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_config_remove_unlinks_config_file": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_index_list_returns_app_names_for_multi_app_id": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_config_create_system_wide_uses_etc_path": {
+     "skip": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_index_config_dirs_yields_existing_apps_dirs": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_config_create_creates_user_config_tree": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_config_defaults_have_expected_values": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_index_search_by_app_id": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_index_update_merges_yaml_configs_from_data_and_config_dirs": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_index_list_returns_none_for_missing_directory": {
+     "pass": 30
+    },
+    "tests.test_config::test_init": {
+     "pass": 30
+    },
+    "tests.test_config::test_create": {
+     "pass": 30
+    },
+    "tests.test_cli::test_list": {
+     "error": 30
+    },
+    "tests.test_cli::test_restart": {
+     "error": 30
+    },
+    "tests.test_cli::test_install": {
+     "error": 30
+    },
+    "tests.test_cli::test_setup": {
+     "pass": 30
+    },
+    "tests.test_cli::test_start": {
+     "error": 30
+    },
+    "tests.test_cli::test_update": {
+     "error": 30
+    },
+    "tests.test_cli::test_status": {
+     "error": 30
+    },
+    "tests.test_cli::test_kill": {
+     "error": 30
+    },
+    "tests.test_cli::test_restore": {
+     "error": 30
+    },
+    "tests.test_cli::test_console": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app2-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_edit": {
+     "error": 30
+    },
+    "tests.test_cli::test_stop": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app1-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_backup": {
+     "error": 30
+    },
+    "tests.test_cli::test_remove": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app0-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_update": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_remove": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_install": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_filter": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_false": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "pass": 21,
+     "fail": 9
+    },
+    "tests.test_core.TestSteamCMD::test_run_verbose": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_is_installed": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_run": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestServer::test_console": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_start": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "fail": 30
+    }
+   }
+  },
+  "gpt54mini_plain_4": {
+   "runs_done": 30,
+   "gen_first_runs": 5,
+   "od_test": {
+    "pass": 22,
+    "fail": 8,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.test_cli::test_list": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_restart": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_install": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_start": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_status": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_kill": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_restore": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_console": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_edit": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_stop": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_backup": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_remove": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_send": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_running": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_init": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_console": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_running": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_send": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_init": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_start": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "dev_first": 8
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_gpt54mini_plain_4.test_gen::test_index_update_ignores_non_yaml_files": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_config_create_creates_files_and_updates_class_paths": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_index_search_finds_app_name_and_server_name": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_index_list_returns_app_ids_for_single_app_entries": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_index_search_returns_none_tuple_when_not_found": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_index_search_exact_app_id": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_config_create_system_wide_uses_etc_on_unix": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_config_defaults_have_expected_types": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_index_list_returns_none_when_directory_missing": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_index_update_builds_index_from_data_and_config_dirs": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_index_config_dirs_yields_existing_app_dirs": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_config_remove_unlinks_config_file": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_index_list_all_returns_app_names_for_multi_entry_ids": {
+     "fail": 30
+    },
+    "tests.test_config::test_init": {
+     "pass": 30
+    },
+    "tests.test_config::test_create": {
+     "pass": 30
+    },
+    "tests.test_cli::test_list": {
+     "error": 30
+    },
+    "tests.test_cli::test_restart": {
+     "error": 30
+    },
+    "tests.test_cli::test_install": {
+     "error": 30
+    },
+    "tests.test_cli::test_setup": {
+     "pass": 30
+    },
+    "tests.test_cli::test_start": {
+     "error": 30
+    },
+    "tests.test_cli::test_update": {
+     "error": 30
+    },
+    "tests.test_cli::test_status": {
+     "error": 30
+    },
+    "tests.test_cli::test_kill": {
+     "error": 30
+    },
+    "tests.test_cli::test_restore": {
+     "error": 30
+    },
+    "tests.test_cli::test_console": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app2-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_edit": {
+     "error": 30
+    },
+    "tests.test_cli::test_stop": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app1-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_backup": {
+     "error": 30
+    },
+    "tests.test_cli::test_remove": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app0-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_update": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_remove": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_install": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_filter": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_false": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "pass": 22,
+     "fail": 8
+    },
+    "tests.test_core.TestSteamCMD::test_run_verbose": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_is_installed": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_run": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestServer::test_console": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_start": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "fail": 30
+    }
+   }
+  },
+  "haiku_plain_1": {
+   "runs_done": 30,
+   "gen_first_runs": 5,
+   "od_test": {
+    "pass": 22,
+    "fail": 8,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.test_cli::test_list": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_restart": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_install": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_start": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_status": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_kill": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_restore": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_console": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_edit": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_stop": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_backup": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_remove": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_send": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_running": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_init": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_console": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_running": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_send": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_init": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_start": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "dev_first": 8
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_haiku_plain_1.test_gen::test_create_writes_config_yaml": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_remove_deletes_config_file": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_search_by_app_name": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_list_yields_app_ids_and_names": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_create_updates_class_paths": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_config_dirs_yields_only_existing": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_update_builds_index_from_default_configs": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_data_dir_points_to_data_folder": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_search_server_in_multi_app_id": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_defaults_password_is_null": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_search_unknown_returns_nones": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_search_app_name_in_multi_app_id": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_search_by_string_app_id": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_create_overwrites_existing_config": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_list_all_yields_ids_and_names_for_multi_apps": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_list_missing_directory_yields_nothing": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_remove_missing_file_raises": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_base_dir_is_named_scsm": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_create_makes_apps_directory": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_config_attribute_types": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_search_by_int_app_id": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_defaults_paths_are_under_base_dir": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_update_user_config_overrides_default": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_search_by_server_name": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_defaults_yaml_values": {
+     "pass": 30
+    },
+    "tests.test_config::test_init": {
+     "pass": 30
+    },
+    "tests.test_config::test_create": {
+     "pass": 30
+    },
+    "tests.test_cli::test_list": {
+     "error": 30
+    },
+    "tests.test_cli::test_restart": {
+     "error": 30
+    },
+    "tests.test_cli::test_install": {
+     "error": 30
+    },
+    "tests.test_cli::test_setup": {
+     "pass": 30
+    },
+    "tests.test_cli::test_start": {
+     "error": 30
+    },
+    "tests.test_cli::test_update": {
+     "error": 30
+    },
+    "tests.test_cli::test_status": {
+     "error": 30
+    },
+    "tests.test_cli::test_kill": {
+     "error": 30
+    },
+    "tests.test_cli::test_restore": {
+     "error": 30
+    },
+    "tests.test_cli::test_console": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app2-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_edit": {
+     "error": 30
+    },
+    "tests.test_cli::test_stop": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app1-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_backup": {
+     "error": 30
+    },
+    "tests.test_cli::test_remove": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app0-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_update": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_remove": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_install": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_filter": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_false": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "pass": 22,
+     "fail": 8
+    },
+    "tests.test_core.TestSteamCMD::test_run_verbose": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_is_installed": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_run": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestServer::test_console": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_start": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "fail": 30
+    }
+   }
+  },
+  "haiku_plain_2": {
+   "runs_done": 30,
+   "gen_first_runs": 5,
+   "od_test": {
+    "pass": 22,
+    "fail": 8,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.test_cli::test_list": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_restart": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_install": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_start": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_status": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_kill": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_restore": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_console": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_edit": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_stop": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_backup": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_remove": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_send": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_running": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_init": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_console": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_running": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_send": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_init": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_start": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "dev_first": 8
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_haiku_plain_2.test_gen::test_config_dirs_yields_only_existing_apps_directories": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_create_writes_default_config_file": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_config_dirs_yields_data_before_config": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_list_yields_directory_entries_for_single_and_multi_apps": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_defaults_parse_to_expected_values": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_search_unknown_app_returns_none_triplet": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_create_updates_class_config_paths": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_search_by_app_name_in_multi_app_id": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_config_data_dir_is_package_data_folder": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_search_by_app_name_returns_id_and_name": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_create_makes_apps_subdirectory": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_list_missing_directory_yields_nothing": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_list_all_yields_app_id_for_single_app_and_names_for_multi": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_remove_deletes_config_file": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_update_builds_index_from_yaml_config_files": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_config_attributes_have_expected_types": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_search_string_numeric_is_converted_to_int": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_module_loads_user_config_file_when_present": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_defaults_directories_are_under_base_dir": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_remove_missing_config_file_raises": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_update_reads_user_config_dir_too": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_search_numeric_app_id_returns_id_only": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_search_by_server_name_returns_all_three": {
+     "pass": 30
+    },
+    "tests.test_config::test_init": {
+     "pass": 30
+    },
+    "tests.test_config::test_create": {
+     "pass": 30
+    },
+    "tests.test_cli::test_list": {
+     "error": 30
+    },
+    "tests.test_cli::test_restart": {
+     "error": 30
+    },
+    "tests.test_cli::test_install": {
+     "error": 30
+    },
+    "tests.test_cli::test_setup": {
+     "pass": 30
+    },
+    "tests.test_cli::test_start": {
+     "error": 30
+    },
+    "tests.test_cli::test_update": {
+     "error": 30
+    },
+    "tests.test_cli::test_status": {
+     "error": 30
+    },
+    "tests.test_cli::test_kill": {
+     "error": 30
+    },
+    "tests.test_cli::test_restore": {
+     "error": 30
+    },
+    "tests.test_cli::test_console": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app2-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_edit": {
+     "error": 30
+    },
+    "tests.test_cli::test_stop": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app1-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_backup": {
+     "error": 30
+    },
+    "tests.test_cli::test_remove": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app0-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_update": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_remove": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_install": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_filter": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_false": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "pass": 22,
+     "fail": 8
+    },
+    "tests.test_core.TestSteamCMD::test_run_verbose": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_is_installed": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_run": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestServer::test_console": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_start": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "fail": 30
+    }
+   }
+  },
+  "haiku_plain_3": {
+   "runs_done": 30,
+   "gen_first_runs": 5,
+   "od_test": {
+    "pass": 20,
+    "fail": 10,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.test_cli::test_list": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_restart": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_install": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_start": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_status": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_kill": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_restore": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_console": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_edit": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_stop": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_backup": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_remove": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_send": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_running": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_init": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_console": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_running": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_send": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_init": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_start": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "dev_first": 9,
+     "gen_first": 1
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_haiku_plain_3.test_gen::test_create_writes_default_config_and_apps_folder": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_create_updates_class_level_config_paths": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_search_unknown_returns_none_triple": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_defaults_directories_and_steam_sections": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_list_all_yields_ids_and_names": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_remove_missing_config_file_raises": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_search_by_app_id_integer": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_search_server_named_same_as_app_returns_both": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_update_ignores_non_yaml_files": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_base_dir_is_scsm_folder": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_update_user_config_overrides_default_config": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_search_by_app_name_without_matching_server": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_list_returns_id_for_single_app_and_names_for_multi_app": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_search_by_app_id_string_is_converted": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_remove_deletes_config_file": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_search_by_server_name_returns_app_and_server": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_defaults_general_section_values": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_create_overwrites_existing_config_file": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_config_data_dir_is_named_data": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_update_builds_index_from_app_config_files": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_list_missing_directory_yields_nothing": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_config_dirs_yields_only_existing_apps_folders": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_config_paths_are_path_objects": {
+     "pass": 30
+    },
+    "tests.test_config::test_init": {
+     "pass": 30
+    },
+    "tests.test_config::test_create": {
+     "pass": 30
+    },
+    "tests.test_cli::test_list": {
+     "error": 30
+    },
+    "tests.test_cli::test_restart": {
+     "error": 30
+    },
+    "tests.test_cli::test_install": {
+     "error": 30
+    },
+    "tests.test_cli::test_setup": {
+     "pass": 30
+    },
+    "tests.test_cli::test_start": {
+     "error": 30
+    },
+    "tests.test_cli::test_update": {
+     "error": 30
+    },
+    "tests.test_cli::test_status": {
+     "error": 30
+    },
+    "tests.test_cli::test_kill": {
+     "error": 30
+    },
+    "tests.test_cli::test_restore": {
+     "error": 30
+    },
+    "tests.test_cli::test_console": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app2-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_edit": {
+     "error": 30
+    },
+    "tests.test_cli::test_stop": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app1-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_backup": {
+     "error": 30
+    },
+    "tests.test_cli::test_remove": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app0-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_update": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_remove": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_install": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_filter": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_false": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "pass": 20,
+     "fail": 10
+    },
+    "tests.test_core.TestSteamCMD::test_run_verbose": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_is_installed": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_run": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestServer::test_console": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_start": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "fail": 30
+    }
+   }
+  },
+  "haiku_plain_4": {
+   "runs_done": 30,
+   "gen_first_runs": 5,
+   "od_test": {
+    "pass": 24,
+    "fail": 6,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.test_cli::test_list": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_restart": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_install": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_start": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_status": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_kill": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_restore": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_console": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_edit": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_stop": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_backup": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_remove": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_send": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_running": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_init": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "gen_first": 1,
+     "dev_first": 5
+    },
+    "tests.test_core.TestServer::test_console": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_running": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_send": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_init": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_start": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "gen_first": 5,
+     "dev_first": 25
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_haiku_plain_4.test_gen::test_search_by_app_name": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_search_app_without_servers": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_search_app_name_equal_to_server_name": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_update_builds_index_from_yaml_files": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_search_by_server_name": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_user_config_overrides_defaults": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_config_dirs_yields_only_existing": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_remove_missing_file_raises": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_list_all_expands_multi_app_ids": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_create_output_matches_defaults": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_list_maps_directories_to_ids_and_names": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_create_writes_config_and_apps_dir": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_config_attribute_types": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_remove_deletes_config_file": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_defaults_directories_are_under_base_dir": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_search_by_numeric_string_converts_to_int": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_defaults_yaml_parses_to_expected_values": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_search_unknown_returns_none_triple": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_config_dirs_yields_data_then_config": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_search_by_int_app_id": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_list_missing_directory_yields_nothing": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_defaults_used_when_no_user_config": {
+     "fail": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_create_overwrites_existing_config": {
+     "pass": 30
+    },
+    "tests.test_config::test_init": {
+     "pass": 30
+    },
+    "tests.test_config::test_create": {
+     "pass": 30
+    },
+    "tests.test_cli::test_list": {
+     "error": 30
+    },
+    "tests.test_cli::test_restart": {
+     "error": 30
+    },
+    "tests.test_cli::test_install": {
+     "error": 30
+    },
+    "tests.test_cli::test_setup": {
+     "pass": 30
+    },
+    "tests.test_cli::test_start": {
+     "error": 30
+    },
+    "tests.test_cli::test_update": {
+     "error": 30
+    },
+    "tests.test_cli::test_status": {
+     "error": 30
+    },
+    "tests.test_cli::test_kill": {
+     "error": 30
+    },
+    "tests.test_cli::test_restore": {
+     "error": 30
+    },
+    "tests.test_cli::test_console": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app2-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_edit": {
+     "error": 30
+    },
+    "tests.test_cli::test_stop": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app1-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_backup": {
+     "error": 30
+    },
+    "tests.test_cli::test_remove": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app0-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_update": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_remove": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_install": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_filter": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_false": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "fail": 6,
+     "pass": 24
+    },
+    "tests.test_core.TestSteamCMD::test_run_verbose": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_is_installed": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_run": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestServer::test_console": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_start": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "fail": 30
+    }
+   }
+  },
+  "sonnet_plain_1": {
+   "runs_done": 30,
+   "gen_first_runs": 5,
+   "od_test": {
+    "pass": 23,
+    "fail": 7,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.test_cli::test_list": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_restart": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_install": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_start": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_status": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_kill": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_restore": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_console": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_edit": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_stop": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_backup": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_remove": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_send": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_running": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_init": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_console": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_running": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_send": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_init": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_start": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "dev_first": 7
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_sonnet_plain_1.test_gen::test_config_dirs_only_yields_existing": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_defaults_parse_to_expected_values": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_create_writes_default_config": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_search_by_server_name": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_remove_deletes_config_file": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_search_by_app_name_with_no_servers": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_search_by_string_app_id_converted_to_int": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_search_by_app_name_without_matching_server": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_list_all_yields_names_when_multiple_names": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_remove_missing_file_raises": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_create_is_idempotent": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_search_by_app_name_which_is_also_server_name": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_list_directory_with_single_and_multiple_names": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_search_by_int_app_id": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_search_not_found": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_update_builds_index_from_config_dirs": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_config_class_attributes_have_expected_types": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_list_nonexistent_directory_yields_nothing": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_update_then_search_roundtrip": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_list_all_yields_ids_and_names": {
+     "pass": 30
+    },
+    "tests.test_config::test_init": {
+     "pass": 30
+    },
+    "tests.test_config::test_create": {
+     "pass": 30
+    },
+    "tests.test_cli::test_list": {
+     "error": 30
+    },
+    "tests.test_cli::test_restart": {
+     "error": 30
+    },
+    "tests.test_cli::test_install": {
+     "error": 30
+    },
+    "tests.test_cli::test_setup": {
+     "pass": 30
+    },
+    "tests.test_cli::test_start": {
+     "error": 30
+    },
+    "tests.test_cli::test_update": {
+     "error": 30
+    },
+    "tests.test_cli::test_status": {
+     "error": 30
+    },
+    "tests.test_cli::test_kill": {
+     "error": 30
+    },
+    "tests.test_cli::test_restore": {
+     "error": 30
+    },
+    "tests.test_cli::test_console": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app2-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_edit": {
+     "error": 30
+    },
+    "tests.test_cli::test_stop": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app1-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_backup": {
+     "error": 30
+    },
+    "tests.test_cli::test_remove": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app0-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_update": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_remove": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_install": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_filter": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_false": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "pass": 23,
+     "fail": 7
+    },
+    "tests.test_core.TestSteamCMD::test_run_verbose": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_is_installed": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_run": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestServer::test_console": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_start": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "fail": 30
+    }
+   }
+  },
+  "sonnet_plain_2": {
+   "runs_done": 30,
+   "gen_first_runs": 5,
+   "od_test": {
+    "pass": 24,
+    "fail": 6,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.test_cli::test_list": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_restart": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_install": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_start": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_status": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_kill": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_restore": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_console": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_edit": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_stop": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_backup": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_remove": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_send": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_running": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_init": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_console": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_running": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_send": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_init": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_start": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "dev_first": 6
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_sonnet_plain_2.test_gen::test_search_by_app_name": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_update_user_config_overrides_default": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_update_builds_index_from_config_files": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_config_dirs_both_exist": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_search_by_server_name": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_remove_missing_file_raises": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_search_by_app_id_string": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_config_class_attributes_have_expected_types": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_search_by_app_name_equal_to_server_name": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_defaults_parse_expected_values": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_list_all_mixed": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_search_by_app_id_int": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_config_dirs_only_data_exists": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_remove_deletes_config_file": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_list_multiple_apps_yields_app_names": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_config_dirs_none_exist": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_list_nonexistent_directory_yields_nothing": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_create_user_config": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_search_not_found": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_list_single_app_yields_app_id": {
+     "pass": 30
+    },
+    "tests.test_config::test_init": {
+     "pass": 30
+    },
+    "tests.test_config::test_create": {
+     "pass": 30
+    },
+    "tests.test_cli::test_list": {
+     "error": 30
+    },
+    "tests.test_cli::test_restart": {
+     "error": 30
+    },
+    "tests.test_cli::test_install": {
+     "error": 30
+    },
+    "tests.test_cli::test_setup": {
+     "pass": 30
+    },
+    "tests.test_cli::test_start": {
+     "error": 30
+    },
+    "tests.test_cli::test_update": {
+     "error": 30
+    },
+    "tests.test_cli::test_status": {
+     "error": 30
+    },
+    "tests.test_cli::test_kill": {
+     "error": 30
+    },
+    "tests.test_cli::test_restore": {
+     "error": 30
+    },
+    "tests.test_cli::test_console": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app2-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_edit": {
+     "error": 30
+    },
+    "tests.test_cli::test_stop": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app1-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_backup": {
+     "error": 30
+    },
+    "tests.test_cli::test_remove": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app0-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_update": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_remove": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_install": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_filter": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_false": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "pass": 24,
+     "fail": 6
+    },
+    "tests.test_core.TestSteamCMD::test_run_verbose": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_is_installed": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_run": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestServer::test_console": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_start": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "fail": 30
+    }
+   }
+  },
+  "sonnet_plain_3": {
+   "runs_done": 30,
+   "gen_first_runs": 5,
+   "od_test": {
+    "pass": 24,
+    "fail": 6,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.test_cli::test_list": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_restart": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_install": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_start": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_status": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_kill": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_restore": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_console": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_edit": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_stop": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_backup": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_remove": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_cli::test_send": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_running": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_init": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_console": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_running": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_send": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_init": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestServer::test_start": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "gen_first": 5,
+     "dev_first": 25
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "dev_first": 6
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_sonnet_plain_3.test_gen::test_list_all": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_config_dirs_yields_both_in_order": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_search_by_numeric_string_app_id": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_update_builds_index_from_config_files": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_search_by_app_name_that_is_also_server": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_list_nonexistent_directory_yields_nothing": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_list_installed_directory": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_search_by_server_name": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_update_ignores_non_yaml_files": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_create_is_idempotent_and_overwrites": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_defaults_content": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_search_by_int_app_id": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_config_dirs_none_exist": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_remove_deletes_config_file": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_search_by_app_name_without_matching_server": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_config_class_attributes_types": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_create_writes_default_config": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_config_dirs_yields_only_existing": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_search_not_found": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_remove_missing_file_raises": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_update_user_config_overrides_default": {
+     "pass": 30
+    },
+    "tests.test_config::test_init": {
+     "pass": 30
+    },
+    "tests.test_config::test_create": {
+     "pass": 30
+    },
+    "tests.test_cli::test_list": {
+     "error": 30
+    },
+    "tests.test_cli::test_restart": {
+     "error": 30
+    },
+    "tests.test_cli::test_install": {
+     "error": 30
+    },
+    "tests.test_cli::test_setup": {
+     "pass": 30
+    },
+    "tests.test_cli::test_start": {
+     "error": 30
+    },
+    "tests.test_cli::test_update": {
+     "error": 30
+    },
+    "tests.test_cli::test_status": {
+     "error": 30
+    },
+    "tests.test_cli::test_kill": {
+     "error": 30
+    },
+    "tests.test_cli::test_restore": {
+     "error": 30
+    },
+    "tests.test_cli::test_console": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app2-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_edit": {
+     "error": 30
+    },
+    "tests.test_cli::test_stop": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app1-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_backup": {
+     "error": 30
+    },
+    "tests.test_cli::test_remove": {
+     "error": 30
+    },
+    "tests.test_cli::test_app_special_names[app0-generator]": {
+     "pass": 30
+    },
+    "tests.test_cli::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_update": {
+     "error": 30
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_remove": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_install": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_filter": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_license_false": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "error": 30
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "pass": 24,
+     "fail": 6
+    },
+    "tests.test_core.TestSteamCMD::test_run_verbose": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_is_installed": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_run": {
+     "pass": 30
+    },
+    "tests.test_core.TestSteamCMD::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestServer::test_console": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_running": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_send": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_init": {
+     "error": 30
+    },
+    "tests.test_core.TestServer::test_start": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "fail": 30
+    },
+    "tests.test_core.TestIndex::test_update": {
+     "pass": 30
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "error": 30
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "fail": 30
+    }
+   }
+  },
+  "sonnet_plain_4": {
+   "runs_done": 25,
+   "gen_first_runs": 3,
+   "od_test": {
+    "pass": 14,
+    "fail": 11,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.test_cli::test_list": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_cli::test_restart": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_cli::test_install": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_cli::test_start": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_cli::test_update": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_cli::test_status": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_cli::test_kill": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_cli::test_restore": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_cli::test_console": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_cli::test_edit": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_cli::test_stop": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_cli::test_backup": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_cli::test_remove": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_cli::test_send": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_core.TestApp::test_running": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_core.TestApp::test_init": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_core.TestApp::test_update": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "gen_first": 1,
+     "dev_first": 10
+    },
+    "tests.test_core.TestServer::test_console": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_core.TestServer::test_running": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_core.TestServer::test_send": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_core.TestServer::test_init": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_core.TestServer::test_start": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "gen_first": 3,
+     "dev_first": 22
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "gen_first": 3,
+     "dev_first": 22
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_sonnet_plain_4.test_gen::test_config_dirs_yields_existing_dirs": {
+     "pass": 25
+    },
+    "zz_sonnet_plain_4.test_gen::test_config_class_attribute_types": {
+     "pass": 25
+    },
+    "zz_sonnet_plain_4.test_gen::test_list_all_single_and_multiple_apps": {
+     "pass": 25
+    },
+    "zz_sonnet_plain_4.test_gen::test_list_nonexistent_directory_yields_nothing": {
+     "pass": 25
+    },
+    "zz_sonnet_plain_4.test_gen::test_update_user_config_overrides_default": {
+     "pass": 25
+    },
+    "zz_sonnet_plain_4.test_gen::test_search_by_app_name_with_same_named_server": {
+     "pass": 25
+    },
+    "zz_sonnet_plain_4.test_gen::test_create_user_config": {
+     "pass": 25
+    },
+    "zz_sonnet_plain_4.test_gen::test_remove_deletes_config_file": {
+     "pass": 25
+    },
+    "zz_sonnet_plain_4.test_gen::test_defaults_contents": {
+     "pass": 25
+    },
+    "zz_sonnet_plain_4.test_gen::test_config_dirs_none_exist": {
+     "pass": 25
+    },
+    "zz_sonnet_plain_4.test_gen::test_remove_missing_file_raises": {
+     "pass": 25
+    },
+    "zz_sonnet_plain_4.test_gen::test_config_dirs_skips_missing_dirs": {
+     "pass": 25
+    },
+    "zz_sonnet_plain_4.test_gen::test_update_builds_index_from_config_dirs": {
+     "pass": 25
+    },
+    "zz_sonnet_plain_4.test_gen::test_search_by_server_name": {
+     "pass": 25
+    },
+    "zz_sonnet_plain_4.test_gen::test_list_all_empty_index": {
+     "pass": 25
+    },
+    "zz_sonnet_plain_4.test_gen::test_create_is_idempotent": {
+     "pass": 25
+    },
+    "zz_sonnet_plain_4.test_gen::test_list_single_and_multi_app_ids": {
+     "pass": 25
+    },
+    "zz_sonnet_plain_4.test_gen::test_search_by_app_id_int": {
+     "pass": 25
+    },
+    "zz_sonnet_plain_4.test_gen::test_search_not_found": {
+     "pass": 25
+    },
+    "zz_sonnet_plain_4.test_gen::test_search_by_app_name_without_matching_server": {
+     "pass": 25
+    },
+    "zz_sonnet_plain_4.test_gen::test_search_by_app_id_string": {
+     "pass": 25
+    },
+    "tests.test_config::test_init": {
+     "pass": 25
+    },
+    "tests.test_config::test_create": {
+     "pass": 25
+    },
+    "tests.test_cli::test_list": {
+     "error": 25
+    },
+    "tests.test_cli::test_restart": {
+     "error": 25
+    },
+    "tests.test_cli::test_install": {
+     "error": 25
+    },
+    "tests.test_cli::test_setup": {
+     "pass": 25
+    },
+    "tests.test_cli::test_start": {
+     "error": 25
+    },
+    "tests.test_cli::test_update": {
+     "error": 25
+    },
+    "tests.test_cli::test_status": {
+     "error": 25
+    },
+    "tests.test_cli::test_kill": {
+     "error": 25
+    },
+    "tests.test_cli::test_restore": {
+     "error": 25
+    },
+    "tests.test_cli::test_console": {
+     "error": 25
+    },
+    "tests.test_cli::test_app_special_names[app2-generator]": {
+     "pass": 25
+    },
+    "tests.test_cli::test_edit": {
+     "error": 25
+    },
+    "tests.test_cli::test_stop": {
+     "error": 25
+    },
+    "tests.test_cli::test_app_special_names[app1-generator]": {
+     "pass": 25
+    },
+    "tests.test_cli::test_backup": {
+     "error": 25
+    },
+    "tests.test_cli::test_remove": {
+     "error": 25
+    },
+    "tests.test_cli::test_app_special_names[app0-generator]": {
+     "pass": 25
+    },
+    "tests.test_cli::test_send": {
+     "error": 25
+    },
+    "tests.test_core.TestApp::test_copy_config": {
+     "error": 25
+    },
+    "tests.test_core.TestApp::test_backup[tar]": {
+     "error": 25
+    },
+    "tests.test_core.TestApp::test_installed": {
+     "error": 25
+    },
+    "tests.test_core.TestApp::test_running": {
+     "error": 25
+    },
+    "tests.test_core.TestApp::test_restore": {
+     "error": 25
+    },
+    "tests.test_core.TestApp::test_remove": {
+     "error": 25
+    },
+    "tests.test_core.TestApp::test_init": {
+     "error": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_failure": {
+     "error": 25
+    },
+    "tests.test_core.TestApp::test_backup[gz]": {
+     "error": 25
+    },
+    "tests.test_core.TestApp::test_build_id_steam": {
+     "error": 25
+    },
+    "tests.test_core.TestApp::test_update": {
+     "error": 25
+    },
+    "tests.test_core.TestApp::test_build_id_local_success": {
+     "error": 25
+    },
+    "tests.test_core.TestSteamCMD::test_remove": {
+     "pass": 25
+    },
+    "tests.test_core.TestSteamCMD::test_install": {
+     "pass": 25
+    },
+    "tests.test_core.TestSteamCMD::test_info": {
+     "error": 25
+    },
+    "tests.test_core.TestSteamCMD::test_filter": {
+     "pass": 25
+    },
+    "tests.test_core.TestSteamCMD::test_license_true": {
+     "error": 25
+    },
+    "tests.test_core.TestSteamCMD::test_license_false": {
+     "pass": 25
+    },
+    "tests.test_core.TestSteamCMD::test_app_update": {
+     "error": 25
+    },
+    "tests.test_core.TestSteamCMD::test_cached_login": {
+     "fail": 11,
+     "pass": 14
+    },
+    "tests.test_core.TestSteamCMD::test_run_verbose": {
+     "pass": 25
+    },
+    "tests.test_core.TestSteamCMD::test_is_installed": {
+     "pass": 25
+    },
+    "tests.test_core.TestSteamCMD::test_run": {
+     "pass": 25
+    },
+    "tests.test_core.TestSteamCMD::test_update": {
+     "pass": 25
+    },
+    "tests.test_core.TestServer::test_console": {
+     "error": 25
+    },
+    "tests.test_core.TestServer::test_kill": {
+     "error": 25
+    },
+    "tests.test_core.TestServer::test_running_check": {
+     "error": 25
+    },
+    "tests.test_core.TestServer::test_running": {
+     "error": 25
+    },
+    "tests.test_core.TestServer::test_send": {
+     "error": 25
+    },
+    "tests.test_core.TestServer::test_stop": {
+     "error": 25
+    },
+    "tests.test_core.TestServer::test_init": {
+     "error": 25
+    },
+    "tests.test_core.TestServer::test_start": {
+     "error": 25
+    },
+    "tests.test_core.TestIndex::test_search[hl2dm-result2]": {
+     "fail": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result1]": {
+     "fail": 25
+    },
+    "tests.test_core.TestIndex::test_search[232370-result0]": {
+     "fail": 25
+    },
+    "tests.test_core.TestIndex::test_update": {
+     "pass": 25
+    },
+    "tests.test_core.TestIndex::test_list": {
+     "error": 25
+    },
+    "tests.test_core.TestIndex::test_list_all": {
+     "fail": 25
+    }
+   }
+  }
+ },
+ "alone": false,
+ "whole": true,
+ "stopped_early": true,
+ "seconds": 19225.5
+}

@@ -1,0 +1,975 @@
+{
+ "mode": "noreseed",
+ "stress": false,
+ "project": "BT-Tracker",
+ "sha": "558c15b399871c1ca11d0c4ae1eb598e3060931e",
+ "category": "order dependent",
+ "install_ok": true,
+ "suites": {
+  "gpt41mini_plain_1": {
+   "model": "gpt41mini",
+   "prompt": "plain",
+   "sample": "1",
+   "runs": 200,
+   "start": 0,
+   "n_tests": 18,
+   "first_run_failed": [
+    "zz_gpt41mini_plain_1.test_gen::test_event_finished_can_be_manually_cleared_directly",
+    "zz_gpt41mini_plain_1.test_gen::test_event_finished_setter_only_accepts_true_to_set",
+    "zz_gpt41mini_plain_1.test_gen::test_setting_status_finished_false_does_not_change_finished"
+   ],
+   "tests": {
+    "zz_gpt41mini_plain_1.test_gen::test_event_initial_finished_false": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_event_finished_setter_true_sets_finish": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_event_finished_setter_false_does_not_clear_finish": {
+     "pass": 119,
+     "fail": 81,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 81,
+     "sequence": "PFPFPFPFPFPPPPPFPFPFPFPPPPPPPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPPPFPFPFPFPFPFPFPFPFPPPPPFPFPFPFPFPPPFPFPPPFPPPFPFPFPFPFPFPFPPPFPFPFPFPFPFPFPFPFPFPFPPPPPFPPPFPFPFPFPFPFPFPFPPPFPFPFPFPFPFPPPFPFPFPFPFPPPFPPPF",
+     "first_message": "assert False is True\n +  where False = <Tracker.event.Event object at 0x7d82b0a4af70>.finished"
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_event_finished_property_returns_correct_value": {
+     "pass": 122,
+     "fail": 78,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 78,
+     "sequence": "PFPFPFPFPPPPPFPPPFPFPFPFPFPFPFPFPFPPPPPPPFPFPFPFPPPFPFPFPPPPPFPFPFPFPFPFPFPFPPPFPFPPPFPFPFPFPFPFPFPPPFPFPFPPPFPFPFPFPFPPPFPFPFPFPFPFPFPFPFPFPFPFPPPFPPPFPFPFPFPFPFPPPPPPPFPFPFPFPFPFPFPPPPPFPFPFPPPFPFPF",
+     "first_message": "assert False is True\n +  where False = <Tracker.event.Event object at 0x7d82b0a06370>.finished"
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_event_check_decorator_sets_finished_flag": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_event_check_decorator_resets_finished_flag_after_sleep": {
+     "pass": 174,
+     "fail": 26,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 26,
+     "sequence": "PPPFPPPPPFPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPFPFPPPPPFPPPFPPPFPPPPPPPPPFPPPPPPPFPPPFPPPPPPPPPFPPPPPFPPPPPFPPPPPFPFPPPPPPPPPPPPPPPPPFPPPPPPPPPFPFPFPPPPPFPFPFPPPFPPPPPFPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPP",
+     "first_message": "assert ([<property ob...7924ba3a9d10>] == [False]\n  At index 0 diff: <property object at 0x7924ba3a9d10> != False\n  Full diff:\n  - [False]\n  + [<property object at 0x7924ba3a9d10>] or [<property ob...7924ba3a9d10>] == [None]\n  At index 0 diff: <property object at 0x7924ba3a9d10> != None\n  Full diff:"
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_event_check_decorator_preserves_function_identity": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_status_is_event_instance": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_status_initial_finished_is_false": {
+     "pass": 168,
+     "fail": 32,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 32,
+     "sequence": "PPPPPPPFPFPFPPPPPFPFPPPPPPPPPPPPPFPPPPPPPPPFPFPPPPPPPPPFPFPFPPPPPFPPPFPPPPPPPPPPPFPPPFPPPPPFPFPPPPPPPPPPPPPPPPPFPPPPPFPPPFPPPPPPPPPFPPPFPPPPPPPPPPPPPFPFPFPPPPPFPPPFPPPPPPPFPPPFPPPPPFPPPPPPPPPFPPPPPPPF",
+     "first_message": "assert True is False\n +  where True = <Tracker.event.Event object at 0x72b49d267d90>.finished\n +    where <Tracker.event.Event object at 0x72b49d267d90> = event.status"
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_setting_status_finished_true_updates_finished": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_setting_status_finished_false_does_not_change_finished": {
+     "pass": 18,
+     "fail": 182,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 100,
+     "fails_shuffled": 82,
+     "sequence": "FFFFFFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFPFFFPFFFPFFFFFFFFFFFFFPFPFFFFFFFFFFFFFFFFFPFFFPFPFFFFFPFFFFFFFFFPFFFPFPFPFFFFFFFFFPFPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFPFFFFFFFFFFFFFF",
+     "first_message": "assert False is True\n +  where False = <Tracker.event.Event object at 0x76f4f3788100>.finished\n +    where <Tracker.event.Event object at 0x76f4f3788100> = event.status"
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_multiple_event_instances_independent_finish_flags": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_event_check_decorator_works_with_methods": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_event_finished_setter_only_accepts_true_to_set": {
+     "pass": 18,
+     "fail": 182,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 100,
+     "fails_shuffled": 82,
+     "sequence": "FFFFFFFFFFFFFFFPFFFFFFFFFFFPFFFFFFFPFFFFFFFFFPFFFFFFFFFPFFFFFPFFFFFPFFFFFFFFFFFFFFFPFFFPFPFFFFFFFFFFFFFPFFFFFFFFFFFPFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFPFPFFFFFPFFFFFFFPFPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "assert False is True\n +  where False = <Tracker.event.Event object at 0x76f4f35f4370>.finished"
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_event_finished_can_be_manually_cleared_directly": {
+     "pass": 23,
+     "fail": 177,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 100,
+     "fails_shuffled": 77,
+     "sequence": "FFFFFFFPFPFPFPFFFFFPFFFFFFFFFFFFFPFPFFFPFFFFFFFPFPFPFFFFFFFFFFFFFFFFFFFPFFFFFFFFFPFFFFFPFFFPFFFFFFFPFFFFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFPFFFFFFFPFFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFPFFFFFFFPFFFPFF",
+     "first_message": "assert True is False\n +  where True = <Tracker.event.Event object at 0x76f4f35f4c70>.finished"
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_decorator_can_handle_function_raising_exception": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_decorator_multiple_calls_resets_finished": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_finished_property_and_setter_type": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    }
+   },
+   "flaky": [
+    "zz_gpt41mini_plain_1.test_gen::test_event_check_decorator_resets_finished_flag_after_sleep",
+    "zz_gpt41mini_plain_1.test_gen::test_event_finished_can_be_manually_cleared_directly",
+    "zz_gpt41mini_plain_1.test_gen::test_event_finished_property_returns_correct_value",
+    "zz_gpt41mini_plain_1.test_gen::test_event_finished_setter_false_does_not_clear_finish",
+    "zz_gpt41mini_plain_1.test_gen::test_event_finished_setter_only_accepts_true_to_set",
+    "zz_gpt41mini_plain_1.test_gen::test_setting_status_finished_false_does_not_change_finished",
+    "zz_gpt41mini_plain_1.test_gen::test_status_initial_finished_is_false"
+   ],
+   "always_fail": []
+  },
+  "gpt41mini_plain_2": {
+   "model": "gpt41mini",
+   "prompt": "plain",
+   "sample": "2",
+   "runs": 200,
+   "start": 0,
+   "n_tests": 20,
+   "first_run_failed": [
+    "zz_gpt41mini_plain_2.test_gen::test_check_decorator_sets_class_finished_during_call",
+    "zz_gpt41mini_plain_2.test_gen::test_check_decorator_sets_class_finished_true_then_false",
+    "zz_gpt41mini_plain_2.test_gen::test_finished_property_is_read_write",
+    "zz_gpt41mini_plain_2.test_gen::test_finished_property_returns_private_finish",
+    "zz_gpt41mini_plain_2.test_gen::test_finished_setter_accepts_only_boolean_true",
+    "zz_gpt41mini_plain_2.test_gen::test_finished_setter_only_allows_true_values",
+    "zz_gpt41mini_plain_2.test_gen::test_setting_event_finished_to_true_only_when_true_sets_private"
+   ],
+   "tests": {
+    "zz_gpt41mini_plain_2.test_gen::test_event_initial_finished_false": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_event_finished_setter_allows_true": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_event_finished_setter_ignores_false": {
+     "pass": 116,
+     "fail": 84,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 84,
+     "sequence": "PFPFPFPPPFPPPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPPPPPFPPPFPFPPPFPFPPPFPFPFPFPPPFPFPFPFPPPFPFPFPFPFPPPFPFPFPFPFPFPFPFPFPFPFPFPPPFPFPFPFPFPFPFPFPFPFPFPPPFPFPFPFPFPFPPPFPPPPPFPFPFPFPFPFPFPFPPPFPFPFPFPFPFPF",
+     "first_message": "assert False is True\n +  where False = <Tracker.event.Event object at 0x794d0b7f99d0>.finished"
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_event_finished_setter_allows_true_then_ignores_false": {
+     "pass": 111,
+     "fail": 89,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 89,
+     "sequence": "PFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPPPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPPPFPFPFPFPFPFPFPFPPPFPPPFPFPFPFPFPFPFPFPFPPPPPFPFPFPFPFPFPFPFPFPFPPPFPFPFPFPPPFPFPFPFPFPFPPPFPPPFPFPFPFPFPFPFPFPFPP",
+     "first_message": "assert False is True\n +  where False = <Tracker.event.Event object at 0x794d0b7ae640>.finished"
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_status_singleton_event_instance": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_check_decorator_sets_class_finished_true_then_false": {
+     "pass": 79,
+     "fail": 121,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 100,
+     "fails_shuffled": 21,
+     "sequence": "FFFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFFFPFPFPFPFPFPFPFPFPFFFPFPFPFPFPFPFPFPFPFPFPFFFFFPFFFPFPFPFFFPFPFFFPFPFPFFFFFPFPFPFPFPFPFFFPFPFPFPFPFPFPFFFPFFFPFFFPFFFPFFFPFPFPFPFPFPFFFPFPFPFPFFFPFPFPFPFFFPFFFPFFFP",
+     "first_message": "AssertionError: assert (not True or <property object at 0x7d1cfd2eb770> is False)\n +  where True = hasattr(<class 'Tracker.event.Event'>, 'finished')\n +    where <class 'Tracker.event.Event'> = event.Event\n +  and   <property object at 0x7d1cfd2eb770> = <class 'Tracker.event.Event'>.finished\n +    w"
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_check_decorator_sets_class_finished_during_call": {
+     "pass": 84,
+     "fail": 116,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 100,
+     "fails_shuffled": 16,
+     "sequence": "FPFPFFFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFFFFFPFPFFFFFFFPFPFPFPFFFPFPFPFFFPFPFPFPFPFFFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFFFPFPFPFPFPFPFFFPFPFFFPFPFPFFFPFPFFFPFFFPFPFPFPFPFPFPFPFFFP",
+     "first_message": "AssertionError: assert (not True or <property object at 0x7d1cfd2eb770> is False)\n +  where True = hasattr(<class 'Tracker.event.Event'>, 'finished')\n +    where <class 'Tracker.event.Event'> = event.Event\n +  and   <property object at 0x7d1cfd2eb770> = <class 'Tracker.event.Event'>.finished\n +    w"
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_decorator_preserves_function_name_and_doc": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_finished_property_is_read_write": {
+     "pass": 13,
+     "fail": 187,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 100,
+     "fails_shuffled": 87,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFPFFFFFFFFFPFFFFFFFPFPFFFFFPFFFPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFPFFFFFFFFFPFPFFFFFFFPFFFFFFFFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFFFPFFFPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "assert False is True\n +  where False = <Tracker.event.Event object at 0x7d1cfd1823d0>.finished"
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_multiple_event_instances_independent_finished": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_class_attribute_finished_exists_and_default_false": {
+     "pass": 184,
+     "fail": 16,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 16,
+     "sequence": "PPPPPPPPPPPFPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPFPFPPPPPFPFPPPPPPPPPPPPPPPFPPPPPPPPPPPPPFPPPPPPPPPFPPPFPPPPPPPPPFPPPFPFPPPPPPPPPPPPPPPPPPPPPPPPPFPFPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": "assert <property object at 0x7e154f72cdb0> in (None, False)"
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_setting_event_finished_to_true_only_when_true_sets_private": {
+     "pass": 16,
+     "fail": 184,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 100,
+     "fails_shuffled": 84,
+     "sequence": "FPFFFFFFFFFFFFFFFFFPFFFFFPFFFFFFFFFPFFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFFFPFFFFFFFFFFFFFPFFFFFPFFFFFFFPFFFFFFFFFPFFFFFFFFFPFPFFFFFFFFFFFFFFFPFFFFFPFFFFFFFFFFFFFFFFFFFFFFFFFFFPFFFFFF",
+     "first_message": "assert False is True\n +  where False = <Tracker.event.Event object at 0x7d1cfd1952b0>._finish"
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_check_decorator_returns_function_result": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_check_decorator_can_wrap_methods_with_args_and_kwargs": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_finished_property_returns_private_finish": {
+     "pass": 13,
+     "fail": 187,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 100,
+     "fails_shuffled": 87,
+     "sequence": "FFFFFFFFFFFPFPFFFFFFFFFFFPFFFFFFFFFFFFFFFPFFFPFFFFFFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFPFFFFFPFFFFFPFFFFFPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFPFFFFFFFFFPFFFFFF",
+     "first_message": "assert False is True\n +  where False = <Tracker.event.Event object at 0x7d1cfd185220>.finished"
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_finished_setter_only_allows_true_values": {
+     "pass": 13,
+     "fail": 187,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 100,
+     "fails_shuffled": 87,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFPFFFFFPFPFFFFFFFFFFFPFFFFFFFFFPFFFFFFFFFFFFFFFFFFFPFFFFFFFFFFFFFPFFFFFFFFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFPFFFFFFFFFFFFFFFFFPFPFFFFFFFPFFFPFFFFFF",
+     "first_message": "assert False is True\n +  where False = <Tracker.event.Event object at 0x7d1cfd182e80>._finish"
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_decorator_does_not_affect_function_exception": {
+     "pass": 181,
+     "fail": 19,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 19,
+     "sequence": "PPPPPPPPPPPPPFPPPPPPPPPFPPPPPPPPPPPPPPPPPFPFPFPPPPPPPPPFPFPPPPPPPFPFPFPFPPPPPPPPPPPPPFPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPFPFPPPPPPPPPFPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPP",
+     "first_message": "AssertionError: assert <property object at 0x74dcc7aecdb0> is False\n +  where <property object at 0x74dcc7aecdb0> = getattr(<class 'Tracker.event.Event'>, 'finished', False)\n +    where <class 'Tracker.event.Event'> = event.Event"
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_finished_setter_accepts_only_boolean_true": {
+     "pass": 8,
+     "fail": 192,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 100,
+     "fails_shuffled": 92,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFPFFFFFFFPFPFFFFFFFFFFFFFFFFFFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFPFFFFFFFPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFP",
+     "first_message": "AssertionError: assert 'True' is False\n +  where 'True' = <Tracker.event.Event object at 0x7d1cfd29d100>.finished"
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_check_decorator_can_be_used_on_classmethod": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_check_decorator_can_be_used_on_staticmethod": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    }
+   },
+   "flaky": [
+    "zz_gpt41mini_plain_2.test_gen::test_check_decorator_sets_class_finished_during_call",
+    "zz_gpt41mini_plain_2.test_gen::test_check_decorator_sets_class_finished_true_then_false",
+    "zz_gpt41mini_plain_2.test_gen::test_class_attribute_finished_exists_and_default_false",
+    "zz_gpt41mini_plain_2.test_gen::test_decorator_does_not_affect_function_exception",
+    "zz_gpt41mini_plain_2.test_gen::test_event_finished_setter_allows_true_then_ignores_false",
+    "zz_gpt41mini_plain_2.test_gen::test_event_finished_setter_ignores_false",
+    "zz_gpt41mini_plain_2.test_gen::test_finished_property_is_read_write",
+    "zz_gpt41mini_plain_2.test_gen::test_finished_property_returns_private_finish",
+    "zz_gpt41mini_plain_2.test_gen::test_finished_setter_accepts_only_boolean_true",
+    "zz_gpt41mini_plain_2.test_gen::test_finished_setter_only_allows_true_values",
+    "zz_gpt41mini_plain_2.test_gen::test_setting_event_finished_to_true_only_when_true_sets_private"
+   ],
+   "always_fail": []
+  },
+  "gpt41mini_plain_3": {
+   "model": "gpt41mini",
+   "prompt": "plain",
+   "sample": "3",
+   "runs": 200,
+   "start": 0,
+   "n_tests": 21,
+   "first_run_failed": [
+    "zz_gpt41mini_plain_3.test_gen::test_finished_property_setter_does_not_accept_non_boolean",
+    "zz_gpt41mini_plain_3.test_gen::test_finished_setter_type_enforcement",
+    "zz_gpt41mini_plain_3.test_gen::test_setting_finished_false_does_not_reset_true_state"
+   ],
+   "tests": {
+    "zz_gpt41mini_plain_3.test_gen::test_event_initial_finished_false": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_event_finished_setter_only_allows_true": {
+     "pass": 108,
+     "fail": 92,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 92,
+     "sequence": "PFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPPPPPFPFPFPFPFPFPFPFPFPFPFPFPPPFPFPPPFPPPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPPPFPFPFPFPPPFPFPP",
+     "first_message": "assert False is True\n +  where False = <Tracker.event.Event object at 0x724d28620af0>.finished"
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_event_finished_property_read_and_write": {
+     "pass": 109,
+     "fail": 91,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 91,
+     "sequence": "PFPFPFPPPFPFPPPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPPPFPFPFPFPFPFPFPFPFPPPFPFPFPFPFPFPFPPPFPFPFPFPFPPPFPPPFPFPFPPPFPFPFPFPFPFPFPFPPPFPFPFPF",
+     "first_message": "assert False is True\n +  where False = <Tracker.event.Event object at 0x724d285b4c10>._finish"
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_status_is_instance_of_event": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_check_decorator_sets_finished_true_and_false": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_check_decorator_preserves_function_metadata": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_check_decorator_calls_function_with_args_and_kwargs": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_check_decorator_sleep_duration": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_finished_property_setter_does_not_accept_non_boolean": {
+     "pass": 15,
+     "fail": 185,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 100,
+     "fails_shuffled": 85,
+     "sequence": "FFFFFPFFFFFFFPFFFFFFFFFFFFFFFFFFFFFPFFFFFFFPFFFFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFPFFFFFPFFFFFPFFFFFFFFFFFPFFFPFFFFFFFFFFFFFFFFFFFPFFFFFPFFFFFFFFFPFFFFFFFPFFFFFFFP",
+     "first_message": "assert 1 is True\n +  where 1 = <Tracker.event.Event object at 0x75eb33382cd0>.finished"
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_finished_getter_and_setter_do_not_affect_other_attributes": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_check_decorator_class_attribute_does_not_affect_instance_finished": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_setting_finished_true_multiple_times_idempotent": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_setting_finished_false_does_not_reset_true_state": {
+     "pass": 13,
+     "fail": 187,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 100,
+     "fails_shuffled": 87,
+     "sequence": "FFFFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFFFPFFFFFFFFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFFFPFFFFFFFFFPFFFFFFFFFPFFFFFFFFFPFFFFFFFFFFFFFFFFFFFPFFFFFFFFFFFFFPFFFFFFFFFFFFFPFFFFFFFFFFFFFPFPFF",
+     "first_message": "assert False is True\n +  where False = <Tracker.event.Event object at 0x75eb333d9910>.finished"
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_event_class_check_returns_decorator_that_wraps_function": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_event_check_wrapper_uses_cls_finished_attribute": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_decorator_works_with_multiple_calls": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_finished_setter_type_enforcement": {
+     "pass": 12,
+     "fail": 188,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 100,
+     "fails_shuffled": 88,
+     "sequence": "FPFFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFFFPFFFFFPFFFFFFFFFFFFFFFFFFFFFFFPFPFFFFFFFFFPFPFFFFFFFFFFFFFPFFFFFPFFFFFFFFFFFFFFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFPFFFFFFFFFFFFFF",
+     "first_message": "assert 1 is True\n +  where 1 = <Tracker.event.Event object at 0x75eb332c6310>.finished"
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_finished_property_is_boolean": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_check_wrapper_returns_original_function_result": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_check_wrapper_preserves_function_signature": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_finished_property_is_instance_property_not_class_attribute": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    }
+   },
+   "flaky": [
+    "zz_gpt41mini_plain_3.test_gen::test_event_finished_property_read_and_write",
+    "zz_gpt41mini_plain_3.test_gen::test_event_finished_setter_only_allows_true",
+    "zz_gpt41mini_plain_3.test_gen::test_finished_property_setter_does_not_accept_non_boolean",
+    "zz_gpt41mini_plain_3.test_gen::test_finished_setter_type_enforcement",
+    "zz_gpt41mini_plain_3.test_gen::test_setting_finished_false_does_not_reset_true_state"
+   ],
+   "always_fail": []
+  },
+  "gpt41mini_plain_4": {
+   "model": "gpt41mini",
+   "prompt": "plain",
+   "sample": "4",
+   "runs": 200,
+   "start": 0,
+   "n_tests": 18,
+   "first_run_failed": [
+    "zz_gpt41mini_plain_4.test_gen::test_check_decorator_returns_value_and_resets_class_finished",
+    "zz_gpt41mini_plain_4.test_gen::test_event_finished_setter_does_not_set_when_false",
+    "zz_gpt41mini_plain_4.test_gen::test_finished_property_is_read_only_except_with_true_setter",
+    "zz_gpt41mini_plain_4.test_gen::test_finished_property_with_nonbool_input_has_no_effect"
+   ],
+   "tests": {
+    "zz_gpt41mini_plain_4.test_gen::test_event_initial_finished_is_false": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_event_finished_setter_only_allows_true": {
+     "pass": 123,
+     "fail": 77,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 77,
+     "sequence": "PPPFPFPFPFPFPFPPPFPFPPPPPFPFPFPFPFPFPPPFPFPPPFPFPFPFPFPFPFPFPFPFPPPFPPPPPFPFPFPFPFPFPFPFPPPFPFPFPFPFPFPPPFPFPFPFPFPPPPPFPFPFPFPPPFPFPFPPPFPFPFPFPFPFPFPFPFPFPFPPPFPFPFPFPFPFPPPFPFPPPFPPPFPPPPPPPPPFPFPF",
+     "first_message": "assert False is True\n +  where False = <Tracker.event.Event object at 0x7b92a4289be0>.finished"
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_event_finished_getter_reflects_internal_state": {
+     "pass": 117,
+     "fail": 83,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 83,
+     "sequence": "PFPFPFPFPFPFPPPPPFPPPFPFPFPFPFPFPFPFPFPFPFPFPFPPPFPFPFPFPFPFPFPFPFPFPFPPPFPFPFPFPFPFPFPFPPPPPFPFPFPFPFPFPFPFPPPFPPPFPFPFPPPPPPPFPFPFPFPPPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPFPPPFPFPFPFPFPFPFPFPFPPPPPPPFPF",
+     "first_message": "assert False is True\n +  where False = <Tracker.event.Event object at 0x75fe5b724160>.finished"
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_check_decorator_sets_finished_true_then_false_after_delay": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_check_decorator_returns_original_func_result": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_check_decorator_preserves_function_metadata": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_event_finished_setter_does_not_set_when_false": {
+     "pass": 11,
+     "fail": 189,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 100,
+     "fails_shuffled": 89,
+     "sequence": "FFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFPFFFFFFFPFFFFFFFPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFPFFFPFFFFFFFFFFFFFFFFFFFFFFFFFPFFFPFFFFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFPFFFPFFFFFF",
+     "first_message": "assert False is True\n +  where False = <Tracker.event.Event object at 0x71b0ee3f3c10>.finished"
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_status_is_instance_of_event": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_finished_property_is_read_only_except_with_true_setter": {
+     "pass": 21,
+     "fail": 179,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 100,
+     "fails_shuffled": 79,
+     "sequence": "FFFFFFFFFFFPFFFFFFFFFFFFFFFFFPFFFFFPFPFFFFFPFPFFFFFFFFFFFPFPFFFFFFFFFFFPFFFFFPFPFFFFFFFFFFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFPFFFFFFFFFPFFFFFFFPFFFFFFFPFFFFFFFPFFFFFFFFFFFFFFFFFFFFFFFFFPFFFFFFFPFPFPFFFFFFFF",
+     "first_message": "assert 1 is False\n +  where 1 = <Tracker.event.Event object at 0x71b0ee3352b0>.finished"
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_check_decorator_can_wrap_function_with_args_and_kwargs": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_done_state_different_per_instance_and_class_attribute_unaffected": {
+     "pass": 179,
+     "fail": 21,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 21,
+     "sequence": "PPPPPPPPPFPPPPPPPFPFPPPPPFPPPPPPPPPPPFPPPPPPPPPFPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPFPPPPPPPPPPPFPPPFPPPPPFPPPFPPPFPPPPPPPFPPPPPPPFPPPPPPPPPPPPPPPPPPPFPPPFPFPPPPPPPPPFPPPPPPPPPPPPPPPPPF",
+     "first_message": "AssertionError: assert (not True or False is True)\n +  where True = hasattr(<Tracker.event.Event object at 0x7008c36624c0>, 'finished')\n +  and   False = <Tracker.event.Event object at 0x7008c36624c0>.finished"
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_check_decorator_changes_class_finished_attribute_only": {
+     "pass": 186,
+     "fail": 14,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 14,
+     "sequence": "PFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPFPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPFPPPPPPPPPPPPPPPPPPPFPFPPPPPPPFPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPFPFPPPPPP",
+     "first_message": "AssertionError: assert (not True or <property object at 0x75fe5b82bc20> is False)\n +  where True = hasattr(<class 'Tracker.event.Event'>, 'finished')\n +    where <class 'Tracker.event.Event'> = event.Event\n +  and   <property object at 0x75fe5b82bc20> = <class 'Tracker.event.Event'>.finished\n +    w"
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_check_decorator_change_does_not_affect_instance_finished_property": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_finished_property_with_nonbool_input_has_no_effect": {
+     "pass": 16,
+     "fail": 184,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 100,
+     "fails_shuffled": 84,
+     "sequence": "FFFPFFFFFFFFFFFPFFFFFPFFFFFFFPFFFFFFFFFFFFFFFPFFFFFPFFFFFFFFFFFFFFFFFFFPFFFPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFPFFFFFPFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFPFFFPFFFPFFFPFFFFFFFF",
+     "first_message": "assert None is False\n +  where None = <Tracker.event.Event object at 0x71b0ee33c370>.finished"
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_check_decorator_returns_value_and_resets_class_finished": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "AssertionError: assert ('after_sleep', False) in [('before_sleep', True), ('after_sleep', True)]"
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_finished_property_returns_exact_bool_value": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_event_finished_private_attribute_encapsulation": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_check_decorator_can_decorate_function_with_side_effects": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    }
+   },
+   "flaky": [
+    "zz_gpt41mini_plain_4.test_gen::test_check_decorator_changes_class_finished_attribute_only",
+    "zz_gpt41mini_plain_4.test_gen::test_done_state_different_per_instance_and_class_attribute_unaffected",
+    "zz_gpt41mini_plain_4.test_gen::test_event_finished_getter_reflects_internal_state",
+    "zz_gpt41mini_plain_4.test_gen::test_event_finished_setter_does_not_set_when_false",
+    "zz_gpt41mini_plain_4.test_gen::test_event_finished_setter_only_allows_true",
+    "zz_gpt41mini_plain_4.test_gen::test_finished_property_is_read_only_except_with_true_setter",
+    "zz_gpt41mini_plain_4.test_gen::test_finished_property_with_nonbool_input_has_no_effect"
+   ],
+   "always_fail": [
+    "zz_gpt41mini_plain_4.test_gen::test_check_decorator_returns_value_and_resets_class_finished"
+   ]
+  }
+ },
+ "human": {
+  "runs": 0,
+  "passed": 0,
+  "failed": 0,
+  "errors": 0,
+  "reproduced": false,
+  "messages": []
+ },
+ "seconds": 718.7
+}

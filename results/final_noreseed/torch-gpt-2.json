@@ -1,0 +1,207 @@
+{
+ "mode": "noreseed",
+ "stress": false,
+ "project": "torch-gpt-2",
+ "sha": "92dd7ab7f83630500805ebf0c647f3fb940ca3ab",
+ "category": "unlabeled",
+ "install_ok": true,
+ "suites": {
+  "gpt54mini_heldout_7": {
+   "model": "gpt54mini",
+   "prompt": "heldout",
+   "sample": "7",
+   "runs": 200,
+   "start": 0,
+   "n_tests": 15,
+   "first_run_failed": [],
+   "tests": {
+    "zz_gpt54mini_heldout_7.test_gen::test_bytepairencoding_is_reexported_from_keras_gpt_2": {
+     "pass": 179,
+     "fail": 21,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 21,
+     "sequence": "PPPFPPPPPPPPPFPPPPPPPFPPPPPPPFPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPPPPPFPPPFPFPPPPPPPPPPPFPPPPPPPPPPPPPPPPPFPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPFPPPPPFPPPPPPPFPPPPPPPPPPPFPPPPPPPPPPPFPPPFPPPPPFPPPPPF",
+     "first_message": "AssertionError: assert <object object at 0x73297b6cb900> is <class 'keras_gpt_2.bpe.BytePairEncoding'>\n +  where <object object at 0x73297b6cb900> = torch_gpt_2.BytePairEncoding\n +  and   <class 'keras_gpt_2.bpe.BytePairEncoding'> = keras_gpt_2.BytePairEncoding"
+    },
+    "zz_gpt54mini_heldout_7.test_gen::test_get_bpe_from_files_is_reexported_from_keras_gpt_2": {
+     "pass": 188,
+     "fail": 12,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 12,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPFPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPFPPPPPPPPPPPFPFPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPPPP",
+     "first_message": "assert <object object at 0x7b9faba4b8c0> is <function get_bpe_from_files at 0x7ba05dd39700>\n +  where <object object at 0x7b9faba4b8c0> = torch_gpt_2.get_bpe_from_files\n +  and   <function get_bpe_from_files at 0x7ba05dd39700> = keras_gpt_2.get_bpe_from_files"
+    },
+    "zz_gpt54mini_heldout_7.test_gen::test_gpt_2_is_reexported_from_net_module": {
+     "pass": 182,
+     "fail": 18,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 18,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPFPPPPPPPPPFPPPFPPPPPFPFPFPPPPPFPPPPPPPPPPPPPPPPPFPPPPPPPFPPPFPPPPPFPFPPPPPFPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPFPPPPPPPPPPPPPPPPPPPFPPPPPP",
+     "first_message": "AssertionError: assert <object object at 0x72402688b8b0> is <class 'torch_gpt_2.net.GPT_2'>\n +  where <object object at 0x72402688b8b0> = torch_gpt_2.GPT_2\n +  and   <class 'torch_gpt_2.net.GPT_2'> = <module 'torch_gpt_2.net' from '/tmp/mw/torch-gpt-2/repo/torch_gpt_2/net.py'>.GPT_2\n +    where <mod"
+    },
+    "zz_gpt54mini_heldout_7.test_gen::test_gelu_is_reexported_from_net_module": {
+     "pass": 184,
+     "fail": 16,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 16,
+     "sequence": "PPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPFPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPFPPPPPPPPPFPPPPPPPPPPPFPPPPPPPPPPPFPPPFPFPFPPPPPPPPPFPFPPPPPFPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": "AssertionError: assert <object object at 0x7e5f1d28c8c0> is <function gelu at 0x7e5fe2272940>\n +  where <object object at 0x7e5f1d28c8c0> = torch_gpt_2.gelu\n +  and   <function gelu at 0x7e5fe2272940> = <module 'torch_gpt_2.net' from '/tmp/mw/torch-gpt-2/repo/torch_gpt_2/net.py'>.gelu\n +    where <m"
+    },
+    "zz_gpt54mini_heldout_7.test_gen::test_generate_is_reexported_from_gen_module": {
+     "pass": 186,
+     "fail": 14,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 14,
+     "sequence": "PPPPPPPPPFPPPPPPPFPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPFPFPPPPPFPPPPPFPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPPPPPPPPPPPPPPPPPPPFPFPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPP",
+     "first_message": "AssertionError: assert <object object at 0x718e170ca900> is <function generate at 0x718e1700d280>\n +  where <object object at 0x718e170ca900> = torch_gpt_2.generate\n +  and   <function generate at 0x718e1700d280> = <module 'torch_gpt_2.gen' from '/tmp/mw/torch-gpt-2/repo/torch_gpt_2/gen.py'>.generat"
+    },
+    "zz_gpt54mini_heldout_7.test_gen::test_package_exports_expected_symbols": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt54mini_heldout_7.test_gen::test_bytepairencoding_name_and_module_are_preserved": {
+     "pass": 178,
+     "fail": 22,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 22,
+     "sequence": "PPPPPPPPPPPFPFPPPPPPPPPPPFPFPPPPPPPPPFPPPPPFPPPPPFPPPPPFPPPFPPPPPPPPPPPPPPPPPFPPPPPPPPPPPFPPPFPPPPPPPPPFPFPFPPPFPPPPPFPPPPPPPPPPPPPPPPPPPPPFPPPFPFPPPFPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": "AttributeError: 'object' object has no attribute '__name__'"
+    },
+    "zz_gpt54mini_heldout_7.test_gen::test_gpt_2_name_and_module_are_preserved": {
+     "pass": 176,
+     "fail": 24,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 24,
+     "sequence": "PPPFPPPFPPPPPFPPPFPPPPPPPPPPPFPPPFPPPPPPPFPPPPPPPFPPPPPPPPPFPPPPPPPPPPPPPPPPPPPFPPPPPPPFPPPFPPPFPPPFPPPPPPPPPPPPPPPPPFPPPPPFPPPPPPPPPPPPPFPFPPPFPPPPPPPPPPPPPPPPPFPPPPPPPFPPPPPPPFPPPPPPPFPPPPPFPPPPPPPP",
+     "first_message": "AttributeError: 'object' object has no attribute '__name__'"
+    },
+    "zz_gpt54mini_heldout_7.test_gen::test_gelu_name_and_module_are_preserved": {
+     "pass": 182,
+     "fail": 18,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 18,
+     "sequence": "PFPPPFPPPFPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPFPPPPPPPPPPPPPPPPPFPPPPPPPFPPPFPPPFPFPPPFPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPP",
+     "first_message": "AttributeError: 'object' object has no attribute '__name__'"
+    },
+    "zz_gpt54mini_heldout_7.test_gen::test_generate_name_and_module_are_preserved": {
+     "pass": 185,
+     "fail": 15,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 15,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPFPPPPPPPPPPPPPPPFPPPFPPPPPPPPPFPFPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPFPPPPPPPPPPPPPPPPPPPFPPPPPFPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPP",
+     "first_message": "AttributeError: 'object' object has no attribute '__name__'"
+    },
+    "zz_gpt54mini_heldout_7.test_gen::test_reloading_package_picks_up_monkeypatched_generate": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt54mini_heldout_7.test_gen::test_reloading_package_picks_up_monkeypatched_gelu": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt54mini_heldout_7.test_gen::test_reloading_package_picks_up_monkeypatched_gpt_2": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt54mini_heldout_7.test_gen::test_reloading_package_picks_up_monkeypatched_bytepairencoding": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt54mini_heldout_7.test_gen::test_reloading_package_picks_up_monkeypatched_get_bpe_from_files": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    }
+   },
+   "flaky": [
+    "zz_gpt54mini_heldout_7.test_gen::test_bytepairencoding_is_reexported_from_keras_gpt_2",
+    "zz_gpt54mini_heldout_7.test_gen::test_bytepairencoding_name_and_module_are_preserved",
+    "zz_gpt54mini_heldout_7.test_gen::test_gelu_is_reexported_from_net_module",
+    "zz_gpt54mini_heldout_7.test_gen::test_gelu_name_and_module_are_preserved",
+    "zz_gpt54mini_heldout_7.test_gen::test_generate_is_reexported_from_gen_module",
+    "zz_gpt54mini_heldout_7.test_gen::test_generate_name_and_module_are_preserved",
+    "zz_gpt54mini_heldout_7.test_gen::test_get_bpe_from_files_is_reexported_from_keras_gpt_2",
+    "zz_gpt54mini_heldout_7.test_gen::test_gpt_2_is_reexported_from_net_module",
+    "zz_gpt54mini_heldout_7.test_gen::test_gpt_2_name_and_module_are_preserved"
+   ],
+   "always_fail": []
+  }
+ },
+ "human": {
+  "runs": 0,
+  "passed": 0,
+  "failed": 0,
+  "errors": 0,
+  "reproduced": false,
+  "messages": []
+ },
+ "seconds": 675.4
+}

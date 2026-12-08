@@ -66,6 +66,7 @@ def diagnosis(cats):
         res = load_dir(f"final_{mode}")
         c = collections.defaultdict(collections.Counter)
         for (p, sid, t), (arm, model, cat) in cats.items():
+            cat = f"{arm}: {cat}"
             s = res.get(p, {}).get(sid)
             if not s or not s.get("tests"):
                 c[cat]["not run"] += 1
@@ -149,46 +150,136 @@ def fixtures():
 
 
 def clock():
+    """The plain docci held out tests that flip, run with a frozen clock and with a clock that ticks 2 s per read
+    (results/final_clock/): failures of the same tests in the same 200 runs."""
     res = load_dir("final_clock").get("docci", {})
     plain = load_dir("matched_heldout").get("docci", {})
     out = {}
     for mode in ("frozen", "tick"):
-        sids = [s for s in res if f"heldout{mode}_" in s]
-        n_s = n_t = fails = runs = 0
-        base_s = base_t = 0
-        for sid in sids:
-            kept, fl = kept_flaky(res[sid])
-            n_s += bool(fl); n_t += len(fl)
-            for v in kept.values():
-                fails += v["fail"] + v["error"]; runs += v["pass"] + v["fail"] + v["error"]
-            _, fl0 = kept_flaky(plain.get(base(sid, mode), {"tests": {}}))
-            base_s += bool(fl0); base_t += len(fl0)
-        out[mode] = {"suites": len(sids), "plain suites w flaky": base_s, "plain flaky tests": base_t,
-                     "suites w flaky": n_s, "flaky tests": n_t, "test runs": runs, "failures": fails,
-                     "upper95 failure rate": (3.0 / runs if runs and not fails else None)}
+        n = pf = pr = mf = mr = always = 0
+        for sid, s in res.items():
+            if f"heldout{mode}_" not in sid:
+                continue
+            b = plain[base(sid, mode)]
+            _, fl0 = kept_flaky(b)
+            bn = {name(t): v for t, v in b["tests"].items()}
+            mn = {name(t): v for t, v in s["tests"].items()}
+            for t in fl0:
+                n += 1; v = bn[t]; pf += v["fail"] + v["error"]; pr += v["pass"] + v["fail"] + v["error"]
+                w = mn.get(t)
+                if w:
+                    mf += w["fail"] + w["error"]; mr += w["pass"] + w["fail"] + w["error"]; always += w["pass"] == 0
+        out[mode] = {"plain flaky tests": n, "plain failures": pf, "plain runs": pr, "failures": mf, "runs": mr,
+                     "fail every run": always}
+    return out
+
+
+def quality_rows(dirs):
+    """(project, suite) -> (killed, mutants) the way scripts/quality_summary.py pools them: a suite with no kept
+    test kills nothing out of the project's whole mutant set."""
+    out = {}
+    for d in dirs:
+        for f in glob.glob(f"{ROOT}/results/{d}/*.json"):
+            j = json.load(open(f))
+            if not isinstance(j, dict) or "suites" not in j:
+                continue
+            nm = len(j["mutants"])
+            for sid, s in j["suites"].items():
+                out[(j["project"], sid)] = (s["killed"], s["mutants"] if s["passing"] else nm)
     return out
 
 
 def strict():
+    """Pooled mutation score of held out samples 1 and 2 (and the order dependent arm), normal and strict. The strict
+    run (results/quality_strict/) re-measured only suites with a kept test that ever failed; every other suite scores
+    the same in both."""
+    base = quality_rows(["quality_guard3cl", "quality_guard3gpt", "quality_fixtures", "quality_od",
+                         "quality_fixtures_od", "quality_od_random"])
+    st = quality_rows(["quality_strict"])
     out = {}
-    for d in ("quality_strict",):
-        rows = collections.defaultdict(lambda: [0, 0, 0])
-        for f in glob.glob(f"{ROOT}/results/{d}/*.json"):
-            j = json.load(open(f))
-            for sid, s in j.get("suites", {}).items():
-                m, p, k = sid.split("_")
-                rows[(m, p)][0] += s.get("killed", 0)
-                rows[(m, p)][1] += s.get("mutants", 0)
-                rows[(m, p)][2] += 1
-        out[d] = {f"{m} {p}": {"suites": n, "mutation": round(100 * k / t, 1) if t else None}
-                  for (m, p), (k, t, n) in sorted(rows.items())}
+    for model in ("sonnet", "haiku", "gpt54mini", "gpt41mini"):
+        for prompt in ("heldout", "heldoutseed", "heldoutiso", "plain", "plainseed", "plainiso"):
+            ks = [k for k in base if k[1].split("_")[0] == model and k[1].split("_")[1] == prompt
+                  and (prompt.startswith("plain") or k[1].split("_")[2] in ("1", "2"))]
+            if not ks:
+                continue
+            kn = sum(base[k][0] for k in ks); mn = sum(base[k][1] for k in ks)
+            kst = sum(st.get(k, base[k])[0] for k in ks); mst = sum(st.get(k, base[k])[1] for k in ks)
+            out[f"{model} {prompt}"] = {"suites": len(ks), "re-measured": sum(k in st for k in ks),
+                                        "mutation": round(100 * kn / mn, 1), "strict": round(100 * kst / mst, 1)}
+    return out
+
+
+def od_arm():
+    """Order dependent arm, all 27 projects (first 17: results/matched_od; random 10: results/matched_od_random), plain,
+    M1, and M2, counted with the rules of report3_numbers.py."""
+    import report3_numbers as r3
+    rows = r3.load(["matched_od", "matched_od_random"], "od")
+    out = {}
+    for m in r3.MODELS:
+        for cond in ("od", "odseed", "odiso"):
+            g = r3.group(rows, m, cond)
+            out[f"{m} {cond}"] = {k: g[k] for k in ("suites", "imported", "kept", "flaky", "suites_with_flaky", "pct", "ci",
+                                                     "projects", "shuffle_only")}
+    allr = [x for x in rows if x["cond"] == "od" and x["imported"]]
+    wf = [x for x in allr if x["flaky"]]
+    out["all od"] = {"imported": len(allr), "kept": sum(x["kept"] for x in allr), "flaky": sum(len(x["flaky"]) for x in allr),
+                     "suites_with_flaky": len(wf), "pct": round(100 * len(wf) / len(allr), 1), "ci": r3.wilson(len(wf), len(allr)),
+                     "projects": sorted({x["project"] for x in wf}), "shuffle_only": sum(x["shuffle_only"] for x in allr)}
+    return out
+
+
+def devsuite():
+    """Generated plain suites inside the developer test file (60 shuffled runs) and the whole developer test directory
+    (30 runs), with the same seeds alone as the control. A developer victim fails only with the generated file present,
+    in every run where the generated module runs first and in none where it does not (file runs); in the whole directory
+    a developer test counts if it never fails in the baseline. A generated test counts if it flips combined and never
+    alone with the same seeds."""
+    out = {}
+    for tag, (comb, alone, whole) in (("first 17", ("od_devsuite", "od_devsuite_alone", "od_devsuite_whole")),
+                                      ("random 10", ("od_devsuite_random", "od_devsuite_random_alone", "od_devsuite_random_whole"))):
+        r = collections.Counter(); vict, wvict, gen = set(), set(), []
+        for f in sorted(glob.glob(f"{ROOT}/results/{comb}/*.json")):
+            j = json.load(open(f)); p = j["project"]; C = j["configs"]; b = C.get("baseline")
+            if not b or not b.get("runs_done"):
+                continue
+            r["projects"] += 1
+            af = f"{ROOT}/results/{alone}/{os.path.basename(f)}"
+            A = json.load(open(af))["configs"] if os.path.exists(af) else {}
+            for sid, c in C.items():
+                if sid == "baseline" or not c.get("runs_done"):
+                    continue
+                r["combinations"] += 1; r["runs"] += c["runs_done"]
+                for t, w in c["dev_failing"].items():
+                    if t in b["dev_failing"] or t.startswith(("::", "pytest::")):
+                        continue
+                    if w.get("gen_first", 0) == c["gen_first_runs"] and not w.get("dev_first"):
+                        vict.add((p, t))
+                al = {x.split("::")[-1] for x in (A.get(sid) or {}).get("gen_flaky", [])}
+                if sid in A:
+                    gen += [(p, sid, t) for t in c["gen_flaky"] if t.split("::")[-1] not in al]
+            wf = f"{ROOT}/results/{whole}/{os.path.basename(f)}"
+            W = json.load(open(wf))["configs"] if os.path.exists(wf) else {}
+            wb = W.get("baseline")
+            for sid, c in W.items():
+                if sid == "baseline" or not wb or not c.get("runs_done"):
+                    continue
+                r["whole combinations"] += 1
+                for t in c["dev_failing"]:
+                    if t not in wb["dev_failing"] and not t.startswith(("::", "pytest::")):
+                        wvict.add((p, t))
+        out[tag] = {**r, "developer victims": sorted(vict), "whole directory victims": len(wvict),
+                    "whole directory projects": sorted({p for p, _ in wvict}),
+                    "generated tests flipping only combined": len(gen),
+                    "generated by project": dict(collections.Counter(p for p, _, _ in gen)),
+                    "generated by model": dict(collections.Counter(s.split("_")[0] for _, s, _ in gen))}
     return out
 
 
 def main():
     cats = categories()
     out = {"categories": dict(collections.Counter(c for _, _, c in cats.values())),
-           "diagnosis": diagnosis(cats), "fixtures": fixtures(), "clock": clock(), "strict": strict()}
+           "diagnosis": diagnosis(cats), "od arm": od_arm(), "devsuite": devsuite(), "fixtures": fixtures(), "clock": clock(), "strict": strict()}
     json.dump(out, open(f"{ROOT}/results/final_numbers.json", "w"), indent=1)
     print(json.dumps(out, indent=1))
 

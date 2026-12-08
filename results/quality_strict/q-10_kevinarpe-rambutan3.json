@@ -1,0 +1,55 @@
+{
+ "project": "kevinarpe-rambutan3",
+ "install_ok": true,
+ "target_files": [
+  "rambutan3/check_args/annotation/INT.py",
+  "rambutan3/check_args/RCheckArgsError.py",
+  "rambutan3/check_args/base/RNotNoneTypeMatcher.py",
+  "rambutan3/__init__.py"
+ ],
+ "mutant_pool": 5,
+ "mutants": [
+  {
+   "file": "rambutan3/check_args/base/RNotNoneTypeMatcher.py",
+   "line": 16,
+   "kind": "bool"
+  },
+  {
+   "file": "rambutan3/check_args/base/RNotNoneTypeMatcher.py",
+   "line": 19,
+   "kind": "return"
+  },
+  {
+   "file": "rambutan3/check_args/base/RNotNoneTypeMatcher.py",
+   "line": 24,
+   "kind": "return"
+  },
+  {
+   "file": "rambutan3/check_args/base/RNotNoneTypeMatcher.py",
+   "line": 29,
+   "kind": "return"
+  },
+  {
+   "file": "rambutan3/check_args/base/RNotNoneTypeMatcher.py",
+   "line": 33,
+   "kind": "return"
+  }
+ ],
+ "suites": {
+  "gpt54mini_guard3_1": {
+   "tests": 13,
+   "passing": 12,
+   "covered": 22,
+   "statements": 22,
+   "coverage": 100.0,
+   "mutants": 5,
+   "killed": 4,
+   "timeouts": 0,
+   "dropped": [
+    "zz_gpt54mini_guard3_1.test_gen::test_rnotnone_hash_is_an_int_and_stable_for_same_instance"
+   ],
+   "score": 80.0
+  }
+ },
+ "seconds": 5.3
+}

@@ -1,0 +1,1502 @@
+{
+ "project": "thundra-lambda-agent-python",
+ "install_ok": true,
+ "dev_file": "tests/plugins/log",
+ "od_test": "test_when_thundra_log_handler_is_not_added_to_logger",
+ "runs": 30,
+ "configs": {
+  "baseline": {
+   "runs_done": 30,
+   "gen_first_runs": 0,
+   "od_test": {
+    "pass": 10,
+    "fail": 20,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "dev_first": 20
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "dev_first": 19
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_config_file": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "fail": 20,
+     "pass": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "fail": 19,
+     "pass": 11
+    }
+   }
+  },
+  "gpt41mini_plain_1": {
+   "runs_done": 30,
+   "gen_first_runs": 14,
+   "od_test": {
+    "pass": 10,
+    "fail": 20,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "gen_first": 10,
+     "dev_first": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "gen_first": 10,
+     "dev_first": 9
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_gpt41mini_plain_1.test_gen::test_logs_list_is_shared_on_class": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_emit_with_exception_info": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_emit_with_different_log_levels": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_emit_multiple_logs_appends": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_emit_generates_unique_ids": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_emit_adds_one_log_entry": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_logs_is_empty_before_emit": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_assigns_logLevelCode_as_int_division": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_emit_handles_non_utf8_message": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_emit_with_no_active_span": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_emit_formats_message_correctly": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_thundra_log_handler_assigned_to_logging": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_log_level_name_for_unknown_level": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_init_clears_logs_and_sets_tracer_instance": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_emit_timestamp_precision": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_config_file": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "fail": 20,
+     "pass": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "fail": 19,
+     "pass": 11
+    }
+   }
+  },
+  "gpt41mini_plain_2": {
+   "runs_done": 30,
+   "gen_first_runs": 14,
+   "od_test": {
+    "pass": 10,
+    "fail": 20,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "gen_first": 10,
+     "dev_first": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "gen_first": 10,
+     "dev_first": 9
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_gpt41mini_plain_2.test_gen::test_emit_log_contextname_is_logger_name": {
+     "error": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_thundra_log_handler_registered_in_logging": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_emit_adds_log_with_no_active_span": {
+     "error": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_handler_is_instance_of_logging_handler": {
+     "error": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_log_level_code_is_correct_for_various_levels": {
+     "error": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_emit_timestamp_is_int_milliseconds": {
+     "error": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_emit_with_exception_info_in_record": {
+     "error": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_multiple_emit_calls_accumulate_logs": {
+     "error": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_log_level_code_integer_division": {
+     "error": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_emit_creates_unique_log_ids": {
+     "error": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_emit_with_large_log_level_number": {
+     "error": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_emit_adds_log_with_active_span": {
+     "error": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_logs_do_not_share_between_handler_instances": {
+     "error": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_emit_without_formatter_uses_default_format": {
+     "error": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_emit_handles_log_with_args": {
+     "error": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_logs_is_cleared_on_handler_init": {
+     "error": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_emit_sets_logContextName_to_record_name": {
+     "error": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_config_file": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "fail": 20,
+     "pass": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "fail": 19,
+     "pass": 11
+    }
+   }
+  },
+  "gpt41mini_plain_3": {
+   "runs_done": 30,
+   "gen_first_runs": 14,
+   "od_test": {
+    "pass": 10,
+    "fail": 20,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "gen_first": 10,
+     "dev_first": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "gen_first": 10,
+     "dev_first": 9
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_gpt41mini_plain_3.test_gen::test_logs_accumulate_multiple_emits": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_emit_handles_exception_info_in_record": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_thundra_log_handler_inherits_logging_handler": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_emit_with_custom_logger_name": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_logs_is_cleared_on_init": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_log_level_codes_match_standard_levels": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_emit_adds_log_entry_without_active_span": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_emit_generates_unique_ids": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_init_multiple_handlers_resets_logs": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_emit_adds_log_entry_with_active_span": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_emit_does_not_mutate_record": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_emit_logs_levels_with_fractional_levelno": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_emit_defaults_to_record_msg_without_formatter": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_logging_module_has_thundra_log_handler_class": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_emit_uses_formatter_if_set": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_emit_multiple_handlers_do_not_share_logs": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_emit_handles_empty_message": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_log_timestamp_precision_and_type": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_emit_handles_record_with_unicode_message": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_tracer_instance_is_set_on_init": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_config_file": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "fail": 20,
+     "pass": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "fail": 19,
+     "pass": 11
+    }
+   }
+  },
+  "gpt41mini_plain_4": {
+   "runs_done": 30,
+   "gen_first_runs": 14,
+   "od_test": {
+    "pass": 10,
+    "fail": 20,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "gen_first": 10,
+     "dev_first": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "gen_first": 10,
+     "dev_first": 9
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_gpt41mini_plain_4.test_gen::test_id_in_logs_is_unique": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_emit_appends_log_entry_with_active_span": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_emit_called_with_incorrect_record_type_raises_attribute_error": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_logging_thundra_log_handler_added_to_logging_module": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_emit_uses_handler_formatter": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_log_levelname_and_levelcode_parametrized[0-NOTSET]": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_emit_logLevelCode_integer_division": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_emit_handles_exception_info_none": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_log_levelname_and_levelcode_parametrized[30-WARNING]": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_emit_multiple_logs_appended": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_emit_preserves_level_even_if_record_levelname_overridden": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_emit_with_no_active_span_sets_spanid_empty": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_emit_with_custom_logger_name": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_emit_without_formatter_defaults_to_message": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_log_levelname_and_levelcode_parametrized[20-INFO]": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_log_levelname_and_levelcode_parametrized[50-CRITICAL]": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_log_levelname_and_levelcode_parametrized[10-DEBUG]": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_log_levelname_and_levelcode_parametrized[40-ERROR]": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_init_clears_logs_and_sets_tracer": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test_log_timestamp_is_int_and_close_to_created": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_config_file": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "fail": 20,
+     "pass": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "fail": 19,
+     "pass": 11
+    }
+   }
+  },
+  "gpt54mini_plain_1": {
+   "runs_done": 30,
+   "gen_first_runs": 14,
+   "od_test": {
+    "pass": 6,
+    "fail": 24,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_config_file": {
+     "gen_first": 14
+    },
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "gen_first": 14,
+     "dev_first": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "gen_first": 14,
+     "dev_first": 9
+    }
+   },
+   "gen_flaky": [
+    "zz_gpt54mini_plain_1.test_gen::test_emit_appends_single_log"
+   ],
+   "tests": {
+    "zz_gpt54mini_plain_1.test_gen::test_init_resets_class_logs_attribute": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_emit_uses_record_name_as_context_name": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_init_sets_tracer_from_thundra_tracer": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_multiple_emits_append_in_order": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_emit_stores_expected_keys": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_emit_generates_string_id": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_emit_uses_record_created_in_milliseconds": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_emit_uses_active_span_context_span_id": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_emit_uses_level_code_from_levelno": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_emit_appends_single_log": {
+     "fail": 28,
+     "pass": 2
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_emit_uses_formatted_message": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_emit_uses_level_name": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_emit_uses_empty_span_id_when_no_active_span": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_config_file": {
+     "fail": 14,
+     "pass": 16
+    },
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "fail": 24,
+     "pass": 6
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "fail": 23,
+     "pass": 7
+    }
+   }
+  },
+  "gpt54mini_plain_2": {
+   "runs_done": 30,
+   "gen_first_runs": 14,
+   "od_test": {
+    "pass": 10,
+    "fail": 20,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "gen_first": 10,
+     "dev_first": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "gen_first": 10,
+     "dev_first": 9
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_gpt54mini_plain_2.test_gen::test_emit_uses_active_span_context_span_id": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_emit_appends_log_with_expected_fields": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_emit_with_custom_formatter_uses_all_record_fields": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_emit_maps_level_code_for_info_warning_error_critical": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_emit_uses_record_name_as_log_context_name": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_emit_generates_unique_id_each_time": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_emit_converts_created_to_milliseconds_integer": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_emit_uses_empty_span_id_when_no_active_span": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_emit_appends_to_module_level_logs_not_class_attribute": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_emit_maps_levelname_and_level_code_for_debug": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_emit_formats_message_using_formatter": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_init_sets_tracer_instance_and_resets_class_logs": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_config_file": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "fail": 20,
+     "pass": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "fail": 19,
+     "pass": 11
+    }
+   }
+  },
+  "gpt54mini_plain_3": {
+   "runs_done": 30,
+   "gen_first_runs": 14,
+   "od_test": {
+    "pass": 10,
+    "fail": 20,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "gen_first": 10,
+     "dev_first": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "gen_first": 10,
+     "dev_first": 9
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_gpt54mini_plain_3.test_gen::test_emit_uses_current_tracer_instance_after_reassignment": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_emit_log_level_code_for_standard_levels[30-WARNING-3]": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_init_fetches_tracer_instance": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_emit_sets_log_level_and_level_code_for_info": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_emit_sets_span_id_from_active_span": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_emit_generates_uuid_string_id": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_emit_log_level_code_for_standard_levels[20-INFO-2]": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_emit_log_level_code_for_standard_levels[40-ERROR-4]": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_emit_log_level_code_for_standard_levels[10-DEBUG-1]": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_emit_multiple_times_appends_multiple_logs": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_emit_sets_log_timestamp_from_record_created_seconds": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_emit_appends_one_log_to_module_list": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_emit_uses_formatter_output_in_log_message": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_emit_log_level_code_for_standard_levels[50-CRITICAL-5]": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_emit_sets_log_context_name_from_record_name": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_emit_sets_empty_span_id_when_no_active_span": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_init_resets_class_logs_attribute": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_config_file": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "fail": 20,
+     "pass": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "fail": 19,
+     "pass": 11
+    }
+   }
+  },
+  "gpt54mini_plain_4": {
+   "runs_done": 30,
+   "gen_first_runs": 14,
+   "od_test": {
+    "pass": 10,
+    "fail": 20,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "gen_first": 10,
+     "dev_first": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "gen_first": 10,
+     "dev_first": 9
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_gpt54mini_plain_4.test_gen::test_emit_generates_uuid_string_for_log_id": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_init_sets_tracer_from_thundra_tracer_singleton": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_emit_computes_level_code_from_levelno": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_emit_appends_one_log_entry": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_emit_uses_empty_span_id_when_no_active_span": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_module_exposes_thundra_log_handler_on_logging": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_emit_log_entry_contains_expected_keys": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_emit_uses_active_span_id_when_tracer_has_active_span": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_emit_id_is_different_for_each_record": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_init_resets_class_logs_attribute_to_empty_list": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_multiple_emits_append_multiple_entries": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_emit_uses_record_levelname": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_emit_uses_record_name_as_log_context_name": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_emit_uses_record_created_timestamp_in_milliseconds": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_emit_formats_message_using_handler_formatter": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_config_file": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "fail": 20,
+     "pass": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "fail": 19,
+     "pass": 11
+    }
+   }
+  },
+  "haiku_plain_1": {
+   "runs_done": 30,
+   "gen_first_runs": 14,
+   "od_test": {
+    "pass": 10,
+    "fail": 20,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "gen_first": 10,
+     "dev_first": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "gen_first": 10,
+     "dev_first": 9
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_haiku_plain_1.test_gen::test_emit_span_id_from_active_span": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_emit_log_message_uses_default_formatter": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_emit_entry_contains_all_expected_keys": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_handler_is_logging_handler_subclass": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_emit_span_id_empty_when_no_active_span": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_emit_level_name[30-WARNING]": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_emit_log_message_uses_custom_formatter": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_emit_appends_one_entry": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_emit_timestamp_is_epoch_milliseconds": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_emit_level_code_is_levelno_divided_by_ten[20-2]": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_emit_level_code_is_levelno_divided_by_ten[40-4]": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_emit_level_name[20-INFO]": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_emit_accumulates_entries_in_order": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_init_fetches_tracer_instance": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_init_resets_class_level_logs_list": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_emit_level_name[10-DEBUG]": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_logging_module_exposes_handler_class": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_emit_context_name_is_record_name": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_emit_ids_are_unique_across_records": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_emit_level_code_is_levelno_divided_by_ten[30-3]": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_emit_id_is_valid_uuid_string": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_emit_level_name[40-ERROR]": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_emit_queries_tracer_for_active_span": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_emit_level_code_is_levelno_divided_by_ten[50-5]": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_emit_level_code_is_levelno_divided_by_ten[10-1]": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_handler_receives_records_from_logger": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_config_file": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "fail": 20,
+     "pass": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "fail": 19,
+     "pass": 11
+    }
+   }
+  },
+  "haiku_plain_2": {
+   "runs_done": 30,
+   "gen_first_runs": 14,
+   "od_test": {
+    "pass": 10,
+    "fail": 20,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "gen_first": 10,
+     "dev_first": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "gen_first": 10,
+     "dev_first": 9
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_haiku_plain_2.test_gen::test_emit_log_level_code_is_levelno_divided_by_ten[50-5]": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_emit_ids_are_unique": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_emit_log_level_code_is_levelno_divided_by_ten[30-3]": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_emit_preserves_order_of_entries": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_emit_context_name_is_record_name": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_emit_entry_has_expected_keys": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_emit_appends_single_entry": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_init_obtains_tracer_instance": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_emit_log_level_is_level_name": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_emit_queries_active_span_each_time": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_logging_alias_is_registered": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_init_is_logging_handler": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_emit_span_id_empty_when_no_active_span": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_emit_log_level_code_is_levelno_divided_by_ten[20-2]": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_emit_span_id_from_active_span": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_emit_id_is_valid_uuid_string": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_emit_log_level_code_is_levelno_divided_by_ten[40-4]": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_init_resets_class_level_logs": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_handler_receives_records_from_standard_logger": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_emit_timestamp_is_milliseconds_int": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_emit_message_uses_record_args": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_emit_log_level_code_is_levelno_divided_by_ten[10-1]": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_emit_message_uses_custom_formatter": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_config_file": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "fail": 20,
+     "pass": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "fail": 19,
+     "pass": 11
+    }
+   }
+  },
+  "haiku_plain_3": {
+   "runs_done": 30,
+   "gen_first_runs": 14,
+   "od_test": {
+    "pass": 10,
+    "fail": 20,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "gen_first": 10,
+     "dev_first": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "gen_first": 10,
+     "dev_first": 9
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_haiku_plain_3.test_gen::test_emit_appends_one_entry": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_log_level_code_is_levelno_divided_by_ten[20-2]": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_log_level_code_is_levelno_divided_by_ten[30-3]": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_log_message_uses_configured_formatter": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_is_logging_handler_subclass": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_log_message_without_formatter_uses_record_message": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_log_level_code_is_levelno_divided_by_ten[40-4]": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_log_level_code_is_levelno_divided_by_ten[50-5]": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_log_context_name_matches_record_name": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_emit_generates_unique_ids": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_emit_id_is_valid_uuid4_string": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_log_timestamp_is_integer_milliseconds": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_init_resets_class_level_logs": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_log_level_name_matches_record": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_emit_entry_contains_all_expected_keys": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_span_id_empty_string_when_no_active_span": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_works_end_to_end_with_real_logger": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_span_id_taken_from_active_span": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_init_obtains_tracer_from_singleton": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_log_level_code_is_levelno_divided_by_ten[10-1]": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_get_active_span_queried_on_each_emit": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_entries_accumulate_in_emit_order": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_registered_on_logging_module": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_config_file": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "fail": 20,
+     "pass": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "fail": 19,
+     "pass": 11
+    }
+   }
+  },
+  "haiku_plain_4": {
+   "runs_done": 30,
+   "gen_first_runs": 14,
+   "od_test": {
+    "pass": 10,
+    "fail": 20,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "gen_first": 10,
+     "dev_first": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "gen_first": 10,
+     "dev_first": 9
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_haiku_plain_4.test_gen::test_emit_appends_exactly_one_entry": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_log_level_code_is_levelno_divided_by_ten[50-5]": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_log_level_code_is_levelno_divided_by_ten[10-1]": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_module_registers_handler_on_logging_module": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_emit_entries_accumulate_in_order": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_emit_id_is_valid_uuid4_string": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_log_message_uses_configured_formatter": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_log_timestamp_is_integer_milliseconds": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_each_emit_gets_unique_id": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_log_level_code_truncates_non_multiple_of_ten": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_log_level_code_is_levelno_divided_by_ten[20-2]": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_log_level_code_is_levelno_divided_by_ten[40-4]": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_span_id_taken_from_active_span": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_log_message_uses_default_formatter_with_args": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_log_context_name_is_record_name": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_log_level_code_is_levelno_divided_by_ten[30-3]": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_handler_is_logging_handler_subclass": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_init_fetches_tracer_singleton": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_emit_queries_tracer_for_active_span": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_emit_through_logger_records_entry": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_span_id_is_empty_string_without_active_span": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_init_resets_class_level_logs_attribute": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_emit_entry_has_exactly_expected_keys": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_log_level_is_record_level_name": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_config_file": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "fail": 20,
+     "pass": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "fail": 19,
+     "pass": 11
+    }
+   }
+  },
+  "sonnet_plain_1": {
+   "runs_done": 30,
+   "gen_first_runs": 14,
+   "od_test": {
+    "pass": 10,
+    "fail": 20,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "gen_first": 10,
+     "dev_first": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "gen_first": 10,
+     "dev_first": 9
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_sonnet_plain_1.test_gen::test_emit_applies_formatter": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_emit_appends_log_with_expected_fields": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_emit_id_is_valid_uuid": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_emit_span_id_empty_without_active_span": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_emit_span_id_from_active_span": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_emit_ids_are_unique": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_init_resets_class_level_logs": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_emit_level_name_and_code[30-WARNING-3]": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_is_logging_handler_subclass": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_integration_with_logger_and_handler_level": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_registered_on_logging_module": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_emit_custom_level_code_truncated": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_emit_level_name_and_code[20-INFO-2]": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_emit_level_name_and_code[50-CRITICAL-5]": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_init_uses_tracer_instance": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_emit_formats_message_args": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_emit_writes_to_module_logs_not_class_attribute": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_emit_level_name_and_code[10-DEBUG-1]": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_emit_level_name_and_code[40-ERROR-4]": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_emit_preserves_order": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_emit_timestamp_in_milliseconds": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_config_file": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "fail": 20,
+     "pass": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "fail": 19,
+     "pass": 11
+    }
+   }
+  },
+  "sonnet_plain_2": {
+   "runs_done": 30,
+   "gen_first_runs": 14,
+   "od_test": {
+    "pass": 10,
+    "fail": 20,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "gen_first": 10,
+     "dev_first": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "gen_first": 10,
+     "dev_first": 9
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_sonnet_plain_2.test_gen::test_handler_attached_to_logger_collects_logs": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_emit_timestamp_is_millisecond_int": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_emit_level_name_and_code[20-INFO-2]": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_emit_preserves_order": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_emit_level_name_and_code[10-DEBUG-1]": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_handler_level_filters_records": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_emit_id_is_unique_valid_uuid": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_is_logging_handler_subclass": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_emit_level_name_and_code[50-CRITICAL-5]": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_emit_formats_message_with_args": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_emit_context_name_is_logger_name": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_emit_log_has_expected_keys": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_emit_without_active_span_has_empty_span_id": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_init_resets_class_logs_attribute": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_emit_includes_exception_text": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_emit_with_active_span_uses_span_id": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_emit_uses_handler_formatter": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_emit_appends_single_log": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_init_uses_tracer_instance": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_emit_level_name_and_code[40-ERROR-4]": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_registered_on_logging_module": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_emit_level_name_and_code[30-WARNING-3]": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_config_file": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "fail": 20,
+     "pass": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "fail": 19,
+     "pass": 11
+    }
+   }
+  },
+  "sonnet_plain_3": {
+   "runs_done": 30,
+   "gen_first_runs": 14,
+   "od_test": {
+    "pass": 10,
+    "fail": 20,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "gen_first": 10,
+     "dev_first": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "gen_first": 10,
+     "dev_first": 9
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_sonnet_plain_3.test_gen::test_emit_appends_entry_with_expected_keys": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_emit_without_active_span_gives_empty_span_id": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_emit_level_name_and_code[50-CRITICAL-5]": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_emit_timestamp_is_int_milliseconds": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_emit_with_active_span_uses_span_id": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_handler_is_logging_handler_subclass": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_emit_level_name_and_code[10-DEBUG-1]": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_emit_level_name_and_code[20-INFO-2]": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_emit_message_and_context_name": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_emit_formats_message_args": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_emit_preserves_order": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_emit_level_name_and_code[30-WARNING-3]": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_emit_uses_custom_formatter": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_emit_custom_level_code_truncated": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_emit_ids_are_valid_unique_uuids": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_integration_with_logger": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_init_uses_tracer_singleton": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_emit_level_name_and_code[40-ERROR-4]": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_handler_registered_on_logging_module": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_init_resets_class_level_logs": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_config_file": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "fail": 20,
+     "pass": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "fail": 19,
+     "pass": 11
+    }
+   }
+  },
+  "sonnet_plain_4": {
+   "runs_done": 30,
+   "gen_first_runs": 14,
+   "od_test": {
+    "pass": 10,
+    "fail": 20,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "gen_first": 10,
+     "dev_first": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "gen_first": 10,
+     "dev_first": 9
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "zz_sonnet_plain_4.test_gen::test_emit_appends_to_module_logs": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_emit_level_mapping[40-ERROR-4]": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_emit_level_mapping[10-DEBUG-1]": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_emit_level_mapping[20-INFO-2]": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_emit_id_is_valid_uuid_and_unique": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_emit_uses_formatter": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_emit_span_id_from_active_span": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_is_logging_handler_and_registered_on_logging": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_emit_log_fields": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_init_calls_get_instance": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_emit_level_mapping[50-CRITICAL-5]": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_multiple_emits_preserve_order": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_emit_level_mapping[30-WARNING-3]": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_emit_span_id_empty_without_active_span": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_init_resets_class_logs_attribute": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_emit_formats_message_args": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_emit_timestamp_in_milliseconds": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_emit_custom_level_code_truncated": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_integration_with_logger_and_level_filter": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_init_uses_tracer_instance": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_config_file": {
+     "pass": 30
+    },
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "fail": 20,
+     "pass": 10
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "fail": 19,
+     "pass": 11
+    }
+   }
+  }
+ },
+ "alone": false,
+ "whole": true,
+ "seconds": 151.1
+}

@@ -1,0 +1,1729 @@
+{
+ "project": "sqs-polling",
+ "install_ok": true,
+ "dev_file": "sqs_polling/tests",
+ "od_test": "test_execute_delete",
+ "runs": 30,
+ "configs": {
+  "baseline": {
+   "runs_done": 30,
+   "gen_first_runs": 0,
+   "od_test": {
+    "pass": 8,
+    "fail": 22,
+    "error": 0
+   },
+   "dev_failing": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "dev_first": 22
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_2_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_args": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "fail": 22,
+     "pass": 8
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_no_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_kwargs": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_1_message": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_not_delete": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_whole": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_callback_returns_not_bool": {
+     "pass": 30
+    }
+   }
+  },
+  "gpt41mini_plain_1": {
+   "runs_done": 30,
+   "gen_first_runs": 16,
+   "od_test": {
+    "pass": 8,
+    "fail": 22,
+    "error": 0
+   },
+   "dev_failing": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "dev_first": 9,
+     "gen_first": 13
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_2_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_args": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "fail": 22,
+     "pass": 8
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_no_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_kwargs": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_1_message": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_not_delete": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_whole": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_callback_returns_not_bool": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_execute_calls_callback_with_message_if_extract_body_false": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_execute_does_not_delete_if_callback_returns_false": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_execute_passes_callback_args_correctly[tuple]": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_poll_does_not_execute_when_no_messages": {
+     "error": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_execute_calls_callback_with_body_by_default": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_poll_receives_and_executes": {
+     "error": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_get_session_reuses_existing_client": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_receive_passes_parameters_properly": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_execute_passes_callback_args_correctly[dict]": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_get_session_creates_client_with_none_dict": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_execute_deletes_only_messages_where_callback_returns_true": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_execute_raises_typeerror_if_callback_returns_nonbool": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_receive_returns_empty_list_when_no_messages": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_execute_passes_callback_args_correctly[list]": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_receive_returns_messages_when_present": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_get_session_creates_client_with_provided_dict": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_1.test_gen::test_sqs_polling_calls_event_loop_methods": {
+     "fail": 30
+    }
+   }
+  },
+  "gpt41mini_plain_2": {
+   "runs_done": 30,
+   "gen_first_runs": 16,
+   "od_test": {
+    "pass": 8,
+    "fail": 22,
+    "error": 0
+   },
+   "dev_failing": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "dev_first": 9,
+     "gen_first": 13
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_2_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_args": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "fail": 22,
+     "pass": 8
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_no_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_kwargs": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_1_message": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_not_delete": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_whole": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_callback_returns_not_bool": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_execute_callback_called_with_body_and_args_dict": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_execute_callback_args_bad_type": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_receive_no_messages": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_execute_raises_type_error_when_callback_returns_nonbool": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_execute_callback_args_none_and_args_empty_list_diff": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_receive_with_messages": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_get_session_defaults_service_name": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_execute_callback_args_dict_non_bool_raises": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_execute_extract_body_false_passes_full_message": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_execute_callback_called_with_body_and_no_args": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_execute_does_not_delete_message_when_callback_returns_false": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_execute_deletes_message_when_callback_returns_true": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_poll_schedules_next_call": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_execute_callback_called_with_body_and_args_list": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_execute_multiple_messages_deletes_only_when_true": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_get_session_creates_once": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_poll_no_messages_does_not_submit": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_2.test_gen::test_execute_callback_called_with_body_and_args_tuple": {
+     "fail": 30
+    }
+   }
+  },
+  "gpt41mini_plain_3": {
+   "runs_done": 30,
+   "gen_first_runs": 16,
+   "od_test": {
+    "pass": 8,
+    "fail": 22,
+    "error": 0
+   },
+   "dev_failing": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "dev_first": 9,
+     "gen_first": 13
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_2_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_args": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "fail": 22,
+     "pass": 8
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_no_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_kwargs": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_1_message": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_not_delete": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_whole": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_callback_returns_not_bool": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_execute_calls_callback_with_full_message_when_extract_false": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_execute_passes_callback_args_as_sequence[list-args_passed0]": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_execute_passes_callback_args_as_dict": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_execute_does_not_delete_when_callback_returns_false": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_execute_passes_callback_args_as_sequence[tuple-args_passed1]": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_receive_returns_messages_when_present": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_receive_returns_empty_list_when_no_messages": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_execute_callback_args_none_and_extract_false": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_execute_calls_delete_message_only_for_true_callback_returns": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_execute_callback_returns_false_and_true_combined": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_execute_calls_callback_with_body_when_extract_true": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_execute_callback_no_args": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_execute_raises_type_error_when_callback_returns_non_bool": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_3.test_gen::test_receive_respects_max_number_of_messages_arg": {
+     "pass": 30
+    }
+   }
+  },
+  "gpt41mini_plain_4": {
+   "runs_done": 30,
+   "gen_first_runs": 16,
+   "od_test": {
+    "pass": 8,
+    "fail": 22,
+    "error": 0
+   },
+   "dev_failing": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "dev_first": 9,
+     "gen_first": 13
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_2_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_args": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "fail": 22,
+     "pass": 8
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_no_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_kwargs": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_1_message": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_not_delete": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_whole": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_callback_returns_not_bool": {
+     "pass": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test__receive_returns_empty_list_when_no_messages": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test__receive_returns_messages_when_present": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test__poll_does_not_submit_to_executor_when_no_messages": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test__execute_does_not_delete_when_callback_returns_false": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test__execute_calls_callback_with_body_and_no_args": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test__get_session_uses_default_dict_when_none_passed": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test__execute_passes_correct_message_part_to_callback[True]": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test__poll_submits_to_executor_when_messages_available": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test__poll_propagates_exceptions_in_receive": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test__execute_passes_correct_message_part_to_callback[False]": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test__get_session_caches_session": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test__execute_calls_callback_with_body_and_args_list": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test__execute_multiple_messages_delete_when_callable_true": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test__execute_calls_callback_with_body_and_args_dict": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test__get_session_adds_service_name_to_dict": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test__execute_callback_args_tuple_is_unpacked": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test__execute_raises_typeerror_if_callback_returns_non_bool": {
+     "fail": 30
+    },
+    "zz_gpt41mini_plain_4.test_gen::test__execute_callback_args_list_is_unpacked": {
+     "fail": 30
+    }
+   }
+  },
+  "gpt54mini_plain_1": {
+   "runs_done": 30,
+   "gen_first_runs": 16,
+   "od_test": {
+    "pass": 8,
+    "fail": 22,
+    "error": 0
+   },
+   "dev_failing": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "dev_first": 9,
+     "gen_first": 13
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_2_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_args": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "fail": 22,
+     "pass": 8
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_no_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_kwargs": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_1_message": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_not_delete": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_whole": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_callback_returns_not_bool": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_execute_with_list_callback_args": {
+     "error": 30
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_receive_returns_copy_of_response_messages_list": {
+     "error": 30
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_execute_raises_type_error_when_callback_returns_non_bool": {
+     "error": 30
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_execute_processes_multiple_messages_and_deletes_only_true_results": {
+     "error": 30
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_execute_with_dict_callback_args": {
+     "error": 30
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_receive_returns_empty_list_when_no_messages": {
+     "error": 30
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_execute_does_not_delete_when_callback_returns_false": {
+     "error": 30
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_execute_passes_full_message_when_extract_body_false": {
+     "error": 30
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_receive_returns_messages_when_present": {
+     "error": 30
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_execute_reuses_existing_session_for_multiple_messages": {
+     "error": 30
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_execute_with_tuple_callback_args": {
+     "error": 30
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_execute_extracts_body_and_deletes_when_callback_returns_true": {
+     "error": 30
+    },
+    "zz_gpt54mini_plain_1.test_gen::test_execute_uses_session_for_each_deleted_message_when_session_is_none_initially": {
+     "error": 30
+    }
+   }
+  },
+  "gpt54mini_plain_2": {
+   "runs_done": 30,
+   "gen_first_runs": 16,
+   "od_test": {
+    "pass": 8,
+    "fail": 22,
+    "error": 0
+   },
+   "dev_failing": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "dev_first": 9,
+     "gen_first": 13
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_2_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_args": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "fail": 22,
+     "pass": 8
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_no_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_kwargs": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_1_message": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_not_delete": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_whole": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_callback_returns_not_bool": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_execute_with_list_callback_args_unpacks_positional_arguments": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_execute_raises_typeerror_when_callback_returns_non_bool": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_execute_with_dict_callback_args_uses_keyword_arguments": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_execute_passes_aws_profile_dict_to_get_session_for_deletion": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_execute_stops_processing_after_typeerror_on_second_message": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_receive_returns_messages_when_present": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_execute_deletes_only_messages_returned_true_in_multiple_messages": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_execute_with_extract_body_true_and_no_callback_args_deletes_message": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_receive_returns_empty_list_when_no_messages_key": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_receive_uses_custom_max_number_of_messages": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_execute_with_tuple_callback_args_unpacks_positional_arguments": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_execute_with_extract_body_false_passes_full_message_to_callback": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_2.test_gen::test_execute_does_not_delete_message_when_callback_returns_false": {
+     "fail": 30
+    }
+   }
+  },
+  "gpt54mini_plain_3": {
+   "runs_done": 30,
+   "gen_first_runs": 16,
+   "od_test": {
+    "pass": 8,
+    "fail": 22,
+    "error": 0
+   },
+   "dev_failing": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "dev_first": 9,
+     "gen_first": 13
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_2_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_args": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "fail": 22,
+     "pass": 8
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_no_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_kwargs": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_1_message": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_not_delete": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_whole": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_callback_returns_not_bool": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_execute_does_not_delete_when_callback_returns_false": {
+     "error": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_execute_reuses_existing_session_for_multiple_deletions": {
+     "error": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_execute_with_dict_callback_args_expands_kwargs": {
+     "error": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_get_session_initializes_client_only_once": {
+     "error": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_execute_extract_body_true_passes_message_body_and_deletes_when_true": {
+     "error": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_execute_processes_multiple_messages_independently": {
+     "error": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_receive_returns_messages_list_when_present": {
+     "error": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_get_session_uses_default_service_name_when_profile_is_none": {
+     "error": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_execute_raises_type_error_when_callback_returns_non_bool": {
+     "error": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_execute_with_empty_messages_performs_no_callbacks_or_deletes": {
+     "error": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_execute_with_tuple_callback_args_expands_positional_args": {
+     "error": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_execute_with_list_callback_args_expands_positional_args": {
+     "error": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_receive_uses_custom_max_number_of_messages": {
+     "error": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_execute_extract_body_false_passes_whole_message": {
+     "error": 30
+    },
+    "zz_gpt54mini_plain_3.test_gen::test_receive_returns_empty_list_when_no_messages_key": {
+     "error": 30
+    }
+   }
+  },
+  "gpt54mini_plain_4": {
+   "runs_done": 30,
+   "gen_first_runs": 16,
+   "od_test": {
+    "pass": 8,
+    "fail": 22,
+    "error": 0
+   },
+   "dev_failing": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "dev_first": 9,
+     "gen_first": 13
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_2_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_args": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "fail": 22,
+     "pass": 8
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_no_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_kwargs": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_1_message": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_not_delete": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_whole": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_callback_returns_not_bool": {
+     "pass": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_execute_does_not_delete_when_callback_returns_false": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_receive_returns_empty_list_when_messages_is_empty": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_execute_raises_type_error_when_callback_returns_non_bool": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_receive_returns_empty_list_when_response_has_no_messages_key": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_receive_returns_messages_and_calls_sqs_with_expected_params": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_execute_does_not_call_delete_when_callback_returns_false_for_all_messages": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_execute_processes_multiple_messages_and_deletes_only_true_results": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_receive_respects_max_number_of_messages_argument": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_execute_passes_message_dict_when_extract_body_false_and_tuple_args": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_execute_with_dict_callback_args_passes_kwargs": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_execute_with_tuple_callback_args_passes_positional_args": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_execute_extract_body_true_and_none_callback_args_deletes_message_when_callback_returns_true": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_execute_with_list_callback_args_passes_positional_args": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_execute_extract_body_false_passes_full_message": {
+     "fail": 30
+    },
+    "zz_gpt54mini_plain_4.test_gen::test_execute_uses_aws_profile_dict_when_deleting": {
+     "fail": 30
+    }
+   }
+  },
+  "haiku_plain_1": {
+   "runs_done": 30,
+   "gen_first_runs": 16,
+   "od_test": {
+    "pass": 8,
+    "fail": 22,
+    "error": 0
+   },
+   "dev_failing": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "dev_first": 9,
+     "gen_first": 13
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_2_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_args": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "fail": 22,
+     "pass": 8
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_no_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_kwargs": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_1_message": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_not_delete": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_whole": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_callback_returns_not_bool": {
+     "pass": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_execute_raises_type_error_when_callback_returns_truthy_non_bool": {
+     "error": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_execute_unpacks_list_callback_args_as_positional": {
+     "error": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_receive_returns_empty_list_when_messages_key_missing": {
+     "fail": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_execute_does_not_delete_when_callback_returns_false": {
+     "error": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_execute_gets_session_with_profile_only_when_deleting": {
+     "fail": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_execute_raises_type_error_when_callback_returns_none": {
+     "error": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_execute_calls_callback_with_body_only_when_callback_args_none": {
+     "error": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_execute_passes_body_string_when_extract_body_true": {
+     "error": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_receive_passes_custom_max_number_of_messages": {
+     "fail": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_execute_deletes_message_when_callback_returns_true": {
+     "error": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_receive_returns_a_new_list_not_the_response_object": {
+     "fail": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_receive_returns_messages_when_present": {
+     "fail": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_execute_with_no_messages_does_not_call_callback_or_delete": {
+     "error": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_receive_propagates_client_exceptions": {
+     "fail": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_execute_processes_multiple_messages_and_deletes_only_deletable": {
+     "error": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_execute_unpacks_dict_callback_args_as_kwargs": {
+     "error": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_receive_calls_receive_message_with_default_arguments": {
+     "fail": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_receive_returns_empty_list_when_messages_is_empty_list": {
+     "fail": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_execute_passes_full_message_when_extract_body_false": {
+     "error": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_receive_returns_empty_list_when_response_is_empty": {
+     "fail": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_execute_unpacks_tuple_callback_args_as_positional": {
+     "error": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_execute_propagates_callback_exception_and_stops_processing": {
+     "error": 30
+    },
+    "zz_haiku_plain_1.test_gen::test_receive_preserves_message_order": {
+     "fail": 30
+    }
+   }
+  },
+  "haiku_plain_2": {
+   "runs_done": 30,
+   "gen_first_runs": 16,
+   "od_test": {
+    "pass": 8,
+    "fail": 22,
+    "error": 0
+   },
+   "dev_failing": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "dev_first": 9,
+     "gen_first": 13
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_2_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_args": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "fail": 22,
+     "pass": 8
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_no_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_kwargs": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_1_message": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_not_delete": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_whole": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_callback_returns_not_bool": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_execute_deletes_message_when_callback_returns_true": {
+     "error": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_execute_propagates_callback_exception": {
+     "error": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_execute_raises_type_error_for_non_bool_return[bad_return4]": {
+     "error": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_execute_raises_type_error_for_non_bool_return[1]": {
+     "error": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_receive_propagates_client_errors": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_receive_returns_empty_list_when_messages_key_is_empty": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_execute_does_not_delete_on_non_bool_return": {
+     "error": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_execute_does_nothing_for_empty_messages": {
+     "error": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_receive_passes_custom_max_number_of_messages": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_execute_unpacks_tuple_callback_args_positionally": {
+     "error": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_execute_raises_type_error_for_non_bool_return[None]": {
+     "error": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_receive_returns_new_list_not_response_list": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_execute_does_not_delete_when_callback_returns_false": {
+     "error": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_execute_raises_type_error_for_non_bool_return[0]": {
+     "error": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_execute_passes_body_to_callback_when_extract_body_true": {
+     "error": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_execute_propagates_delete_message_error": {
+     "error": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_execute_processes_messages_in_order_and_deletes_only_true": {
+     "error": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_execute_stops_at_non_bool_and_skips_remaining_messages": {
+     "error": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_receive_returns_messages_from_response": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_execute_unpacks_list_callback_args_positionally": {
+     "error": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_receive_calls_receive_message_with_default_max_messages": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_execute_passes_whole_message_when_extract_body_false": {
+     "error": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_receive_returns_empty_list_when_messages_key_missing": {
+     "pass": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_execute_raises_type_error_for_non_bool_return[yes]": {
+     "error": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_execute_unpacks_dict_callback_args_as_kwargs": {
+     "error": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_execute_gets_session_from_aws_profile_dict_when_deleting": {
+     "error": 30
+    },
+    "zz_haiku_plain_2.test_gen::test_execute_calls_callback_with_body_only_when_args_none": {
+     "error": 30
+    }
+   }
+  },
+  "haiku_plain_3": {
+   "runs_done": 30,
+   "gen_first_runs": 16,
+   "od_test": {
+    "pass": 8,
+    "fail": 22,
+    "error": 0
+   },
+   "dev_failing": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "dev_first": 9,
+     "gen_first": 13
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_2_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_args": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "fail": 22,
+     "pass": 8
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_no_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_kwargs": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_1_message": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_not_delete": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_whole": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_callback_returns_not_bool": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_execute_passes_list_callback_args_as_positional": {
+     "error": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_execute_processes_messages_in_order_and_deletes_each": {
+     "error": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_execute_calls_callback_with_body_only_when_no_args": {
+     "error": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_execute_raises_type_error_for_truthy_non_bool": {
+     "error": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_receive_preserves_message_order": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_execute_deletes_only_messages_callback_approved": {
+     "error": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_receive_returns_empty_list_when_messages_key_missing": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_receive_returns_a_new_list_not_the_response_list": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_receive_returns_messages_from_response": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_receive_returns_empty_list_when_messages_is_empty": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_execute_does_not_delete_when_callback_returns_false": {
+     "error": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_execute_does_nothing_for_empty_messages": {
+     "error": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_execute_ignores_unsupported_callback_args_type": {
+     "error": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_execute_passes_dict_callback_args_as_kwargs": {
+     "error": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_receive_calls_receive_message_with_default_max_messages": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_receive_propagates_client_exception": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_execute_deletes_message_when_callback_returns_true": {
+     "error": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_receive_passes_visibility_timeout_through": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_receive_passes_custom_max_number_of_messages": {
+     "pass": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_execute_callback_exception_propagates_and_stops_processing": {
+     "error": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_execute_fetches_session_with_aws_profile_dict": {
+     "fail": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_execute_raises_type_error_when_callback_returns_none": {
+     "error": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_execute_passes_tuple_callback_args_as_positional": {
+     "error": 30
+    },
+    "zz_haiku_plain_3.test_gen::test_execute_passes_whole_message_when_extract_body_false": {
+     "error": 30
+    }
+   }
+  },
+  "haiku_plain_4": {
+   "runs_done": 30,
+   "gen_first_runs": 16,
+   "od_test": {
+    "pass": 8,
+    "fail": 22,
+    "error": 0
+   },
+   "dev_failing": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "dev_first": 9,
+     "gen_first": 13
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_2_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_args": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "fail": 22,
+     "pass": 8
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_no_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_kwargs": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_1_message": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_not_delete": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_whole": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_callback_returns_not_bool": {
+     "pass": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_execute_gets_session_with_aws_profile_dict": {
+     "fail": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_execute_deletes_only_messages_callback_accepted": {
+     "error": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_execute_calls_callback_with_body_and_deletes_when_true": {
+     "error": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_execute_passes_whole_message_when_extract_body_false": {
+     "error": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_execute_with_no_messages_does_nothing": {
+     "error": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_execute_does_not_delete_when_callback_returns_false": {
+     "error": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_execute_raises_type_error_for_non_bool_return[bad_return5]": {
+     "error": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_receive_returns_messages_when_present": {
+     "error": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_execute_callback_args_dict_passed_as_kwargs": {
+     "error": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_receive_propagates_client_exceptions": {
+     "error": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_execute_raises_type_error_for_non_bool_return[yes]": {
+     "error": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_receive_passes_custom_max_number_of_messages": {
+     "error": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_receive_returns_empty_list_when_messages_is_empty": {
+     "error": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_execute_callback_args_list_passed_positionally": {
+     "error": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_execute_raises_type_error_for_non_bool_return[0]": {
+     "error": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_receive_default_max_number_of_messages_is_one": {
+     "error": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_execute_callback_args_none_calls_with_body_only": {
+     "error": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_execute_raises_type_error_for_non_bool_return[None]": {
+     "error": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_execute_callback_exception_propagates_and_skips_remaining": {
+     "error": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_receive_returns_empty_list_when_no_messages_key": {
+     "error": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_receive_calls_client_once_with_queue_url_and_visibility_timeout": {
+     "error": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_execute_raises_type_error_for_non_bool_return[1]": {
+     "error": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_receive_returns_new_list_not_the_response_list": {
+     "error": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_execute_callback_args_tuple_passed_positionally": {
+     "error": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_execute_raises_type_error_for_non_bool_return[bad_return4]": {
+     "error": 30
+    },
+    "zz_haiku_plain_4.test_gen::test_execute_processes_all_messages_in_order_and_deletes_each": {
+     "error": 30
+    }
+   }
+  },
+  "sonnet_plain_1": {
+   "runs_done": 30,
+   "gen_first_runs": 16,
+   "od_test": {
+    "pass": 8,
+    "fail": 22,
+    "error": 0
+   },
+   "dev_failing": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "dev_first": 9,
+     "gen_first": 13
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_2_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_args": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "fail": 22,
+     "pass": 8
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_no_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_kwargs": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_1_message": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_not_delete": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_whole": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_callback_returns_not_bool": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_execute_uses_aws_profile_dict_for_session": {
+     "error": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_execute_dict_callback_args_as_kwargs": {
+     "error": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_execute_creates_boto3_client_via_get_session_when_deleting": {
+     "error": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_execute_none_return_raises_type_error": {
+     "error": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_receive_returns_messages_from_response": {
+     "error": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_execute_stops_after_error_on_first_message": {
+     "error": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_execute_passes_whole_message_when_extract_body_false": {
+     "error": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_execute_empty_messages_does_nothing": {
+     "error": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_receive_multiple_messages_preserves_order": {
+     "error": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_receive_passes_custom_max_number_of_messages": {
+     "error": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_receive_returns_empty_list_when_no_messages_key": {
+     "error": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_receive_returns_new_list_not_same_object": {
+     "error": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_execute_list_callback_args_as_positional": {
+     "error": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_execute_extracts_body_and_deletes_when_true": {
+     "error": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_execute_processes_multiple_messages_and_deletes_each": {
+     "error": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_execute_non_bool_return_raises_type_error": {
+     "error": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_execute_tuple_callback_args_as_positional": {
+     "error": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_receive_calls_sqs_with_default_max_number_of_messages": {
+     "error": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_receive_propagates_sqs_exception": {
+     "error": 30
+    },
+    "zz_sonnet_plain_1.test_gen::test_execute_does_not_delete_when_callback_returns_false": {
+     "error": 30
+    }
+   }
+  },
+  "sonnet_plain_2": {
+   "runs_done": 30,
+   "gen_first_runs": 16,
+   "od_test": {
+    "pass": 8,
+    "fail": 22,
+    "error": 0
+   },
+   "dev_failing": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "dev_first": 9,
+     "gen_first": 13
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_2_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_args": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "fail": 22,
+     "pass": 8
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_no_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_kwargs": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_1_message": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_not_delete": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_whole": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_callback_returns_not_bool": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_receive_custom_max_number_of_messages": {
+     "error": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_receive_calls_with_expected_default_arguments": {
+     "error": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_receive_returns_messages_list": {
+     "error": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_execute_empty_messages_does_nothing": {
+     "error": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_execute_processes_multiple_messages_and_deletes_selectively": {
+     "error": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_execute_raises_type_error_for_non_bool_return[bad5]": {
+     "error": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_execute_raises_type_error_for_non_bool_return[True]": {
+     "error": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_receive_propagates_client_exception": {
+     "error": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_execute_does_not_delete_when_callback_returns_false": {
+     "error": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_execute_passes_body_when_extract_body_true": {
+     "error": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_execute_deletes_message_when_callback_returns_true": {
+     "error": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_receive_returns_empty_for_empty_response": {
+     "error": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_receive_multiple_messages_preserved_in_order": {
+     "error": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_execute_raises_type_error_for_non_bool_return[bad4]": {
+     "error": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_execute_raises_type_error_for_non_bool_return[None]": {
+     "error": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_execute_stops_on_type_error_for_later_messages": {
+     "error": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_execute_tuple_callback_args_as_positional": {
+     "error": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_execute_propagates_callback_exception": {
+     "error": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_execute_passes_whole_message_when_extract_body_false": {
+     "error": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_execute_raises_type_error_for_non_bool_return[0]": {
+     "error": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_execute_raises_type_error_for_non_bool_return[1]": {
+     "error": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_receive_returns_empty_when_no_messages_key": {
+     "error": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_execute_dict_callback_args_as_kwargs": {
+     "error": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_receive_returns_new_list_not_same_object": {
+     "error": 30
+    },
+    "zz_sonnet_plain_2.test_gen::test_execute_list_callback_args_as_positional": {
+     "error": 30
+    }
+   }
+  },
+  "sonnet_plain_3": {
+   "runs_done": 30,
+   "gen_first_runs": 16,
+   "od_test": {
+    "pass": 8,
+    "fail": 22,
+    "error": 0
+   },
+   "dev_failing": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "dev_first": 9,
+     "gen_first": 13
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_2_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_args": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "fail": 22,
+     "pass": 8
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_no_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_kwargs": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_1_message": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_not_delete": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_whole": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_callback_returns_not_bool": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_receive_custom_max_number_of_messages": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_execute_dict_callback_args_as_kwargs": {
+     "error": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_execute_raises_type_error_for_non_bool[None]": {
+     "error": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_execute_raises_type_error_for_non_bool[True]": {
+     "error": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_receive_propagates_exceptions": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_execute_empty_messages_does_nothing": {
+     "error": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_receive_calls_sqs_with_default_max_messages": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_execute_raises_type_error_for_non_bool[bad4]": {
+     "error": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_receive_returns_new_list_copy": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_execute_raises_type_error_for_non_bool[1]": {
+     "error": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_execute_calls_callback_with_body_only": {
+     "error": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_execute_raises_type_error_for_non_bool[0]": {
+     "error": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_execute_does_not_delete_when_callback_returns_false": {
+     "error": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_execute_callback_exception_propagates": {
+     "error": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_execute_passes_whole_message_when_extract_body_false": {
+     "error": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_receive_returns_empty_list_when_no_messages_key": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_receive_multiple_messages_preserve_order": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_execute_raises_type_error_for_non_bool[bad5]": {
+     "error": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_execute_processes_multiple_messages_in_order": {
+     "error": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_execute_list_callback_args_as_positional": {
+     "error": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_execute_tuple_callback_args_as_positional": {
+     "error": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_execute_deletes_message_when_callback_returns_true": {
+     "error": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_receive_returns_messages": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_3.test_gen::test_execute_stops_after_type_error": {
+     "error": 30
+    }
+   }
+  },
+  "sonnet_plain_4": {
+   "runs_done": 30,
+   "gen_first_runs": 16,
+   "od_test": {
+    "pass": 8,
+    "fail": 22,
+    "error": 0
+   },
+   "dev_failing": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "dev_first": 9,
+     "gen_first": 13
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_2_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_args": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_delete": {
+     "fail": 22,
+     "pass": 8
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_no_messages": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_kwargs": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_receive_1_message": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_not_delete": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_with_whole": {
+     "pass": 30
+    },
+    "sqs_polling.tests.test_sqs_polling.TestSqsPolling::test_execute_callback_returns_not_bool": {
+     "pass": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_execute_tuple_callback_args_as_positional": {
+     "fail": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_receive_returns_new_list_copy": {
+     "fail": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_execute_does_not_delete_when_callback_returns_false": {
+     "fail": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_execute_creates_session_with_profile_when_deleting": {
+     "fail": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_execute_passes_whole_message_when_extract_body_false": {
+     "fail": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_receive_returns_empty_list_when_no_messages_key": {
+     "fail": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_execute_processes_multiple_messages_and_deletes_selectively": {
+     "fail": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_receive_returns_messages": {
+     "fail": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_execute_none_return_raises_type_error": {
+     "fail": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_execute_list_callback_args_as_positional": {
+     "fail": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_receive_passes_parameters_with_default_max": {
+     "fail": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_execute_does_not_create_session_when_nothing_deleted": {
+     "fail": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_receive_propagates_client_exception": {
+     "fail": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_receive_custom_max_number_of_messages": {
+     "fail": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_execute_empty_messages_does_nothing": {
+     "fail": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_execute_extracts_body_and_deletes_when_true": {
+     "fail": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_execute_int_return_raises_type_error": {
+     "fail": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_execute_non_bool_return_raises_type_error": {
+     "fail": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_execute_stops_after_type_error": {
+     "fail": 30
+    },
+    "zz_sonnet_plain_4.test_gen::test_execute_dict_callback_args_as_kwargs": {
+     "fail": 30
+    }
+   }
+  }
+ },
+ "alone": false,
+ "whole": true,
+ "seconds": 342.4
+}
