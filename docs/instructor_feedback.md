@@ -55,3 +55,18 @@ behind each answer; tables and figures that highlight the findings, table captio
 every one referenced; right aligned, sorted numbers; vector figures; statistical tests for noisy results; consistent,
 sorted references with authors, title, venue, and year; proofread everything. Where each is addressed: `final/`
 (Sections 3.2, 3.3, Tables 1 and 2, Section 8 and its table).
+
+# Progress Report 3 feedback (Canvas, 24/25) and final report instructions (read December 8, 2026)
+
+Final report (250 points): a short research paper, ACM master template, two columns (`\documentclass[sigconf]{acmart}`),
+**6 pages including references**, PDF, due December 12 at 11:59 PM. Include a link to the code and script repository
+and links to the evaluation dataset and results. The Final Report Notes slides add: a title that reflects the work,
+what before how, the standard paper flow, an explicit answer after each RQ, a statement of how AI and LLMs were used,
+and no contractions.
+
+Prof. Shi on Progress Report 3: phrase the RQs as real questions with clear metrics; give one final total number of
+projects; the run modes table mixed the main experiments with polluter search and reproduction and had unexplained
+differences in run counts, so keep it to the end-to-end experiments and explain the counts; no references to
+progress reports in tables or text; choose one usage scenario (augmenting existing tests or replacing developers) and
+build the RQs and main results around it, with other findings in a discussion; condense, the report is overloaded
+with statistics.
