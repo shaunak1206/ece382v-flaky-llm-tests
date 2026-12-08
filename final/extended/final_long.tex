@@ -1,0 +1,120 @@
+\documentclass[sigconf,nonacm]{acmart}
+\settopmatter{printacmref=false, printfolios=true}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{xurl}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\lstset{basicstyle=\ttfamily\scriptsize,columns=fullflexible,keepspaces=true,frame=tb,framerule=0.4pt,
+  aboveskip=4pt,belowskip=2pt,captionpos=t,showstringspaces=false,keywordstyle=\bfseries,
+  commentstyle=\itshape,xleftmargin=2pt}
+\renewcommand{\lstlistingname}{Listing}
+\newcommand{\repo}{\url{https://github.com/shaunak1206/ece382v-flaky-llm-tests}}
+\begin{document}
+\sloppy
+
+\title{How Often, Why, and How to Stop LLM Written Unit Tests from Being Flaky}
+\subtitle{Final Report, ECE 382V Software Testing in the Era of Nondeterminism, Fall 2026}
+\author{Shaunak Kapur (sk62288)}
+\affiliation{\institution{The University of Texas at Austin}\city{Austin}\state{Texas}\country{USA}}
+\author{Manas Pathak (map7848)}
+\affiliation{\institution{The University of Texas at Austin}\city{Austin}\state{Texas}\country{USA}}
+
+\begin{abstract}
+Pipelines that generate unit tests with large language models (LLMs) run each generated test once and keep the tests that pass. A test that passes once can still be flaky. We measure how often this happens, why, and what removes it, with two experiments. In the \emph{library study}, generated tests for 12 popular Python libraries ran 600 times each and were about as rarely flaky as the libraries' own developer tests (0.18\% against 0.09\% of tests). In the \emph{known flaky code study}, four models (Claude Sonnet 5.5, Claude Haiku 5.5, GPT~5.4 mini, and GPT~4.1 mini) wrote 1,312 held out suites for 41 projects from Gruber et al.'s dataset whose developer tests are known to be flaky, and each suite ran 200 times. Between 2.4\% (Sonnet) and 12.9\% (GPT~4.1 mini) of suites ship a flaky test through a one run filter, although a pre registered project level test cannot confirm a ranking of the models. The flaky tests flip for two main reasons that differ by model: they change shared interpreter state that later tests read (84 of 192 tests, mostly GPT~5.4 mini reloading the package) and they call code that draws random numbers without seeding it (79, mostly GPT~4.1 mini). Features of a test that prior work ties to flakiness predict little, because the nondeterminism usually lives in the code under test. Two pytest fixtures added after generation, one that seeds every test and one that also restores module state, cut flaky suites for every model, including on 21 projects they were not tuned on, while costing at most 1.4 points of mutation score; rules added to the prompt help the Claude models only, and a rerun filter must change the test order to help. All suites, run data, and scripts are public.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+LLM based test generators such as TestPilot~\cite{schafer2024}, ChatTester~\cite{yuan2024}, CodaMosa~\cite{lemieux2023}, and Meta's TestGen-LLM~\cite{alshahwan2024} share one step: they run each generated test and keep it only if it passes. Most run it once. A developer who asks a chat model for a test file does the same. This filter assumes that a test that passed once will keep passing. A flaky test, one that passes and fails on the same code~\cite{luo2014,parry2021}, breaks that assumption: it passes the filter, enters the test suite, and later fails continuous integration at random, where nobody traces the failure back to the model that wrote the test.
+
+Whether LLM written tests are flaky is not known. Gruber et al.~\cite{gruber2024} showed that tests from the search based generators EvoSuite and Pynguin are at least as often flaky as developer tests, and TestGen-LLM reruns each candidate five times~\cite{alshahwan2024}, which suggests that its authors saw LLM written tests flip, but no study reports how often, why, or what removes it. We answer four questions (Section~\ref{sec:rqs}): how often LLM written tests that pass a one run filter are flaky (RQ1), why they flip (RQ2), to what extent the test features that prior work ties to flakiness predict which ones flip (RQ3), and how much cheap mitigations remove and at what cost (RQ4).
+
+We run two experiments. The \emph{library study} generates tests for 12 popular, ordinary Python libraries and compares them with each library's developer tests. Its generated tests were almost never flaky, so the \emph{known flaky code study} generates tests for 41 projects in which Gruber et al.~\cite{gruber2021} found a developer test that is flaky and that still flips today. There, the nondeterminism is in the code under test (Section~\ref{sec:whyflaky}), and a generated test can inherit it. We call an LLM written test a \emph{generated test} throughout, and a test written by the project's developers a \emph{developer test}. Our contributions are:
+\begin{itemize}
+\item \textbf{Measurements of prevalence on two kinds of code} (RQ1): 84 library study suites rerun 600 times and 1,312 held out known flaky code study suites from four models rerun 200 times, half in file order and half shuffled, with a pre registered comparison of models.
+\item \textbf{Root causes per model} (RQ2): a confirmed polluter search and a rule based classification of every kept flaky held out test, validated against human labels, which shows that GPT~5.4 mini mostly pollutes package state and GPT~4.1 mini mostly leaves randomness unseeded.
+\item \textbf{A test of feature based prediction} (RQ3) on 36,778 generated test functions, showing that most flaky generated tests use none of the classic risky features.
+\item \textbf{An evaluation of mitigations} (RQ4): two fixtures added after generation, an extended fixture and an iFixFlakies style cleaner patch, three versions of prompt rules, and measured rerun filters, each with its cost in kept tests, coverage, mutation score, and run time.
+\item \textbf{A public artifact} with every generated suite, every run result, and the scripts that produce every table (Section~\ref{sec:artifact}).
+\end{itemize}
+
+Section~\ref{sec:related} places the work, Section~\ref{sec:design} describes the two experiments, Section~\ref{sec:results} answers the questions, Section~\ref{sec:discussion} discusses what they mean for test generation pipelines, and Section~\ref{sec:threats} lists the threats to validity.
+
+\input{extended/related}
+\input{extended/design}
+\input{extended/results}
+
+\section{Discussion}
+\label{sec:discussion}
+\textbf{What a pipeline should do.} Our results point to four changes to a generate and filter pipeline, in order of cost. First, add the M1 and M2 fixtures to every generated suite. They need no model call, removed most flaky suites for every model on projects they were not tuned on, broke no stable test under M2, and cost at most 1.4 points of mutation score and about a fifth more run time. Second, if the pipeline reruns its filter, it should shuffle the order of each rerun: a filter that reruns the file as written kept 153 of 253 flaky tests after 10 runs, a shuffled one 63 (Figure~\ref{fig:krun}). Third, run the generated suite together with the developer suite, in shuffled orders, because pollution between them goes both ways (Section~\ref{sec:rq1}). Fourth, prompt rules are worth adding only after checking them on the model in use: the same rules that removed every Claude flaky test removed none of GPT~5.4 mini's and made GPT~4.1 mini write suites that fail to import.
+
+\textbf{Why model rankings are fragile.} On suites the models differ by a factor of five, but each model's flaky suites sit in 6 to 10 projects, and a model that happens to hit a project with module state or an unseeded sampler gets many flaky suites at once. A benchmark of generated test flakiness should therefore sample many projects and compare models on projects, not on suites or tests. Our pre registered sign test needs a much larger set of projects than 41 to confirm differences of the size we saw.
+
+\textbf{Generated tests inherit nondeterminism.} The known flaky projects did not make generated tests flaky through the developer test's mechanism alone. A generated test inherits randomness from the code it calls, and it creates order dependence by changing the package. The first explains why generated tests on random, numeric code are flaky and on ordinary libraries are not. The second is a habit of particular models, especially GPT~5.4 mini's use of \texttt{importlib.reload} and \texttt{sys.modules}, that a project level fixture can undo but a test level reading cannot detect (RQ3).
+
+\textbf{Relation to search based generators.} Gruber et al.~\cite{gruber2024} found that EvoSuite and Pynguin tests flake more often through randomness and less often through the network or concurrency than developer tests. LLM written tests share the randomness, and add order dependence through module state, which comes from habits such as \texttt{importlib.reload} and editing \texttt{sys.modules}. Like EvoSuite's flakiness suppression, which removes 71.7\% of flaky generated tests~\cite{gruber2024}, our fixtures act on the environment the test runs in rather than on the test.
+
+\section{Threats to Validity}
+\label{sec:threats}
+\textbf{Construct validity.} We call a test flaky if it both passed and failed in its runs. A test that would flip only after more runs, under other perturbations, or on another machine is counted as stable, so all rates are lower bounds. Errors count as failures, so a test that errors in one run because of the runner would count as flaky; every run is a fresh pytest process, and the developer test control that runs in the same job would show a broken runner. Mutation score uses 40 sampled mutants per suite and kills by tests that may themselves be flaky, which inflates it~\cite{shi2019mutation}; the strict score in Table~\ref{tab:quality} removes such kills.
+
+\textbf{Internal validity.} The root cause of most held out flaky tests comes from a fixed rule over the diagnosis runs, not from a human label. The rule agrees with our human labels at kappa 0.80 on the 72 earlier records where both exist, and with a sample of 40 AI assisted labels at kappa 0.65; the categories most often confused are unseeded randomness and the salted string hash, which also confused our two human labelers. A polluter confirmed in 10 runs backs 70 of the 84 order dependent tests; the other 14 are classified only by never failing in file order. The fixtures and the guard prompts were derived from failures on our first 17 projects and three reload cases, so their effect there is optimistic; we therefore report them on new suites and separately on the 21 projects they were not derived from. The M2+ fixture and the cleaner patch were written after seeing the held out results and are evaluated on the same suites, so their effect is an upper bound. One GPT~5.4 mini suite never terminates and is left out. The M1 seed breaks two limix-lmm tests through a NaN draw, which we report as a cost rather than fix.
+
+\textbf{External validity.} The known flaky projects are small Python 3.8 projects from 2021, chosen because their developer tests flip, and 35 of 41 flip through randomness. Our results on them describe code with randomness and module state, not all code. None of the 16 projects of our time batch reproduced, so we make no claim about clock or concurrency flakiness beyond the docci and tenacity cases. We used one prompt per study (plus prompt variants), default sampling, and four models from two vendors at one point in time; other models, prompts with execution feedback, or agentic generators that repair their tests may behave differently; our one agent condition in the library study, which ran and fixed its tests, had 1 flaky test in 1,511. The order dependent arm adds 10 randomly sampled projects to 17 chosen by name order, and both batches are small.
+
+\textbf{Conclusion validity.} Flaky suites cluster in projects, so we compare models with an exact sign test over projects fixed before the held out sample was generated, with a Bonferroni correction, and report Wilson intervals for proportions. Fisher's exact tests on suites are descriptive only, because suites of one project are not independent. Run time comparisons come from CI timestamps on shared runners and are reported as ratios over about 555 suites, not as exact costs.
+
+\section{Conclusion}
+\label{sec:conclusion}
+LLM written unit tests are flaky where the code under test is nondeterministic and keeps shared state, and rarely on ordinary, deterministic libraries. On 41 projects known to have flaky developer tests, every one of four current models shipped flaky tests through a one run filter in 2.4\% to 12.9\% of suites, mostly by changing package state (GPT~5.4 mini) or by calling unseeded random code (GPT~4.1 mini). Reading the test predicts little of this. Two fixtures added after generation remove most of it at a small cost, independently of the model, while prompt rules depend on the model and rerun filters must change the order. Test generation pipelines should therefore add such fixtures, shuffle their reruns, and run generated suites together with the developer tests.
+
+\section{Scripts, Code, and Data}
+\label{sec:artifact}
+Everything is in the public repository \repo{} (this report: tag \texttt{final-report}). \texttt{docs/DATA.md} describes every result file and \texttt{prompts/README.md} every prompt. All tables and figures can be recomputed offline from the committed results with Python~3; the runs themselves are GitHub Actions workflows in \texttt{.github/workflows/} that take the project list and suites as inputs, and every run id is in \texttt{logs/runs\_*.txt}. Table~\ref{tab:artifact} lists the main entry points.
+
+\begin{table}[t]
+\caption{Main scripts of the artifact (\texttt{scripts/}) and what they produce, grouped into generation, runs, and analyses. Analysis scripts run offline as \texttt{python3 scripts/<name>.py}; run scripts execute in the named GitHub Actions workflow.}
+\label{tab:artifact}
+\scriptsize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{0.95}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}X}
+\toprule
+Script & What it does (workflow) \\
+\midrule
+\texttt{select\_subjects.py} & Library study selection rule \\
+\texttt{gruber\_reproduce.py}, \texttt{select\_ext.py}, \texttt{select\_od.py} & Candidate lists and reproduction of the flaky developer tests (\texttt{gruber.yml}) \\
+\texttt{matched\_targets.py} & Code under test of each known flaky project, checked by hand in \texttt{matched/targets.json} \\
+\texttt{gen\_jobs.py}, \texttt{gen\_openai.py} & Pasted source pipeline with a spend cap (needs API keys) \\
+\midrule
+\texttt{analyze.py}, \texttt{rerun.py} & Library study reruns and tables (\texttt{scale.yml}) \\
+\texttt{matched\_run.py} & 200 runs per suite with the filter run, alternating orders, the developer control, and the \texttt{noreseed} and \texttt{forked} modes (\texttt{matched.yml}) \\
+\texttt{od\_diagnose.py} & Polluter search and confirmation (\texttt{od\_diagnose.yml}) \\
+\texttt{od\_devsuite.py} & Suites inside the developer file or directory, and the same seed control (\texttt{od\_devsuite.yml}) \\
+\texttt{e2\_quality.py}, \texttt{strict\_drop.py} & Coverage, mutation score, and strict score (\texttt{quality.yml}) \\
+\texttt{mitigations/*conftest.py} & M1, M2, M2+, cleaner patch, and clock control, copied into suites by \texttt{make\_final\_copies.py} \\
+\midrule
+\texttt{report3\_numbers.py}, \texttt{heldout\_summary.py} & Tables~\ref{tab:heldout}, \ref{tab:failfreq}, \ref{tab:fixtures}, \ref{tab:guard3} \\
+\texttt{matched\_stats.py}, \texttt{rule\_categories.py}, \texttt{kappa.py} & Sign test (Table~\ref{tab:prereg}), root cause rule and agreement (Table~\ref{tab:rulecats}) \\
+\texttt{feature\_flakiness.py}, \texttt{feature\_flakiness\_matched.py} & Feature scans (Tables~\ref{tab:features}, \ref{tab:featmatched}) \\
+\texttt{quality\_summary.py} & Coverage and mutation score (Table~\ref{tab:quality}) \\
+\texttt{code\_nondeterminism.py} & Subject comparison (Table~\ref{tab:subjects}) \\
+\texttt{krun\_measured.py}, \texttt{final\_figures.py}, \texttt{fixture\_runtime.py} & Measured $k$ run filters, Figures~\ref{fig:prevalence} and \ref{fig:krun}, fixture run time \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Division of Work}
+\label{sec:work}
+\textbf{Shaunak Kapur} designed both experiments, built the generation pipelines, the job runner, and the GitHub Actions workflows, generated and ran every suite, wrote the diagnosis, quality, feature, rerun filter, mitigation, and statistics analyses, relabeled the 78 root cause records from a blind sheet, and wrote this report. \textbf{Manas Pathak} reviewed the literature on flaky tests and LLM test generation, whose notes the related work section builds on, labeled the root causes of the first round of flaky tests, and labeled a random sample of 40 held out flaky tests with AI assistance, which we use only as a cross check (Section~\ref{sec:threats}).
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}
