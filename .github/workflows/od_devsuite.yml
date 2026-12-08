@@ -20,6 +20,9 @@ on:
       alone:
         description: "1 for the control: generated suites without the developer file"
         default: "0"
+      list:
+        description: "project list file in results/gruber"
+        default: "matched_projects_od.txt"
 
 jobs:
   plan:
@@ -33,7 +36,7 @@ jobs:
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json
           only = [x for x in "${{ inputs.only }}".split(",") if x]
-          names = open("results/gruber/matched_projects_od.txt").read().split()
+          names = open("results/gruber/${{ inputs.list }}").read().split()
           print("matrix=" + json.dumps({"project": [n for n in names if not only or n in only]}))
           PY
 
