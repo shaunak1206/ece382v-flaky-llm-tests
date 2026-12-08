@@ -358,14 +358,15 @@ Run ids and purposes of every run below are in `logs/runs_final.txt`. The report
   randomness, whether the code under test (13), the test's own inputs (20), or both (2) draw the random numbers,
   classified by reading each test.
 - `results/code_nondeterminism.json`: `scripts/code_nondeterminism.py`, static scan of the code under test of both
-  studies (Table 2 of the report).
+  studies (Table 1 of the report).
 - `results/krun_curves.json`, `final/figs/*.pdf`: `scripts/final_figures.py`, the vector figures.
 - `results/final_numbers.json`: `scripts/final_numbers.py`, every number of the final report that comes from the
   December runs (diagnosis by mode, M2+, cleaner patch, clock control, strict mutation score).
 - `results/dev_baseline_known_flaky/<project>.json`: `od_devsuite.yml` with `whole=1` and `alternate=1` over the 41
   known flaky projects, the whole developer test directory without a generated file, 200 runs with the main
-  protocol (seeds 7000+i, even runs file order, odd runs shuffled). Developer row of Table 2; filtered-intervaltree
-  and pyalcs fail to import, data-partitioner collects no test, piripherals and fossor had not finished.
+  protocol (seeds 7000+i, even runs file order, odd runs shuffled). "Other dev. tests" row of Table 2; filtered-intervaltree
+  and pyalcs fail to import, data-partitioner collects no test, and darkchess, limix-lmm, and torch-embed-sim have only
+  the selected test, so 35 projects have other developer tests.
 - `results/review_stats.json`: `scripts/review_stats.py`, project-clustered intervals, fixture sign tests, file-order
   rates, per-model causes by file, the library comparison, project-level fixture sign tests (all and unseen
   projects), and the developer baseline (`devbase`, with the same-file split and the same-rule Fisher test).

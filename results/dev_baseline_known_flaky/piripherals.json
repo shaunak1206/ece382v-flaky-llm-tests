@@ -1,0 +1,339 @@
+{
+ "project": "piripherals",
+ "install_ok": true,
+ "dev_file": "tests",
+ "od_test": "test_mpr121_irq",
+ "runs": 200,
+ "configs": {
+  "baseline": {
+   "runs_done": 200,
+   "gen_first_runs": 0,
+   "od_test": {
+    "pass": 199,
+    "fail": 1,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.test_mpd::test_mpd_connect": {
+     "dev_first": 200
+    },
+    "tests.test_mpd::test_volume": {
+     "dev_first": 200
+    },
+    "tests.test_mpd::test_toggle_play": {
+     "dev_first": 200
+    },
+    "tests.test_mpd::test_save_playlist": {
+     "dev_first": 200
+    },
+    "tests.test_mpd::test_load_playlist": {
+     "dev_first": 200
+    },
+    "tests.test_mpd::test_playlist": {
+     "dev_first": 200
+    },
+    "tests.test_mpd::test_playlist_find_next_single_album": {
+     "dev_first": 200
+    },
+    "tests.test_mpd::test_playlist_find_next_two_albums": {
+     "dev_first": 200
+    },
+    "tests.test_mpd::test_playlist_find_prev_single_album": {
+     "dev_first": 200
+    },
+    "tests.test_mpd::test_playlist_find_prev_two_albums": {
+     "dev_first": 200
+    },
+    "tests.test_mpd::test_playlist_find_prev_three_albums": {
+     "dev_first": 200
+    },
+    "tests.test_mpr121::test_mpr121_polling": {
+     "dev_first": 1
+    },
+    "tests.test_led::test_blink_fade": {
+     "dev_first": 1
+    },
+    "tests.test_button::test_debounce": {
+     "dev_first": 1
+    },
+    "tests.test_led::test_breathe": {
+     "dev_first": 2
+    },
+    "tests.test_mpr121::test_mpr121_irq": {
+     "dev_first": 1
+    },
+    "tests.test_button::test_gpio": {
+     "dev_first": 1
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "tests.test_bus::test_read_byte": {
+     "pass": 200
+    },
+    "tests.test_bus::test_read_word": {
+     "pass": 200
+    },
+    "tests.test_bus::test_read_block": {
+     "pass": 200
+    },
+    "tests.test_bus::test_write_byte": {
+     "pass": 200
+    },
+    "tests.test_bus::test_write_word": {
+     "pass": 200
+    },
+    "tests.test_bus::test_write_block": {
+     "pass": 200
+    },
+    "tests.test_bus::test_device_read_byte": {
+     "pass": 200
+    },
+    "tests.test_bus::test_device_read_word": {
+     "pass": 200
+    },
+    "tests.test_bus::test_device_read_block": {
+     "pass": 200
+    },
+    "tests.test_bus::test_device_write_byte": {
+     "pass": 200
+    },
+    "tests.test_bus::test_device_write_word": {
+     "pass": 200
+    },
+    "tests.test_bus::test_device_write_block": {
+     "pass": 200
+    },
+    "tests.test_bus::test_read_word2": {
+     "pass": 200
+    },
+    "tests.test_bus::test_read_block2": {
+     "pass": 200
+    },
+    "tests.test_bus::test_write_word2": {
+     "pass": 200
+    },
+    "tests.test_bus::test_write_block2": {
+     "pass": 200
+    },
+    "tests.test_button::test_debounce": {
+     "pass": 199,
+     "fail": 1
+    },
+    "tests.test_button::test_single_click": {
+     "pass": 200
+    },
+    "tests.test_button::test_double_click": {
+     "pass": 200
+    },
+    "tests.test_button::test_hold": {
+     "pass": 200
+    },
+    "tests.test_button::test_hold_repeat": {
+     "pass": 200
+    },
+    "tests.test_button::test_click_hold": {
+     "pass": 200
+    },
+    "tests.test_button::test_clicks_and_holds": {
+     "pass": 200
+    },
+    "tests.test_button::test_handlers": {
+     "pass": 200
+    },
+    "tests.test_button::test_gpio": {
+     "pass": 199,
+     "fail": 1
+    },
+    "tests.test_event::test_loop": {
+     "pass": 200
+    },
+    "tests.test_event::test_event": {
+     "pass": 200
+    },
+    "tests.test_event::test_event_partial": {
+     "pass": 200
+    },
+    "tests.test_event::test_event_conditional": {
+     "pass": 200
+    },
+    "tests.test_event::test_event_join": {
+     "pass": 200
+    },
+    "tests.test_event::test_event_join_with_func": {
+     "pass": 200
+    },
+    "tests.test_event::test_event_as_handler": {
+     "pass": 200
+    },
+    "tests.test_led::test_neopixels_color_and_brightness": {
+     "pass": 200
+    },
+    "tests.test_led::test_neopixels_color_and_brightness_no_auto": {
+     "pass": 200
+    },
+    "tests.test_led::test_neopixels_color": {
+     "pass": 200
+    },
+    "tests.test_led::test_neopixels_deadlock": {
+     "skip": 200
+    },
+    "tests.test_led::test_animation_error": {
+     "pass": 200
+    },
+    "tests.test_led::test_neopixels_rainbow": {
+     "pass": 200
+    },
+    "tests.test_led::test_neopixels_rainbow_fade": {
+     "pass": 200
+    },
+    "tests.test_led::test_breathe": {
+     "pass": 198,
+     "fail": 2
+    },
+    "tests.test_led::test_breathe_fade": {
+     "pass": 200
+    },
+    "tests.test_led::test_blink": {
+     "pass": 200
+    },
+    "tests.test_led::test_blink_fade": {
+     "pass": 199,
+     "fail": 1
+    },
+    "tests.test_led::test_sequence": {
+     "pass": 200
+    },
+    "tests.test_led::test_clock": {
+     "pass": 200
+    },
+    "tests.test_mpd::test_mpd_connect": {
+     "error": 200
+    },
+    "tests.test_mpd::test_mpd_disconnect": {
+     "skip": 200
+    },
+    "tests.test_mpd::test_volume": {
+     "error": 200
+    },
+    "tests.test_mpd::test_toggle_play": {
+     "error": 200
+    },
+    "tests.test_mpd::test_save_playlist": {
+     "error": 200
+    },
+    "tests.test_mpd::test_load_playlist": {
+     "error": 200
+    },
+    "tests.test_mpd::test_playlist": {
+     "error": 200
+    },
+    "tests.test_mpd::test_playlist_find_next_single_album": {
+     "error": 200
+    },
+    "tests.test_mpd::test_playlist_find_next_two_albums": {
+     "error": 200
+    },
+    "tests.test_mpd::test_playlist_find_prev_single_album": {
+     "error": 200
+    },
+    "tests.test_mpd::test_playlist_find_prev_two_albums": {
+     "error": 200
+    },
+    "tests.test_mpd::test_playlist_find_prev_three_albums": {
+     "error": 200
+    },
+    "tests.test_mpr121::test_mpr121_init_default": {
+     "pass": 200
+    },
+    "tests.test_mpr121::test_mpr121_configure": {
+     "pass": 200
+    },
+    "tests.test_mpr121::test_mpr121_filter": {
+     "pass": 200
+    },
+    "tests.test_mpr121::test_mpr121_charge": {
+     "pass": 200
+    },
+    "tests.test_mpr121::test_mpr121_auto_config": {
+     "pass": 200
+    },
+    "tests.test_mpr121::test_mpr121_electrode_data": {
+     "pass": 200
+    },
+    "tests.test_mpr121::test_mpr121_get_baseline": {
+     "pass": 200
+    },
+    "tests.test_mpr121::test_mpr121_set_baseline": {
+     "pass": 200
+    },
+    "tests.test_mpr121::test_mpr121_set_threshold": {
+     "pass": 200
+    },
+    "tests.test_mpr121::test_mpr121_set_threshold2": {
+     "pass": 200
+    },
+    "tests.test_mpr121::test_mpr121_debounce": {
+     "pass": 200
+    },
+    "tests.test_mpr121::test_mpr121_gpio_setup": {
+     "pass": 200
+    },
+    "tests.test_mpr121::test_mpr121_gpio_status": {
+     "pass": 200
+    },
+    "tests.test_mpr121::test_mpr121_gpio_set": {
+     "pass": 200
+    },
+    "tests.test_mpr121::test_mpr121_touched": {
+     "pass": 200
+    },
+    "tests.test_mpr121::test_mpr121_overcurrent": {
+     "skip": 200
+    },
+    "tests.test_mpr121::test_mpr121_out_of_range": {
+     "skip": 200
+    },
+    "tests.test_mpr121::test_mpr121_autoconf_failed": {
+     "skip": 200
+    },
+    "tests.test_mpr121::test_mpr121_autoreconf_failed": {
+     "skip": 200
+    },
+    "tests.test_mpr121::test_mpr121_setup": {
+     "pass": 200
+    },
+    "tests.test_mpr121::test_mpr121_polling": {
+     "pass": 199,
+     "fail": 1
+    },
+    "tests.test_mpr121::test_mpr121_irq": {
+     "pass": 199,
+     "fail": 1
+    },
+    "tests.test_mpr121::test_mpr121_dump": {
+     "pass": 200
+    },
+    "tests.test_util::test_fork": {
+     "pass": 200
+    },
+    "tests.test_util::test_not_raising": {
+     "pass": 200
+    },
+    "tests.test_util::test_on_change": {
+     "pass": 200
+    },
+    "tests.test_util::test_irq_handler": {
+     "pass": 200
+    },
+    "tests.test_util::test_poller": {
+     "pass": 200
+    }
+   }
+  }
+ },
+ "alone": false,
+ "whole": true,
+ "alternate": true,
+ "seconds": 6737.3
+}

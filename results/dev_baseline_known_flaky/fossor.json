@@ -1,0 +1,226 @@
+{
+ "project": "fossor",
+ "install_ok": true,
+ "dev_file": "test",
+ "od_test": "test_max_unique_lines",
+ "runs": 200,
+ "configs": {
+  "baseline": {
+   "runs_done": 200,
+   "gen_first_runs": 0,
+   "od_test": {
+    "pass": 179,
+    "fail": 21,
+    "error": 0
+   },
+   "dev_failing": {
+    "test.test_cli::test_fossor_invalid_kwarg": {
+     "dev_first": 200
+    },
+    "test.test_check_similar_log_errors::test_max_unique_lines": {
+     "dev_first": 21
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "test.test_check_buddyinfo::test_buddyinfo_report": {
+     "pass": 200
+    },
+    "test.test_check_buddyinfo::test_buddyinfo_fragmentation": {
+     "pass": 200
+    },
+    "test.test_check_buddyinfo::test_get_page_size": {
+     "pass": 200
+    },
+    "test.test_check_disk_usage::test_disk_usage": {
+     "pass": 200
+    },
+    "test.test_check_dmesg::test_dmesg": {
+     "pass": 200
+    },
+    "test.test_check_dmesg::test_dmesg_with_start_end_times": {
+     "pass": 200
+    },
+    "test.test_check_listvariables::test_listvariables_no_verbose": {
+     "pass": 200
+    },
+    "test.test_check_listvariables::test_listvariables_verbose": {
+     "pass": 200
+    },
+    "test.test_check_listvariables::test_listvariables": {
+     "pass": 200
+    },
+    "test.test_check_memusage::test_mem_usage": {
+     "pass": 200
+    },
+    "test.test_check_netiface_errors::test_parse_sar": {
+     "pass": 200
+    },
+    "test.test_check_netiface_errors::test_disk_usage": {
+     "pass": 200
+    },
+    "test.test_check_other_users::test_check_other_users": {
+     "pass": 200
+    },
+    "test.test_check_similar_log_errors::test_process_line": {
+     "pass": 200
+    },
+    "test.test_check_similar_log_errors::test_basic_output": {
+     "pass": 200
+    },
+    "test.test_check_similar_log_errors::test_max_unique_lines": {
+     "pass": 179,
+     "fail": 21
+    },
+    "test.test_check_thcount::test_thcount": {
+     "pass": 200
+    },
+    "test.test_cli::test_fossor_help_menu": {
+     "pass": 200
+    },
+    "test.test_cli::test_fossor_extra_kwarg": {
+     "pass": 200
+    },
+    "test.test_cli::test_fossor_invalid_kwarg": {
+     "fail": 200
+    },
+    "test.test_fossor::test_convert_simple_type": {
+     "pass": 200
+    },
+    "test.test_fossor::test_plugin_whitelist": {
+     "pass": 200
+    },
+    "test.test_fossor::test_plugin_blacklist": {
+     "pass": 200
+    },
+    "test.test_plugin_import::test_plugin_import_by_module": {
+     "pass": 200
+    },
+    "test.test_plugin_import::test_plugin_import_by_path": {
+     "pass": 200
+    },
+    "test.test_plugin_multiprocessing::test_one_fail_both_short_and_long_running_plugin": {
+     "pass": 200
+    },
+    "test.test_plugin_multiprocessing::test_timeout_exception_and_success_for_plugins": {
+     "pass": 200
+    },
+    "test.test_plugin_multiprocessing::test_long_running_plugin_verbose": {
+     "pass": 200
+    },
+    "test.test_plugin_multiprocessing::test_long_running_plugin": {
+     "pass": 200
+    },
+    "test.test_plugin_multiprocessing::test_short_running_plugin": {
+     "pass": 200
+    },
+    "test.test_plugin_notification::test_crash_verbose": {
+     "pass": 200
+    },
+    "test.test_plugin_notification::test_crash_not_verbose": {
+     "pass": 200
+    },
+    "test.test_plugin_process_cleanup::test_shell_call_properly_kills": {
+     "pass": 200
+    },
+    "test.test_plugin_process_cleanup::test_shell_call_is_needed_to_kill": {
+     "pass": 200
+    },
+    "test.test_report::test_create_box_seperator": {
+     "pass": 200
+    },
+    "test.test_report::test_create_box_middle": {
+     "pass": 200
+    },
+    "test.test_report::test_create_box": {
+     "pass": 200
+    },
+    "test.test_report::test_create_generic_report": {
+     "pass": 200
+    },
+    "test.test_report::test_truncation": {
+     "pass": 200
+    },
+    "test.test_report_json::test_json_report": {
+     "pass": 200
+    },
+    "test.test_style::test_no_popen_usage": {
+     "pass": 200
+    },
+    "test.test_style::test_has_license": {
+     "pass": 200
+    },
+    "test.test_utils_anomaly_detection::test_rare_distribution": {
+     "pass": 200
+    },
+    "test.test_utils_anomaly_detection::test_within_three_sigma": {
+     "pass": 200
+    },
+    "test.test_utils_anomaly_detection::test_outside_two_and_three_sigma": {
+     "pass": 200
+    },
+    "test.test_utils_anomaly_detection::test_outside_two_and_three_2_sigma": {
+     "pass": 200
+    },
+    "test.test_utils_anomaly_detection::test_outside_third_sigma": {
+     "pass": 200
+    },
+    "test.test_utils_filetools::test_get_first_last_lines": {
+     "pass": 200
+    },
+    "test.test_utils_filetools::test_get_first_last_lines_empty_line": {
+     "pass": 200
+    },
+    "test.test_utils_filetools::test_get_first_last_lines_almost_empty": {
+     "pass": 200
+    },
+    "test.test_utils_filetools::test_get_current_line": {
+     "pass": 200
+    },
+    "test.test_utils_filetools::test_get_previous_line": {
+     "pass": 200
+    },
+    "test.test_utils_filetools::test_gettimestamp": {
+     "pass": 200
+    },
+    "test.test_utils_filetools::test_binary_search": {
+     "pass": 200
+    },
+    "test.test_utils_filetools::test_binary_search_malformed": {
+     "pass": 200
+    },
+    "test.test_utils_filetools::test_get_logs_in_time_range": {
+     "pass": 200
+    },
+    "test.test_utils_misc.TestTimeWithinRange::test_after_range": {
+     "pass": 200
+    },
+    "test.test_utils_misc.TestTimeWithinRange::test_before_range": {
+     "pass": 200
+    },
+    "test.test_utils_misc.TestTimeWithinRange::test_is_none": {
+     "pass": 200
+    },
+    "test.test_utils_misc.TestTimeWithinRange::test_within_range": {
+     "pass": 200
+    },
+    "test.test_utils_misc::test_get_variables": {
+     "pass": 200
+    },
+    "test.test_utils_misc::test_common_path_found": {
+     "pass": 200
+    },
+    "test.test_utils_misc::test_common_path_is_not_found": {
+     "pass": 200
+    },
+    "test.test_variable_other_users::test_other_users": {
+     "pass": 200
+    }
+   }
+  }
+ },
+ "alone": false,
+ "whole": true,
+ "alternate": true,
+ "seconds": 7963.3
+}

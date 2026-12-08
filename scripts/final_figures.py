@@ -64,7 +64,7 @@ def krun():
         ax.plot(list(K), ys, "-", color=style[name], lw=1.5, marker="o", ms=2.4)
         ax.text(10.3, ys[-1] + dy[name], f"{name} ({ys[-1]})", va="center", fontsize=7, color="#222222")
     ax.set_xlim(1, 13.6); ax.set_xticks(list(K)); ax.set_ylim(0, len(seqs) * 0.85)
-    ax.set_xlabel("Check runs k (a test is kept if it passes all k)"); ax.set_ylabel("Tests kept (of 253)")
+    ax.set_xlabel("Check runs k (a test is kept if it fails none of k)"); ax.set_ylabel("Tests kept (of 253)")
     ax.grid(axis="y", color="#e6e6e6", lw=0.5); ax.set_axisbelow(True)
     fig.tight_layout(pad=0.3); fig.savefig(f"{OUT}/fig_krun.pdf"); plt.close(fig)
     json.dump({"flaky_tests": len(seqs), "k": list(K), **curves}, open(f"{ROOT}/results/krun_curves.json", "w"), indent=1)
