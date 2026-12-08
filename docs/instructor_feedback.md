@@ -42,3 +42,16 @@ Prof. Shi's comments, paraphrased, with what they mean for Progress Report 2:
 4. Counting error: "72 LLM suites" does not match 36 + 24. Correct numbers are 60 LLM suites (36 on October 1, 24 on October 22) plus 12 human suites, 72 suites in all.
 5. Define the condition acronyms (AG-S, OS-S, OS-H, TP-S, PL-S) in the text and tables.
 6. The next steps do not address the main concern (too few flaky tests). Adjust the plan instead of forging ahead.
+
+# Final report requirements (Prof. Shi's comments on Progress Report 3 and the "Final Report Notes" slide, relayed December 3, 2026)
+
+Content: keep RQ1 to RQ4 and both experiments, and make sure the report explains (1) that there are two experiments,
+the library study on ordinary code and the known flaky code study on 41 projects known to be flaky, and how they
+differ; (2) why the known flaky projects flake (the nondeterminism is in the code under test, 35 of 41 through
+randomness) and why the libraries do not; (3) the test setup of each study, side by side.
+Writing: link scripts, code, and data with how to run them; one term per concept; numbers consistent between text and
+tables (decimals, thousands commas); no screenshots of code; RQs that are not yes or no questions, with the reasoning
+behind each answer; tables and figures that highlight the findings, table captions above and figure captions below,
+every one referenced; right aligned, sorted numbers; vector figures; statistical tests for noisy results; consistent,
+sorted references with authors, title, venue, and year; proofread everything. Where each is addressed: `final/`
+(Sections 3.2, 3.3, Tables 1 and 2, Section 8 and its table).

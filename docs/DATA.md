@@ -333,3 +333,32 @@ is used); `quality_fixtures_od` the order dependent arm with M1/M2. Aggregate wi
   inside the whole developer test directory, 30 shuffled runs per combination.
 - `results/gruber/repro_od_random/`: reproduction of the seeded random draw of 45 order dependent candidates;
   `results/gruber/repro_od_wrongtest/`: the 8 by name results that had used a test from an older list (superseded).
+
+## Final report additions (December 2026)
+
+Run ids and purposes of every run below are in `logs/runs_final.txt`. The report is `final/final.tex` (inputs
+`related.tex`, `design.tex`, `results.tex`), built with `tectonic final.tex` or `latexmk -pdf final.tex`.
+
+- `results/final_noreseed/<project>.json`: `matched_run.py --mode noreseed`, every held out and order dependent arm
+  suite with a flaky test, 200 runs as the main protocol except that odd (shuffled) runs pass
+  `--randomly-dont-reset-seed`, so pytest-randomly does not reseed the generators before each test.
+- `results/final_forked/<project>.json`: `matched_run.py --mode forked`, the same suites with pytest-forked 1.6.0, every
+  test in its own forked process, which removes order dependence through interpreter state.
+- `results/final_fixtures/<project>.json`: M2+ copies (`<model>_<prompt>isoplus_<k>`, `mitigations/isoplus_conftest.py`)
+  of every suite with a flaky test and of held out samples 1 and 2 (to count broken stable tests), and cleaner patch
+  copies (`<model>_<prompt>clean_<k>`, `mitigations/cleaner_conftest.py` plus `cleaners.json`). Suite lists:
+  `results/final_suites_{main,isoplus,clean,breakage}.json`, written by `scripts/make_final_copies.py`.
+- `results/final_clock/docci.json`: docci suites with `mitigations/clock_conftest.py`, the clock frozen
+  (`*_heldoutfrozen_<k>`) or advancing 2 seconds per read (`*_heldouttick_<k>`); list `results/final_suites_clock.json`.
+- `results/quality_strict/<project>.json`: `e2_quality.py --drop results/strict_drop_<set>.json`, mutation score
+  without the tests that failed at least once in their 200 runs (`scripts/strict_drop.py`).
+- `results/gruber/matched_projects_od_random.txt`, `results/matched_od_random/`, `results/quality_od_random/`,
+  `results/od_devsuite_random*/`: the 10 projects of the random order dependent batch, run like the first 17.
+- `results/dev_randomness_source.json`: for each of the 35 known flaky projects whose developer test flips through
+  randomness, whether the code under test (13), the test's own inputs (20), or both (2) draw the random numbers,
+  classified by reading each test.
+- `results/code_nondeterminism.json`: `scripts/code_nondeterminism.py`, static scan of the code under test of both
+  studies (Table 2 of the report).
+- `results/krun_curves.json`, `final/figs/*.pdf`: `scripts/final_figures.py`, the vector figures.
+- `results/final_numbers.json`: `scripts/final_numbers.py`, every number of the final report that comes from the
+  December runs (diagnosis by mode, M2+, cleaner patch, clock control, strict mutation score).
