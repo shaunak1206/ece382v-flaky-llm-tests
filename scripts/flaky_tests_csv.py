@@ -12,7 +12,7 @@ polluter. M1/M2 copies are left out (they rerun the same tests).
 import csv, glob, json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ARMS = [("matched_heldout", "held out"), ("matched_od", "order dependent arm"), ("matched_guard3cl", "guard v3"),
+ARMS = [("matched_heldout", "held out"), ("matched_od", "order dependent arm"), ("matched_od_random", "order dependent arm"), ("matched_guard3cl", "guard v3"),
         ("matched_guard3gpt", "guard v3"), ("matched", "Progress Report 2"), ("matched_guard", "Progress Report 2"),
         ("matched_guard3", "Progress Report 2"), ("matched_mitig", "Progress Report 2")]
 

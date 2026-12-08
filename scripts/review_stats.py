@@ -151,7 +151,7 @@ def library():
 def devbase(d=f"{ROOT}/results/dev_baseline_known_flaky"):
     if not os.path.isdir(d):
         return None
-    tot = collections.Counter(); per = {}; pp = {}
+    tot = collections.Counter(); per = {}; pp = {}; devn = {}
     for f in sorted(os.listdir(d)):
         if not f.endswith(".json"):
             continue
@@ -175,6 +175,7 @@ def devbase(d=f"{ROOT}/results/dev_baseline_known_flaky"):
             if nm(t) != sel:
                 key = "selecting file" if fileof(t) in selfiles else "other files"
                 tot[f"tests in {key}"] += 1; tot[f"flaky in {key}"] += t in other
+        devn[j["project"]] = (len(other), sum(nm(t) != sel for t in ran))
         if files:
             pp[j["project"]] = (len({fileof(t) for t in other}), len(files))
         per[j["project"]] = {"runs": c["runs_done"], "tests": len(ran), "flaky": len(flaky), "flaky other": len(other),
@@ -199,6 +200,17 @@ def devbase(d=f"{ROOT}/results/dev_baseline_known_flaky"):
     g = [sum(gen[p][0] for p in ps), sum(gen[p][1] for p in ps)]
     tot["projects with other tests"] = len(ps)
     tot["generated same rule same projects"] = g
+    # per-project sign test: is the generated flip rate above or below the developer one (other tests)?
+    from scipy.stats import binomtest
+    hi = lo = 0
+    for pr in ps:
+        dn = devn[pr]; gr = gen[pr][0] / gen[pr][1] if gen[pr][1] else None
+        if gr is None or not dn[1]:
+            continue
+        dr = dn[0] / dn[1]
+        hi += gr > dr; lo += gr < dr
+    tot["projects generated rate higher/lower"] = [hi, lo]
+    tot["sign p projects"] = binomtest(hi, hi + lo).pvalue if hi + lo else None
     tot["fisher p same rule"] = fisher_exact([[g[0], g[1] - g[0]], [tot["flaky other"], tot["tests other"] - tot["flaky other"]]])[1]
     return {"total": dict(tot), "projects": per}
 
