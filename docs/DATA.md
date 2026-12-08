@@ -200,7 +200,7 @@ From `scripts/humanize_reset_check.py`. `as_generated` and `with_reset_fixture` 
 `humanize.i18n.deactivate()` around every test.
 
 
-## Progress Report 3 additions
+## November 2026 additions
 
 ### Held out sample: `matched/<project>/<model>_heldout_<k>/`, `results/matched_heldout/<project>.json`
 Eight new plain suites per model and project (k = 1..8), all four models through one pasted source pipeline
@@ -256,7 +256,7 @@ human and LLM test functions use it, the share, and which of those flipped.
 `your_order_dependent`, then `python scripts/kappa.py` writes `results/root_causes/blind/kappa.json`.
 
 ### Generation logs: `results/claude_calls.jsonl`, `results/openai_calls.jsonl`, `logs/`
-One line per generated suite with token usage. `scripts/gen_jobs.py` writes the Progress Report 3 job list and
+One line per generated suite with token usage. `scripts/gen_jobs.py` writes the November 2026 job list and
 runs it with a spend cap; its logs are in `logs/`.
 
 ### Interim LLM relabel: `results/root_causes/blind/llm_labels.csv`, `results/root_causes/blind/kappa_llm_labels.json`
@@ -286,7 +286,7 @@ arm (HikLoad), and the GPT order dependent arm. They cover kept and removed flak
 `quality_fixtures` the M1/M2 copies of held out samples 1 and 2 for all models (`--fixtures`, the copy's conftest
 is used); `quality_fixtures_od` the order dependent arm with M1/M2. Aggregate with `scripts/quality_summary.py <dirs>`.
 
-### Other Progress Report 3 files
+### Other November 2026 files
 
 - `results/kindle_check/`: kindle-maker A/B, the original Sonnet suite and a copy with `uuid4()` folder names
   (`matched/kindle-maker/sonnet_kmuuid_5/README.txt`), 200 runs each.
@@ -371,3 +371,22 @@ Run ids and purposes of every run below are in `logs/runs_final.txt`. The report
   projects), and the developer baseline (`devbase`, with the same-file split and the same-rule Fisher test).
 - `results/feature_flakiness_heldout.json`: `scripts/feature_flakiness_matched.py`, the feature table (Fisher's exact
   test per feature over held-out files).
+
+## Where each number in the final report comes from
+
+| Report item | Script | Output |
+|---|---|---|
+| Table 1 (subjects, numeric stack, developer test functions) | `scripts/code_nondeterminism.py`, `results/dev_randomness_source.json` | `results/code_nondeterminism.json` |
+| Table 2 generated rows, file-order rates | `scripts/report3_numbers.py`, `scripts/review_stats.py` (`cluster`, `file_order`) | `results/report3_numbers.json`, `results/review_stats.json` |
+| Table 2 library rows | `scripts/review_stats.py` (`library`) | `results/review_stats.json` |
+| Table 2 "Other dev. tests" row, same-rule Fisher test | `scripts/review_stats.py` (`devbase`) | `results/review_stats.json` |
+| Table 3, diagnostic modes | `scripts/final_numbers.py`, `scripts/rule_categories.py` | `results/final_numbers.json` |
+| Table 4 | `scripts/feature_flakiness_matched.py` | `results/feature_flakiness_heldout.json` |
+| Table 5, fixture sign tests | `scripts/report3_numbers.py`, `scripts/final_numbers.py` (`strict`), `scripts/review_stats.py` (`fixtures`) | `results/final_numbers.json`, `results/review_stats.json` |
+| Fixture cost (broken, made flaky) | `scripts/fixture_effects.py` | `results/fixture_effects.json` |
+| Fixture run time | `scripts/fixture_runtime.py` | `results/fixture_runtime.json` |
+| Library fixtures | `scripts/library_fixtures_summary.py` | `results/library_fixtures_summary.json` |
+| Guard prompt | `scripts/report3_numbers.py`, `scripts/quality_summary.py` | `results/report3_numbers.json`, `results/quality_summary_all.json` |
+| Figure 1 | `scripts/krun_measured.py`, `scripts/final_figures.py` | `results/krun_curves.json`, `final/figs/fig_krun.pdf` |
+| Kappa of the rule | `scripts/kappa.py` | `results/root_causes/blind/` |
+| Inside the developer suite | `scripts/final_numbers.py` (`devsuite`) | `results/final_numbers.json` |

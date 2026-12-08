@@ -18,7 +18,7 @@ of the fixtures, file order only prevalence, and root causes counted by file.
 Writes results/review_stats.json and prints it.
   python scripts/review_stats.py
 """
-import collections, json, os, random, sys
+import collections, glob, json, os, random, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -184,12 +184,22 @@ def devbase(d=f"{ROOT}/results/dev_baseline_known_flaky"):
         tot["projects flaky other"] += bool(other); tot["selecting test flips"] += any(
             t.split("::")[-1].split("[")[0] == sel for t in flaky)
     tot["files ci"] = boot({p: v for p, v in pp.items() if v[1]})
-    # generated tests counted by the developer rule (passes in any run): the 22,015 kept plus the
-    # 253 - 192 flipping tests that fail run 0 (results/krun_curves.json), against the developer tests
+    # generated held-out tests counted by the developer rule (passes in some run: stable or flaky, not
+    # always-skip or always-fail), on the projects that have other developer tests, against those tests
     from scipy.stats import fisher_exact
-    flip = json.load(open(f"{ROOT}/results/krun_curves.json"))["flaky_tests"]; kept = 22015 + flip - 192
-    tot["generated same rule"] = [flip, kept]
-    tot["fisher p same rule"] = fisher_exact([[flip, kept - flip], [tot["flaky other"], tot["tests other"] - tot["flaky other"]]])[1]
+    gen = collections.defaultdict(lambda: [0, 0])
+    for f in glob.glob(f"{ROOT}/results/matched_heldout/*.json"):
+        j = json.load(open(f))
+        for sid, s in j["suites"].items():
+            if "_heldout_" in sid:
+                for v in s.get("tests", {}).values():
+                    if v.get("kind") in ("flaky", "stable"):
+                        gen[j["project"]][1] += 1; gen[j["project"]][0] += v["kind"] == "flaky"
+    ps = [p for p in pp]
+    g = [sum(gen[p][0] for p in ps), sum(gen[p][1] for p in ps)]
+    tot["projects with other tests"] = len(ps)
+    tot["generated same rule same projects"] = g
+    tot["fisher p same rule"] = fisher_exact([[g[0], g[1] - g[0]], [tot["flaky other"], tot["tests other"] - tot["flaky other"]]])[1]
     return {"total": dict(tot), "projects": per}
 
 
