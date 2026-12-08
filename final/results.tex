@@ -1,0 +1,346 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{RQ1: How often are LLM written tests flaky?}
+\label{sec:rq1}
+
+\textbf{Library study.} Table~\ref{tab:libprev} gives every condition. On ordinary libraries LLM written tests are about as rarely flaky as developer tests: 15 of 8,368 kept generated tests (0.18\%) against 5 of 5,587 developer tests (0.09\%, Fisher's exact test $p = 0.25$), although every generated test ran 600 times and every developer test 200 times. One condition stands out, plain GPT~4.1 mini, whose 10 flaky tests are cases of three humanize test functions that change the active translation and never restore it, one bug repeated (Section~\ref{sec:rq2}). Without it the generated rate is 0.07\% ($p = 0.75$). The other generated flips are rare: two tenacity tests compare clock arithmetic at an exact boundary (6 and 2 failures in 600 runs) and three one shot Haiku tests depend on the time.
+
+\begin{table}[t]
+\caption{Library study: kept tests per condition and how many flipped in 600 reruns (developer tests: 200). Flaky \% with a 95\% Wilson interval. Rows are sorted by flaky \%.}
+\label{tab:libprev}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+Condition & Tests & Flaky & Flaky \% & 95\% CI \\
+\midrule
+PL-G4 & 900 & 10 & 1.11 & 0.60--2.03 \\
+OS-H & 1,595 & 3 & 0.19 & 0.06--0.55 \\
+PL-G5 & 852 & 1 & 0.12 & 0.02--0.66 \\
+Developer & 5,587 & 5 & 0.09 & 0.04--0.21 \\
+AG-S & 1,511 & 1 & 0.07 & 0.01--0.37 \\
+OS-S & 1,406 & 0 & 0.00 & 0.00--0.27 \\
+PL-S & 1,191 & 0 & 0.00 & 0.00--0.32 \\
+TP-S & 913 & 0 & 0.00 & 0.00--0.42 \\
+\midrule
+All generated & 8,368 & 15 & 0.18 & 0.11--0.30 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Known flaky code study.} On code with a known flaky developer test, every model writes flaky tests (Table~\ref{tab:heldout}, Figure~\ref{fig:prevalence}). Of the 1,281 held out suites that imported, 85 (6.6\%) have a kept flaky test: 2.4\% of Sonnet, 4.7\% of Haiku, 6.8\% of GPT~5.4 mini, and 12.9\% of GPT~4.1 mini suites, 192 kept flaky tests in all. One suite (GPT~5.4 mini, spreading\_dye\_sampler) never terminates and is left out. The developer flaky test, run 200 times alone as a control in the same jobs, flipped in all 41 projects, so the nondeterminism was present while the generated suites ran.
+
+\begin{table}[t]
+\caption{Known flaky code study, held out sample: 41 projects, 8 plain suites per model, 200 runs per suite. Suites counts suites that imported; Kept counts tests that passed the filter run; Suites w.\ flaky counts suites with at least one kept flaky test, with a 95\% Wilson interval; Proj.\ is the number of projects those suites come from. Rows are sorted by the share of suites.}
+\label{tab:heldout}
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{Xrrrrrrr}
+\toprule
+Model & Suites & Kept & \multicolumn{3}{c}{Suites w.\ flaky} & Proj. & Flaky \\
+ & & & n & \% & 95\% CI & & tests \\
+\midrule
+Sonnet 5.5 & 328 & 6,898 & 8 & 2.4 & 1.2--4.7 & 6 & 18 \\
+Haiku 5.5 & 319 & 6,981 & 15 & 4.7 & 2.9--7.6 & 8 & 34 \\
+GPT 5.4 mini & 324 & 4,114 & 22 & 6.8 & 4.5--10.1 & 10 & 70 \\
+GPT 4.1 mini & 310 & 4,022 & 40 & 12.9 & 9.6--17.1 & 10 & 70 \\
+\midrule
+All & 1,281 & 22,015 & 85 & 6.6 & 5.4--8.1 & 19 & 192 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_prevalence.pdf}
+\caption{Share of held out suites with a kept flaky test, per model, plain and with the fixtures M1 and M2 added after generation (Section~\ref{sec:rq4}). Bars are 95\% Wilson intervals and numbers are suites. The models differ on suites, but the pre registered project level test finds no significant pair (Table~\ref{tab:prereg}); both fixtures lower every model.}
+\label{fig:prevalence}
+\end{figure}
+
+\textbf{Are the models different?} On suites the gap looks large: GPT~4.1 mini has a kept flaky test in 12.9\% of its suites against 2.4\% for Sonnet (Fisher $p < 0.001$). But suites of one project share their code, and each model's flaky suites come from only 6 to 10 of the 41 projects. Our pre registered test therefore compares projects (Table~\ref{tab:prereg}): no pair is significant after the Bonferroni correction, and the most lopsided split is 2 : 6 projects (Sonnet against GPT~4.1 mini, $p = 0.29$). The suite level gap is real for these projects, but we cannot claim it generalizes to other projects.
+
+\begin{table}[t]
+\caption{Pre registered comparison of models: exact sign test over the projects in which only one of the two models has a kept flaky held out suite. Significant at $p < 0.0083$. Rows are sorted by $p$.}
+\label{tab:prereg}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{Xrrr}
+\toprule
+Pair & Only first & Only second & $p$ \\
+\midrule
+Sonnet, GPT~4.1 mini & 2 & 6 & 0.29 \\
+Sonnet, GPT~5.4 mini & 3 & 7 & 0.34 \\
+Sonnet, Haiku & 2 & 4 & 0.69 \\
+Haiku, GPT~4.1 mini & 3 & 5 & 0.73 \\
+Haiku, GPT~5.4 mini & 5 & 7 & 0.77 \\
+GPT~5.4 mini, GPT~4.1 mini & 6 & 6 & 1.00 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{How often the flaky tests fail.} Most flaky generated tests pass most of the time (Table~\ref{tab:failfreq}). The median kept flaky test fails in 19 of 200 runs, and 25 fail in fewer than 1\% of runs. Such a test passes a one run filter almost always, which is why the filter keeps it.
+
+\begin{table}[t]
+\caption{Kept flaky held out tests by the share of their 200 runs that fail, and the median and interquartile range of failed runs}
+\label{tab:failfreq}
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & $<$1\% & 1--5\% & 5--20\% & 20--50\% & $\ge$50\% & Median (IQR) \\
+\midrule
+Sonnet 5.5 & 0 & 4 & 3 & 11 & 0 & 42 (18--47) \\
+Haiku 5.5 & 6 & 11 & 15 & 1 & 1 & 11 (2--20) \\
+GPT 5.4 mini & 5 & 3 & 45 & 17 & 0 & 19 (16--39) \\
+GPT 4.1 mini & 14 & 18 & 11 & 16 & 11 & 14 (2--68) \\
+\midrule
+All & 25 & 36 & 74 & 45 & 12 & 19 (5--47) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%ODARM
+
+\textbf{Inside the developer's suite.} A generated suite is meant to join the developer's tests, so for every project of the order dependent arm we ran each plain suite inside the developer test file that holds the order dependent test, 60 times in new random orders, and as a control the same suite alone with the same seeds (\texttt{od\_devsuite.py}; Table~\ref{tab:devsuite}). The interference goes both ways. Two GPT~4.1 mini suites make the QTAF developer test \texttt{test\_assert\_datadrive} fail whenever they run first, and across QTAF's whole developer test directory they break 14 developer tests in 5 files. In the other direction, developer tests make stable generated tests flip, in all four models: 52 generated tests that never flip alone flip next to the developer file, all confirmed by the same seed control, 33 of them polluted by one HikLoad developer test that changes the configuration module. So a suite run alone understates its order dependence in a real project.
+
+
+\begin{table}[t]
+\caption{Generated plain suites run inside the developer test file of the order dependent arm projects, 60 shuffled runs per combination, and inside the whole developer test directory, 30 runs per combination. First 17: the projects of Progress Report 3; random 10: the random batch.}
+\label{tab:devsuite}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{Xrr}
+\toprule
+ & First 17 & Random 10 \\
+\midrule
+Combinations run & 263 & DEVR1 \\
+Developer tests that fail only after a generated file & 1 & DEVR2 \\
+\quad in the whole developer directory & 14 & DEVR3 \\
+Generated tests stable alone that flip combined & 52 & DEVR4 \\
+\quad confirmed by the same seed control & 52 & DEVR5 \\
+Developer order dependent test with a changed rate & 3 & DEVR6 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+%DEVSUITE
+
+\begin{tcolorbox}[colback=gray!6,colframe=gray!45,boxrule=0.4pt,left=3pt,right=3pt,top=2pt,bottom=2pt]
+\small\textbf{Answer to RQ1.} On ordinary libraries, LLM written tests are about as rarely flaky as developer tests (0.18\% against 0.09\% of tests), because the code under test gives them little nondeterminism to inherit. On code with a known flaky developer test, every model ships flaky tests through a one run filter, in 2.4\% (Sonnet) to 12.9\% (GPT~4.1 mini) of suites, and the typical flaky test fails in about 1 of 10 runs, so one run cannot catch it. The models differ on suites, but with flaky suites concentrated in 6 to 10 projects per model, the project level test cannot confirm a ranking.
+\end{tcolorbox}
+
+\subsection{RQ2: Why do they flip?}
+\label{sec:rq2}
+
+\textbf{Categories.} Table~\ref{tab:rulecats} gives the cause of each kept flaky held out test, by model. The categories come from a fixed rule over the diagnosis runs (\texttt{rule\_categories.py}): first, mechanisms we read in the code (rambutan3's object hash, docci's clock, kindle-maker's folders, and pytest-randomly reseeding in three projects); then a polluter confirmed in 10 runs means order dependency; a test that fails alone is randomness (salted hash if it fails only with a varied hash seed); and a test that never failed in the search is order dependent if it never failed in file order, otherwise randomness. On the 72 records of our first round that have a human label and a diagnosis, the rule agrees with the human labels at kappa 0.80 (86\%). Our two human labelers agree with each other at kappa 0.81 on category and 0.94 on order dependence (78 records), and 9 of their 11 disagreements are cuckoopy tests that depend on both the salted string \texttt{hash()} and an unseeded \texttt{random.choice}.
+
+\begin{table}[t]
+\caption{Root causes of the 192 kept flaky held out tests, by model, from the fixed rule over the diagnosis runs. Rows are sorted by total.}
+\label{tab:rulecats}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+ & Sonnet & Haiku & GPT 5.4 & GPT 4.1 & All \\
+\midrule
+Test order dependency & 2 & 17 & 61 & 4 & 84 \\
+Randomness, unseeded & 4 & 9 & 0 & 45 & 58 \\
+Time (clock) & 0 & 0 & 7 & 11 & 18 \\
+Randomness, salted hash & 1 & 6 & 1 & 7 & 15 \\
+Other (folder name collision) & 11 & 0 & 0 & 0 & 11 \\
+Unstable object hash & 0 & 2 & 1 & 3 & 6 \\
+\midrule
+Total & 18 & 34 & 70 & 70 & 192 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%DIAG
+
+\textbf{Each model fails in its own way.} The causes split by model far more than the rates do.
+\begin{itemize}
+\item \emph{GPT~5.4 mini changes the package.} 61 of its 70 kept flaky tests are order dependent, and 53 have a confirmed polluter that deletes the package from \texttt{sys.modules}, puts a fake submodule there and reloads the package, or leaves an attribute on it, in 7 projects. Listing~\ref{lst:reload} shows one. None of the 53 fails in file order, so a pipeline that runs the file as written never sees them.
+\item \emph{GPT~4.1 mini leaves randomness unseeded.} 52 of its 70 are randomness (unseeded or salted hash), and most fail alone: the code under test draws random numbers the test does not control, and 21 come from one spreading\_dye\_sampler pattern that asserts on a single random walk.
+\item \emph{Haiku is a mix}: half of its flaky tests (17) are one jmcm suite that reloads the package, and the rest are randomness and unstable hashes in seven other projects.
+\item \emph{Sonnet's few flaky tests are mostly one fixture.} 11 of its 18 come from one kindle-maker suite whose fixture names a temporary folder after \texttt{id(object())} (Listing~\ref{lst:kindle}). CPython reuses that address, so two tests can get the same folder name while the first folder still exists. A copy of the suite that uses \texttt{uuid4()} instead had no flaky test in 200 runs, against 20 in the original run beside it.
+\item \emph{Both GPT models write clock tests in docci} (18 tests): they save one workbook twice and compare the bytes, which differ when the saves straddle a timestamp boundary.
+\end{itemize}
+
+\begin{lstlisting}[language=Python,caption={An order dependent polluter and victim written by GPT~5.4 mini (torch-embed-sim, held out sample 3, condensed). \texttt{monkeypatch} restores \texttt{sys.modules}, but the reloaded package keeps the fake class until another test reloads it, so the victim fails in 62 of 200 runs, only in shuffled runs.},label={lst:reload},float=t]
+def _reload_package_with_submodule(monkeypatch, submodule):
+    monkeypatch.setitem(sys.modules,
+        "torch_embed_sim.embedding_sim", submodule)
+    pkg = _import_package()
+    return importlib.reload(pkg)        # polluter, 5 tests call it
+
+def test_embedding_sim_is_accessible_via_from_import():
+    from torch_embed_sim import EmbeddingSim
+    sub = _real_submodule()
+    assert EmbeddingSim is sub.EmbeddingSim   # victim
+\end{lstlisting}
+
+\begin{lstlisting}[language=Python,caption={The fixture behind 11 of Sonnet's 18 kept flaky tests (kindle-maker, held out sample 5). \texttt{id()} is a memory address that CPython reuses, so the ``unique'' folder name repeats.},label={lst:kindle},float=t]
+@pytest.fixture(autouse=True)
+def unique_time(monkeypatch):
+    """Make sure every Ebook gets a unique temp dir name."""
+    counter = itertools.count(1)
+    base = "kmtest_{}_".format(id(object()))
+    fake_time = SimpleNamespace(time=lambda: base + str(next(counter)))
+    monkeypatch.setattr(ebooklib, "time", fake_time)
+\end{lstlisting}
+
+\textbf{Where the nondeterminism comes from.} Sorting the 192 tests by where the nondeterminism lives ties RQ2 back to the subjects (Section~\ref{sec:whyflaky}). 95 are created by the generated tests themselves: order dependence between them (84) and the folder collision (11). 79 are inherited from the code under test, randomness or hashing that the test exposes rather than creates; some are bugs in the code, such as fistro's invalid dates and rambutan3's unstable hash. 18 compare two timestamped saves. So the known flaky projects make generated tests flaky in two ways: their code draws random numbers that a test must seed to control, and their packages keep module level state that a test can change. The libraries of the library study offer little of either, and there the only notable cause is the same second mechanism, GPT~4.1 mini changing humanize's global translation.
+
+\textbf{Order dependent projects.} On code whose developer tests depend on order, generated suites run alone are rarely order dependent (Section~\ref{sec:rq1}). GPT~4.1 mini's are the exception, in BT-Tracker, where the project's decorator \texttt{Event.check} assigns \texttt{cls.finished} and so replaces a property of the class with a boolean for the rest of the process. Every later test of an \texttt{Event} object can then fail.
+
+\begin{tcolorbox}[colback=gray!6,colframe=gray!45,boxrule=0.4pt,left=3pt,right=3pt,top=2pt,bottom=2pt]
+\small\textbf{Answer to RQ2.} Flaky LLM written tests flip for two main reasons: they change shared interpreter state that later tests read (84 of 192, test order dependency, mostly GPT~5.4 mini reloading or editing the package), and they call code that draws random numbers without seeding it (79, mostly GPT~4.1 mini). The rest are a clock comparison and one fixture's name collision. Each model has a dominant cause, which is why a single mitigation helps some models and not others (RQ4). The known flaky projects flake for generated tests because their code is random by design and keeps module state; the libraries give neither.
+\end{tcolorbox}
+
+\subsection{RQ3: To what extent do risky test features predict flakiness?}
+\label{sec:rq3}
+
+\textbf{Library study.} Table~\ref{tab:features} counts, for each feature, the test functions that use it and how many of those flipped (\texttt{feature\_flakiness.py}). Developer tests use the risky features and stay stable: none of the 34 functions with unseeded randomness or the 58 that read the real clock flipped, and 54 of the 56 that use threads, processes, or asyncio never flipped (the other 2 are pybreaker tests that flip under load). LLM tests behave the same way. With 4 flaky developer functions and 8 flaky LLM functions, this shows that the features are common in stable tests, not that they are safe.
+
+\begin{table}[t]
+\caption{Library study test functions that use each feature (share of all functions, \%) and how many of those flipped. Developer: 3,077 functions, 4 flaky. LLM: 7,474 functions in all seven generated conditions, 8 flaky. Rows are grouped by cause: randomness, time, concurrency, shared state.}
+\label{tab:features}
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{Xrrrr}
+\toprule
+ & \multicolumn{2}{c}{Developer} & \multicolumn{2}{c}{LLM} \\
+Feature & Use (\%) & Flaky & Use (\%) & Flaky \\
+\midrule
+Calls a random generator & 46 (1.5) & 0 & 138 (1.8) & 1 \\
+\quad without a seed & 34 (1.1) & 0 & 82 (1.1) & 1 \\
+Reads the real clock & 58 (1.9) & 0 & 206 (2.8) & 3 \\
+Sleeps for real & 35 (1.1) & 2 & 107 (1.4) & 0 \\
+Asserts on elapsed time & 4 (0.1) & 0 & 42 (0.6) & 1 \\
+Freezes the clock (freezegun) & 12 (0.4) & 0 & 323 (4.3) & 0 \\
+Threads, processes, or asyncio & 56 (1.8) & 2 & 248 (3.3) & 0 \\
+\quad thread started without join & 2 (0.1) & 0 & 6 (0.1) & 0 \\
+Shares state between tests & 736 (23.9) & 2 & 170 (2.3) & 0 \\
+\quad class or module scoped fixture & 599 (19.5) & 2 & 0 (0.0) & 0 \\
+Setup without teardown & 130 (4.2) & 1 & 0 (0.0) & 0 \\
+Uses \texttt{monkeypatch} & 7 (0.2) & 0 & 133 (1.8) & 3 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Known flaky code study.} To get enough flaky tests we scanned every generated suite of this study that ran 200 times (\texttt{feature\_flakiness\_matched.py}): 36,778 kept test functions in 2,235 suites, of which 131 suites have a kept flaky test (5.9\%). We count suites, because for order dependence the risky feature sits in the polluter, not in the test that fails (Table~\ref{tab:featmatched}).
+
+\begin{table}[t]
+\caption{Known flaky code study suites (plain, guard, held out, and order dependent arm) that contain a test with each feature, and the share of them with a kept flaky test (95\% Wilson interval and number of projects). Without: the share among the other suites. All suites: 131 of 2,235 (5.9\%). Rows are sorted by flaky \%; the indented row is a subset of the row above it.}
+\label{tab:featmatched}
+\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}Xrrrrr}
+\toprule
+Feature in the suite & Suites & Flaky \% & 95\% CI & Proj. & Without \\
+\midrule
+Reloads a module or edits \texttt{sys.modules} & 105 & 24.8 & 17.5--33.8 & 9 & 4.9 \\
+Calls \texttt{hash()} or \texttt{id()} & 58 & 22.4 & 13.6--34.7 & 3 & 5.4 \\
+Uses \texttt{monkeypatch} or \texttt{mock.patch} & 874 & 7.6 & 6.0--9.5 & 20 & 4.8 \\
+Reads the real clock & 30 & 6.7 & 1.8--21.3 & 1 & 5.9 \\
+Sleeps for real & 15 & 6.7 & 1.2--29.8 & 1 & 5.9 \\
+Threads, processes, or asyncio & 23 & 4.3 & 0.8--21.0 & 1 & 5.9 \\
+Calls a random generator & 601 & 3.5 & 2.3--5.3 & 9 & 6.7 \\
+\quad of which without a seed & 171 & 5.8 & 3.2--10.4 & 4 & 5.9 \\
+Writes files outside \texttt{tmp\_path} & 34 & 0.0 & 0.0--10.2 & 0 & 6.0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Four results stand out. \emph{Most flaky functions use none of the features} (220 of 277): their nondeterminism is in the code they call, which a scan of the test cannot see. Suites that call a random generator themselves are \emph{less} often flaky than others (3.5\% against 6.7\%), because those calls are mostly seeded. \emph{Module state is the one strong signal}: a quarter of the suites that reload a module or edit \texttt{sys.modules} are flaky, though the test that fails is usually an ordinary victim, not the one that reloads. \emph{Hashes and patching are weak leads}: the \texttt{hash()} and \texttt{id()} row comes from three projects, and patching is in 39\% of all suites and in the same projects as flaky suites in general. \emph{The classic causes are rare in generated tests}: the clock, sleeps, and concurrency appear in 15 to 30 suites, with one flaky project each, and the clock dependency we found (docci) sits inside a library call the scan cannot see.
+
+\begin{tcolorbox}[colback=gray!6,colframe=gray!45,boxrule=0.4pt,left=3pt,right=3pt,top=2pt,bottom=2pt]
+\small\textbf{Answer to RQ3.} Only weakly. The features that prior work ties to flakiness are common in stable developer and LLM tests, and 220 of 277 flaky generated test functions use none of them, because the nondeterminism they expose lives in the code under test. The one useful signal is a suite that reloads a module or edits \texttt{sys.modules} (24.8\% flaky against 4.9\%), and even there the flaky test is the victim, not the test with the feature. A risk check for generated tests must look at the whole suite and the code under test, not at each test alone.
+\end{tcolorbox}
+
+\subsection{RQ4: How much do cheap mitigations remove, and at what cost?}
+\label{sec:rq4}
+
+\textbf{Fixtures on new suites.} M1 and M2 were frozen before the held out sample was generated and ran unchanged on every held out and order dependent arm suite (Table~\ref{tab:fixtures}, Figure~\ref{fig:prevalence}). Each fixture fixes the models whose cause it targets. M1 takes GPT~4.1 mini, whose flaky tests are mostly randomness, from 40 suites with a kept flaky test to 15, and both Claude models to 4, but GPT~5.4 mini only from 22 to 20. M2 adds the module state reset and takes GPT~5.4 mini from 22 suites to 8 and from 70 kept flaky tests to 9. The effect holds on the 21 untuned projects: GPT~5.4 mini goes from 17 suites to 7 under M2, and Haiku from 9 to 1 under M1.
+
+\begin{table}[t]
+\caption{Suites with a kept flaky test (kept flaky tests in parentheses) with each fixture, 200 runs each. Untuned: the 21 held out projects that no mitigation was derived from.}
+\label{tab:fixtures}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{Xrrr}
+\toprule
+Suites & Plain & M1 & M2 \\
+\midrule
+Sonnet, held out & 8 (18) & 4 (14) & 2 (12) \\
+\quad untuned projects & 6 (16) & 2 (12) & 1 (11) \\
+Haiku, held out & 15 (34) & 4 (20) & 3 (3) \\
+\quad untuned projects & 9 (12) & 1 (1) & 1 (1) \\
+GPT~5.4 mini, held out & 22 (70) & 20 (70) & 8 (9) \\
+\quad untuned projects & 17 (34) & 15 (34) & 7 (8) \\
+GPT~4.1 mini, held out & 40 (70) & 15 (24) & 10 (16) \\
+\quad untuned projects & 20 (31) & 12 (20) & 8 (14) \\
+%FIXOD
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{What the fixtures leave.} Neither reaches state outside the interpreter or the clock: 11 of Sonnet's 12 kept flaky tests under M2 are the kindle-maker folder collisions, 18 of the 25 GPT tests left under M2 are the docci clock tests, and in the order dependent arm M2 leaves GPT~4.1 mini's BT-Tracker tests, whose shared state is a class attribute. Seeding also hides real bugs rather than fixing them: fistro's generator can still produce February 30, it just no longer does so in a test.
+
+%NEWMIT
+
+\textbf{Cost of the fixtures.} Of the 21,581 stable kept held out tests (kept, and never failed in 200 plain runs), M2 broke none and M1 broke 2 limix-lmm GPT tests, whose fixed seed happens to draw data that gives the model NaN values; the order dependent arm lost none. On the library study, M1 and M2 ran on all 84 generated suites (100 shuffled runs each) and broke none of their 8,640 tests. Run time over about 555 suites is unchanged with M1 (ratio 1.00) and 19\% longer with M2, which snapshots and restores state around every test (\texttt{fixture\_runtime.py}). Quality barely moves (Table~\ref{tab:quality}): over held out samples 1 and 2, the pooled mutation score with M1 or M2 equals the plain score for the Claude models and GPT~5.4 mini and is 1.4 points lower for GPT~4.1 mini (41.9\% to 40.5\%), and mean coverage moves by at most 1.2 points.
+
+\begin{table}[t]
+\caption{Quality of held out samples 1 and 2 (82 suites per model), plain and with each fixture: mean line coverage of the target files and pooled mutation score, in \%. Strict counts only kills by tests that never failed in their 200 runs. Rows are sorted by plain mutation score.}
+\label{tab:quality}
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{Xrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Plain} & M1 & M2 & Plain \\
+Model & Cov. & Mut. & Mut. & Mut. & strict \\
+\midrule
+Sonnet & 79.0 & 60.1 & 60.1 & 60.1 & STRICTsonnet \\
+Haiku & 74.9 & 52.8 & 52.8 & 52.8 & STRICThaiku \\
+GPT~5.4 mini & 73.4 & 42.3 & 42.3 & 42.3 & STRICTgpt54 \\
+GPT~4.1 mini & 74.0 & 41.9 & 40.5 & 40.5 & STRICTgpt41 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Guard prompts.} We generated 2 guard v3 suites per model for all 41 projects and compare them with held out samples 1 and 2 from the same pipeline (Table~\ref{tab:guard3}). For the Claude models guard v3 removed every kept flaky test (7 suites to 0) at a cost of 6.5\% (Sonnet) and 12\% (Haiku) of kept tests, with coverage about 1 point lower and the mutation score unchanged; with so few flaky suites the drop is not significant (Fisher's exact test on Haiku's suites $p = 0.059$). For GPT~5.4 mini the prompt removed nothing (4 suites to 6), and one guard suite still deletes the package from \texttt{sys.modules}, although the prompt asks the model to undo any change to module state. For GPT~4.1 mini, the model the prompts were tuned on, guard v3 cut the flaky suites from 12 to 3 but 13 more suites failed to import, and its pooled mutation score fell from 41.9\% to 32.2\%. Over the 56 suite pairs in which both versions keep a test, the score is about the same (43.2\% and 42.6\%), so the cost is suites that fail, not weaker tests.
+
+\begin{table}[t]
+\caption{Guard v3 against the plain prompt, same pipeline, samples 1 and 2 of each, 41 projects. Flaky counts suites with a kept flaky test (kept flaky tests). Cov.\ is mean line coverage and Mut.\ the pooled mutation score, in \%.}
+\label{tab:guard3}
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{Xrrrrr}
+\toprule
+Suites & Imported & Kept & Flaky & Cov. & Mut. \\
+\midrule
+Sonnet plain & 82 & 1,735 & 2 (2) & 79.0 & 60.1 \\
+Sonnet guard v3 & 82 & 1,622 & 0 (0) & 78.4 & 61.1 \\
+Haiku plain & 81 & 1,840 & 5 (21) & 74.9 & 52.8 \\
+Haiku guard v3 & 80 & 1,616 & 0 (0) & 73.7 & 53.2 \\
+GPT 5.4 mini plain & 81 & 1,051 & 4 (6) & 73.4 & 42.3 \\
+GPT 5.4 mini guard v3 & 82 & 1,021 & 6 (25) & 75.0 & 41.3 \\
+GPT 4.1 mini plain & 79 & 1,039 & 12 (24) & 74.0 & 41.9 \\
+GPT 4.1 mini guard v3 & 66 & 923 & 3 (4) & 60.9 & 32.2 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Rerun filters.} Because every outcome is recorded in run order, we can measure what a filter of $k$ runs would have kept, on all 253 flaky held out tests (192 kept and 61 that the one run filter already removed; Figure~\ref{fig:krun}). A filter that reruns the file in its written order helps little: after 10 runs it still keeps 153, and after 20 runs 146. A filter that shuffles each run keeps 63 after 10 runs, and our alternating protocol 84. The difference is GPT~5.4 mini's order dependent tests, which pass every file order run. Even 20 shuffled runs keep 49 tests, the rare randomness flips that fail in under 1\% of runs.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_krun.pdf}
+\caption{Of the 253 flaky held out tests, how many a filter of $k$ runs would keep (pass all $k$ runs), measured on the recorded run sequences. File order uses the even runs, shuffled the odd runs (each a new order), and alternating the runs as they happened. Rerunning the file as written finds little; changing the order finds most.}
+\label{fig:krun}
+\end{figure}
+
+\begin{tcolorbox}[colback=gray!6,colframe=gray!45,boxrule=0.4pt,left=3pt,right=3pt,top=2pt,bottom=2pt]
+%RQ4ANSWER
+\end{tcolorbox}

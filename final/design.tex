@@ -1,0 +1,190 @@
+\section{Study Design}
+\label{sec:design}
+
+\subsection{Research questions}
+\label{sec:rqs}
+We word each question so that our measurements answer it with a number and a mechanism, not with yes or no.
+\begin{description}
+\item[RQ1, prevalence.] How often do LLM written unit tests that pass a one run filter turn out to be flaky, on ordinary libraries and on code whose developer tests are known to be flaky, and how does that compare with developer written tests?
+\item[RQ2, root causes.] Why do the flaky LLM written tests flip, and how do the causes differ between models?
+\item[RQ3, features.] To what extent do the features of a test that prior work ties to flakiness (randomness, the clock, sleeps, concurrency, shared state) tell which LLM written tests flip?
+\item[RQ4, mitigation.] How much of this flakiness do cheap steps in the generate and filter pipeline remove (fixtures added after generation, rules added to the prompt, a stronger filter), and what do they cost in kept tests, test quality, and run time?
+\end{description}
+
+\subsection{Two experiments}
+\label{sec:twostudies}
+We answer the questions with two experiments that differ in the code under test (Table~\ref{tab:studies}).
+\begin{itemize}
+\item \textbf{The library study} runs generated tests on ordinary code: 12 popular Python libraries, next to each library's own developer test suite, which serves as the baseline.
+\item \textbf{The known flaky code study} runs generated tests on code where flakiness is known to happen: 41 projects in which Gruber et al.~\cite{gruber2021} found a flaky developer test that still flips on our runner. Four models write tests for the code that developer test exercises. A separate \emph{order dependent arm} does the same for 27 projects whose flaky developer test depends on test order.
+\end{itemize}
+We ran the library study first. Its generated tests almost never flipped (Section~\ref{sec:rq1}), so a study of why they flip needed code where flakiness is likely, which is the second experiment. The two experiments answer RQ1 for different populations and are never pooled.
+
+\begin{table*}[t]
+\caption{The two experiments side by side. Counts of suites are suites that were generated; Section~\ref{sec:rq1} reports how many imported.}
+\label{tab:studies}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+ & Library study (ordinary code) & Known flaky code study \\
+\midrule
+Question & Are LLM written tests flaky on typical, well tested code? & Are they flaky where the code is known to make tests flip, and why? \\
+Subjects & 12 libraries from the 5,000 most downloaded PyPI packages (Section~\ref{sec:subjects}) & 41 projects with a reproduced flaky developer test from Gruber et al.~\cite{gruber2021}; order dependent arm of 27 projects \\
+Code under test & The library's main modules & The files the flaky developer test calls, found by script and checked by hand \\
+Developer tests & The whole developer suite, as a baseline & Only the flaky developer test, as a control that the flakiness reproduces \\
+Models & Claude Sonnet 5 and 5.5, Claude Haiku 4.5, GPT~5.4 mini, GPT~4.1 mini (Table~\ref{tab:conds}) & Claude Sonnet 5.5, Claude Haiku 5.5, GPT~5.4 mini, GPT~4.1 mini \\
+Prompts & Feature, TestPilot style, and plain; one agent that runs its tests & Plain; guard prompts v1 to v3 (Section~\ref{sec:mitig}) \\
+Suites & 1 per library and condition, 84 generated & 8 per model and project (held out sample, 1,312); 4 per model and project in the order dependent arm (432) \\
+Python, pytest & 3.12, pytest 9.1 & 3.8, pytest 7.4.4, project dependencies of 2021 \\
+Filter run & Run 0, file order, hash seed 0 & Run 0, file order, hash seed 7000 \\
+Reruns per test & 600 (developer tests 200) & 200 \\
+Order in reruns & Every rerun shuffled (pytest-randomly) & Even runs in file order, odd runs shuffled \\
+Other perturbations & New hash seed every run; a quarter of runs in a different time zone, a quarter under stress-ng load & New hash seed every run; stress-ng only in a separate rerun of the 6 projects outside randomness \\
+Why this protocol & Find any nondeterminism, in the style of a flaky test detector & Measure what a generate and filter pipeline ships, which runs the file as written, and separate order from other causes \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Why the known flaky projects flake and the libraries do not}
+\label{sec:whyflaky}
+The two sets of subjects differ in where nondeterminism lives, which is what decides whether a generated test can inherit it. Table~\ref{tab:subjects} compares them, from a static scan of every project (\texttt{code\_nondeterminism.py}) and from reading each developer flaky test.
+
+\begin{table}[t]
+\caption{What separates the two sets of subjects. Numeric stack: a non test module imports NumPy, SciPy, PyTorch, pandas, scikit-learn, or TensorFlow. Developer flaky tests are those that flipped in our runs.}
+\label{tab:subjects}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{Xrr}
+\toprule
+ & Libraries & Known flaky \\
+\midrule
+Projects & 12 & 41 \\
+Use the numeric stack & 0 & 22 \\
+Developer test functions, median & 166 & 17 \\
+Developer flaky tests & 5 of 5,587 & 41 of 41 projects \\
+Flaky developer test caused by randomness & 0 & 35 \\
+\quad drawn by the code under test & -- & 13 \\
+\quad drawn by the test's own inputs & -- & 20 \\
+\quad both & -- & 2 \\
+Other causes of the developer test & 5 & 6 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{The known flaky projects compute with randomness.} Most are small scientific, statistical, or machine learning projects (22 of 41 import the numeric stack, none of the 12 libraries do), with a median of 17 developer tests. Their results are random by design: a sampler, a random walk, a shuffled deck, randomly initialized network weights, or a dataset drawn without a seed. In 35 of the 41 the developer test flips through unseeded randomness. In 13 of them the code under test draws the random numbers itself (for example \texttt{coo} shuffles a list with \texttt{random.shuffle}, \texttt{fistro} draws a year, month, and day separately and can produce February 30), in 20 the developer test builds random inputs and checks the result against a fixed tolerance, which an unlucky draw exceeds (for example 10,000 random orbits in \texttt{keplertools}), and in 2 both happen (\texttt{results/dev\_randomness\_source.json}). The other 6 developer tests flip through the clock (docci), concurrency (event-bus), an asynchronous wait (piripherals), floating point (python-timemarker), and an unstable object hash and a closed source binary (kevinarpe-rambutan3 and kindle-maker, labeled ``other'').
+
+\textbf{The libraries are deterministic for a given input.} They are mature utilities (dates, caching, retrying, formatting, iteration helpers) among the 5,000 most downloaded PyPI packages, with a median of 166 developer tests. They do touch the clock and threads (filelock, schedule, tenacity, pybreaker), but they expose them as parameters, for example a timeout or an injectable clock, so a test controls them. Their developer tests flipped 5 times in 5,587, through test order (arrow) and machine load (pybreaker), not randomness.
+
+\textbf{What this means for generated tests.} A generated test can inherit nondeterminism only from the code it calls or create it itself. On the libraries there is little to inherit. On the known flaky projects a generated test that calls a sampler or trains a small model inherits its randomness unless it seeds the generator, and it can also create order dependence by changing the shared state of the package. Section~\ref{sec:rq2} shows that the flaky generated tests split along these two lines.
+
+\subsection{Subjects}
+\label{sec:subjects}
+\textbf{Library study.} The 12 libraries are arrow, boltons, cachetools, filelock, humanize, more-itertools, pybreaker, schedule, tabulate, tenacity, tinydb, and toolz. We picked them in our pilot and then checked them against a selection rule we wrote afterwards: among the 5,000 most downloaded PyPI packages, a library (not a stub package or pytest plugin) that links a GitHub repository, ships a pure Python wheel, needs at most three dependencies, runs on Python 3.12, and has test files. 1,959 packages pass the rule (\texttt{select\_subjects.py}), and all 12 are among them.
+
+\textbf{Known flaky code study.} A project enters if its flaky developer test \emph{reproduces}: in a fresh Python 3.8 environment at the commit Gruber et al.\ recorded, the test both passes and fails in at most 150 runs alone. Every candidate list was fixed by a rule before any run.
+\begin{enumerate}
+\item The 58 hand labeled tests of Gruber et al.\ that are not order dependent and not caused by the network: 21 reproduced, and we use 17 (two need a download or a web API, and two Hypothesis tests mostly hit the time limit). We call these \emph{the first 17 projects}.
+\item One unlabeled test from each other project with such a test, preferring tests not marked as infrastructure and with a failure rate near one half, and dropping names that point to the network (\texttt{select\_ext.py}): 30 of 176 reproduced, and we use 24 (the other 6 need a network service or hardware).
+\item A time batch, one test per project whose name contains a time, concurrency, or waiting stem (\texttt{select\_time.py}): none of its 16 tests reproduced, even with every package pinned to the date of the commit.
+\item The order dependent arm, one order dependent test per project (\texttt{select\_od.py}). Of 499 eligible projects we took the first 45 by name and then a seeded random sample of 45 of the remaining 454. Such a test reproduces if it both passes and fails when its whole test file runs in a new random order, in at most 60 runs: 17 of the first batch and 10 of the random batch did, 27 projects in all.
+\end{enumerate}
+\texttt{matched\_targets.py} finds the code under test: the project names the flaky developer test uses and the files that define them. We checked every target by hand.
+
+\subsection{Test generation}
+\label{sec:gen}
+\begin{table}[t]
+\caption{Conditions of the library study, one suite per library. All generation is one shot with no test execution, except AG-S. Codes: AG agent, OS one shot, TP TestPilot style, PL plain; S Sonnet, H Haiku, G5 GPT~5.4 mini, G4 GPT~4.1 mini.}
+\label{tab:conds}
+\small
+\begin{tabularx}{\columnwidth}{lXl}
+\toprule
+Code & Model & Prompt \\
+\midrule
+Developer & library developers & none \\
+AG-S & Claude Sonnet 5, agent that runs and fixes its tests & feature \\
+OS-S & Claude Sonnet 5.5 & feature \\
+OS-H & Claude Haiku 4.5 & feature \\
+TP-S & Claude Sonnet 5.5 & TestPilot style \\
+PL-S & Claude Sonnet 5.5 & plain \\
+PL-G5 & GPT 5.4 mini & plain \\
+PL-G4 & GPT 4.1 mini & plain \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Generation is basic on purpose: one prompt, one answer, no execution feedback, the setting of a developer who asks a model for a test file. \textbf{Library study} (Table~\ref{tab:conds}). The \emph{feature} prompt names each library's time, randomness, thread, and file features so the model tests them, an upper bound on risk. The \emph{TestPilot style} prompt shows only signatures, docstrings, and README examples, as TestPilot does~\cite{schafer2024}. The \emph{plain} prompt pastes the source and asks for pytest unit tests. \textbf{Known flaky code study.} The plain prompt names the code under test, pastes the source of its files, and asks for 10 to 25 test functions in one file for Python 3.8 and pytest 7, with no third party package beyond the project's own. No model sees a project test file. All held out and order dependent arm suites come from one pipeline, which we call the \emph{pasted source pipeline}: the OpenAI models through the Chat Completions API with default sampling (\texttt{gpt-5.4-mini} with reasoning effort low, \texttt{gpt-4.1-mini}), and the Claude models through \texttt{claude -p} (Claude Code 2.0, \texttt{claude-sonnet-5-5} and \texttt{claude-haiku-5-5}) with every tool, MCP server, and settings file turned off and a one line system prompt. Each suite is a new call. Every prompt is in \texttt{prompts/README.md} and every suite is committed, so no result depends on regenerating a suite.
+
+\subsection{Running tests and the definitions of kept and flaky}
+\label{sec:collect}
+Every run is a fresh pytest process on a 2 vCPU GitHub Actions runner (Ubuntu 24.04), and every outcome comes from pytest's JUnit report. An error counts as a failure and a skip as neither. Each test has a 60 second timeout. The known flaky code study adds pytest-randomly 3.15.0 and pytest-timeout 2.4.0 to each project's own dependencies, installed by uv at the newest versions compatible with the project in November 2026, and records the resolved versions (\texttt{results/envs/}). We use the following terms throughout.
+\begin{description}
+\item[Test] One pytest test case (each parametrized case counts); a \emph{test function} is one \texttt{def test\_}.
+\item[Suite] One generated test file. The \emph{held out sample} is samples 1 to 8 of the plain prompt per model and project, generated after the analysis was fixed (Section~\ref{sec:stats}).
+\item[Kept] A generated test that passes run 0 of its suite, the \emph{filter run}, so the one run filter of TestPilot~\cite{schafer2024} would keep it. A test that fails run 0 is \emph{removed}.
+\item[Flaky] A test that both passes and fails in the runs of one study, all on the same runner type and code. A \emph{kept flaky test} is the case that matters to a pipeline: it was shipped and later failed.
+\item[Victim, polluter, brittle] Following iDFlakies~\cite{lam2019}, a victim passes alone and fails after another test, its polluter; a brittle fails alone and passes only after a test that sets some state.
+\end{description}
+A kept test that flips only after a removed test counts as removed, because in a filtered suite it would never flip. Listing~\ref{lst:protocol} gives the known flaky code study protocol. Run $i$ of 200 sets the hash seed to $7000+i$; even runs keep the file order and odd runs shuffle with seed $7000+i$. So the even runs measure what a pipeline that runs the file as written sees, and comparing the halves separates order dependence from other causes. Every outcome is recorded in run order, so filters with more runs can be measured, not estimated. The library study instead shuffles every rerun and adds time zones and stress-ng load, following Shaker~\cite{silva2020}, because there we looked for any nondeterminism (\texttt{rerun.py}, Table~\ref{tab:runmodes}).
+
+\begin{lstlisting}[language=Python,caption={The run protocol of the known flaky code study (\texttt{matched\_run.py}, condensed). Each call is a fresh pytest process.},label={lst:protocol},float=t]
+for i in range(200):
+    seed = 7000 + i
+    env = {"PYTHONHASHSEED": str(seed)}
+    if i % 2 == 0:   # file order, as a pipeline runs it
+        args = ["-p", "no:randomly"]
+    else:            # a new random order
+        args = ["-p", "randomly", f"--randomly-seed={seed}"]
+    outcome[i] = pytest(suite, args, env, timeout=60)
+kept = {t for t in outcome[0] if outcome[0][t] == "pass"}
+flaky = {t for t in tests if passed(t) and failed(t)}
+\end{lstlisting}
+
+\begin{table}[t]
+\caption{Run modes. Every run is a fresh pytest process; seed means both the pytest-randomly seed and \texttt{PYTHONHASHSEED}. Rows are grouped by study and purpose.}
+\label{tab:runmodes}
+\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}Xr>{\raggedright\arraybackslash}p{3.7cm}}
+\toprule
+Purpose & Runs & Order and seeds \\
+\midrule
+\multicolumn{3}{l}{\emph{Library study}} \\
+Generated tests & 600 & all shuffled; 150 add a time zone, 150 add stress-ng \\
+Developer tests & 200 & same, split 2:1:1 \\
+\multicolumn{3}{l}{\emph{Known flaky code study}} \\
+Every suite (main protocol) & 200 & run $i$: seed $7000+i$, even file order, odd shuffled \\
+Developer flaky test (control) & 200 & alone, file order \\
+Order only & 200 & as the main protocol, odd runs keep the generators' state (\texttt{--randomly-dont-}\allowbreak\texttt{reset-seed}) \\
+Forked & 200 & as the main protocol, every test in its own process (pytest-forked) \\
+Stress rerun, 6 projects & 150 & as the main protocol, plus stress-ng \\
+Inside the developer file & 60 & shuffled, seed $9000+i$ \\
+Inside the developer test directory & 30 & shuffled, seed $9000+i$ \\
+\multicolumn{3}{l}{\emph{Diagnosis and quality}} \\
+Polluter search, alone & 30 & 20 new hash seeds, 10 with seed 0 \\
+Polluter search, pairs & 3 per pair & candidate then test, seed 0 \\
+Polluter confirmation & 10 & polluter then victim, seed 0 \\
+Cleaner search & $\le$3 per test & polluter, candidate, victim \\
+Coverage and mutation & 1 per mutant & file order, seed 0, 30 second timeout \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Root causes}
+\label{sec:rcmethod}
+Each flaky test gets a category from Luo et al.~\cite{luo2014} and Gruber et al.~\cite{gruber2021} from the test, the code it calls, and a reproduction. For every flaky test of the known flaky code study \texttt{od\_diagnose.py} reruns the test alone 30 times and, if it never fails alone, runs every other test of its suite before it, as iDFlakies~\cite{lam2019} and iPFlakies~\cite{wang2022} do; a 10 run rerun confirms each polluter. Two further reruns of every suite with a flaky test separate the causes without reading code: \emph{order only} runs shuffle the order without letting pytest-randomly reseed the random generators, and \emph{forked} runs put every test in its own process, so no test can see another's interpreter state. The 78 records of our first label round were labeled by Manas and relabeled by Shaunak from a sheet that hid the model and the first label; for the 192 kept flaky tests of the held out sample a fixed rule assigns the category from the diagnosis (Section~\ref{sec:rq2}).
+
+\subsection{Mitigations and test quality}
+\label{sec:mitig}
+We study three kinds of cheap mitigation, each a step a generate and filter pipeline could add.
+\begin{itemize}
+\item \textbf{Fixtures} are a \texttt{conftest.py} added to a suite after generation; the tests are unchanged. M1, the \emph{seed fixture}, seeds \texttt{random}, NumPy, and PyTorch inside each test call. M2, the \emph{isolation fixture}, also seeds them, imports the project once at session start, and after each test restores \texttt{sys.modules}, module globals, \texttt{sys.path}, the environment, and the working directory. M2+, new in this report, adds to M2 a restore of class attributes and removal of files a test leaves in the temporary directory, the two mechanisms M2 missed. The \emph{cleaner patch} is an iFixFlakies style repair~\cite{shi2019}: before each order dependent victim, it runs a test from the same suite that undoes the polluter's change (a \emph{cleaner}, found by \texttt{cleaner\_search.py}).
+\item \textbf{Guard prompts} add one paragraph to the plain prompt. v1 asks for tests that give the same result in every run and order and names the usual causes; v2 adds three rules (seed inside the test, do not rely on \texttt{hash()} of strings, patch only with \texttt{monkeypatch}); v3 limits seeding to the generators the code under test imports.
+\item \textbf{Rerun filters} run the suite $k$ times before keeping a test, in file order or in new orders.
+\end{itemize}
+\textbf{How they were derived.} The guard prompts and M1 come from GPT~4.1 mini suites on the first 17 projects, M2 from three reload cases (torch-gpt-2, jmcm, pypfm), and M2+ from two cases (kindle-maker and BT-Tracker). So we evaluate every mitigation on new suites generated after it was frozen, and report separately the projects none of them saw: 21 \emph{untuned} projects of the held out sample (outside the first 17 and the three reload projects), and the order dependent arm.
+
+\textbf{Test quality.} A mitigation could remove flakiness by removing or weakening tests, so we measure each suite's quality in one clean run in file order (\texttt{e2\_quality.py}): the tests that pass, line coverage of the target files, and a mutation score. Each project has one fixed set of up to 40 single token mutants (comparison and arithmetic operators, \texttt{and}/\texttt{or}, constants, booleans, return values) in the target files, seeded by the project name, so every suite of a project faces the same mutants. A mutant is killed when a test that passed on the original code fails, errors, or times out. A suite with no passing test counts as 0\% coverage and kills nothing, so a mitigation cannot gain by making suites fail. We average coverage over suites and pool mutant kills. Flaky tests can kill mutants by chance~\cite{shi2019mutation}, so we also report a \emph{strict} score that leaves out every test that ever failed in its 200 runs.
+
+\subsection{Statistical analysis}
+\label{sec:stats}
+Flaky tests cluster within suites and projects, so every comparison counts suites or projects, and test counts only describe them. Rates come with 95\% Wilson intervals. The one confirmatory test compares models: for each of the six model pairs, an exact sign test over the projects where only one of the two models has a kept flaky test, significant at $p < 0.05/6 = 0.0083$ (Bonferroni). We fixed this test, and the script that runs it (\texttt{matched\_stats.py} at commit \texttt{7c05b6b}), before any held out suite was generated. Other tests (Fisher's exact test on suites, McNemar's test on paired suites, a Poisson bound for the clock control) are descriptive, because they treat suites of one project as independent; we say so where we use them. Agreement between labelers is Cohen's kappa.
