@@ -20,6 +20,9 @@ on:
       alone:
         description: "1 for the control: generated suites without the developer file"
         default: "0"
+      alternate:
+        description: "1 for the matched_run.py protocol (seeds 7000+i, even runs file order, odd runs shuffled)"
+        default: "0"
       list:
         description: "project list file in results/gruber"
         default: "matched_projects_od.txt"
@@ -55,7 +58,7 @@ jobs:
         run: |
           mkdir -p out
           python3 scripts/od_devsuite.py "${{ matrix.project }}" --work /tmp/dv --runs "${{ inputs.runs }}" \
-            --suites "${{ inputs.suites }}" ${{ inputs.alone == '1' && '--alone' || '' }} ${{ inputs.whole == '1' && '--whole' || '' }} --out "out/${{ matrix.project }}.json" || true
+            --suites "${{ inputs.suites }}" ${{ inputs.alone == '1' && '--alone' || '' }} ${{ inputs.whole == '1' && '--whole' || '' }} ${{ inputs.alternate == '1' && '--alternate' || '' }} --out "out/${{ matrix.project }}.json" || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

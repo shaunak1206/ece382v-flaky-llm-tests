@@ -4,11 +4,21 @@
 results/fixture_runtime/by_job.txt holds, for every job of the six held out matched-study runs (plain, M1, M2; run
 ids in logs/runs_gpt_pr3.txt), the timestamp of each "[project/suite] tests=..." line matched_run.py prints when a
 suite finishes its 200 runs. A suite's time is the gap to the previous line of the same job (the first suite of a job,
-which also includes setup, is left out). We compare each plain suite with its M1 and M2 copy.
+which also includes setup, is left out). We compare each plain suite with its M1 and M2 copy
+(Wilcoxon signed rank test on the paired times, bootstrap 95% interval of the median ratio).
 
   python scripts/fixture_runtime.py
 """
-import collections, datetime, json, os, re, statistics as st
+import collections, datetime, json, os, random, re, statistics as st
+
+from scipy.stats import wilcoxon
+
+
+def boot_median_ci(xs, n=2000):
+    """Percentile bootstrap 95% interval of the median ratio (seeded, so the numbers are reproducible)."""
+    rng = random.Random(0)
+    ms = sorted(st.median(rng.choices(xs, k=len(xs))) for _ in range(n))
+    return [round(ms[int(0.025 * n)], 3), round(ms[int(0.975 * n)], 3)]
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -28,7 +38,9 @@ def main():
         out[name] = {"suite_pairs": len(pairs), "plain_hours": round(sum(a for a, _ in pairs) / 3600, 1),
                      "fixture_hours": round(sum(b for _, b in pairs) / 3600, 1),
                      "total_ratio": round(sum(b for _, b in pairs) / sum(a for a, _ in pairs), 3),
-                     "median_ratio": round(st.median(b / a for a, b in pairs), 3)}
+                     "median_ratio": round(st.median(b / a for a, b in pairs), 3),
+                     "wilcoxon_p": float(wilcoxon([b - a for a, b in pairs]).pvalue),
+                     "median_ratio_ci95": boot_median_ci([b / a for a, b in pairs])}
     json.dump(out, open(f"{ROOT}/results/fixture_runtime.json", "w"), indent=1)
     print(json.dumps(out, indent=1))
 

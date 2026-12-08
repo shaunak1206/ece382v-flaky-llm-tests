@@ -23,12 +23,13 @@ import gruber_reproduce as gr
 ROOT = gr.ROOT
 
 
-def run(py, repo, targets, seed, timeout_s):
+def run(py, repo, targets, seed, timeout_s, randomize=True):
     fd, xml = tempfile.mkstemp(suffix=".xml"); os.close(fd)
     path = os.pathsep.join([repo] + ([f"{repo}/src"] if os.path.isdir(f"{repo}/src") else []))
     env = dict(os.environ, PYTHONPATH=path, PYTHONHASHSEED=str(seed))
     cmd = [py, "-m", "pytest", "-q", "-p", "no:cacheprovider", f"--timeout={timeout_s}", "-o", "python_files=test_*.py",
-           "-p", "randomly", f"--randomly-seed={seed}", "--junitxml", xml] + targets
+           *(["-p", "randomly", f"--randomly-seed={seed}"] if randomize else ["-p", "no:randomly"]),
+           "--junitxml", xml] + targets
     rc, out = gr.sh(cmd, cwd=repo, timeout=900, env=env)
     order, res = [], {}
     try:
@@ -54,6 +55,9 @@ def main():
                     "dependent test (the whole developer suite there) instead of only its file")
     ap.add_argument("--alone", action="store_true", help="control: run each generated suite without the developer file, "
                     "same repo, seeds, and shuffling, so flips that need the developer tests can be told apart")
+    ap.add_argument("--alternate", action="store_true", help="the protocol of matched_run.py instead: run i uses seed "
+                    "and PYTHONHASHSEED 7000+i, even runs in file order, odd runs shuffled (developer suite baseline of the "
+                    "known flaky code study: --whole --suites none --runs 200 --alternate)")
     a = ap.parse_args()
     r = gr.row_for(a.project); t0 = time.time()
     d = f"{a.work}/{a.project}"; repo = f"{d}/repo"; venv = f"{d}/venv"
@@ -73,7 +77,7 @@ def main():
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     sdirs = sorted({x for pat in a.suites.split(",") for x in glob.glob(f"{ROOT}/matched/{a.project}/{pat}/")})
     configs = ([] if a.alone else [None]) + [os.path.basename(x.rstrip("/")) for x in sdirs]
-    res["alone"] = a.alone; res["whole"] = a.whole
+    res["alone"] = a.alone; res["whole"] = a.whole; res["alternate"] = a.alternate
     for sid in configs:
         targets = [] if a.alone else [devfile]
         if sid:
@@ -85,7 +89,10 @@ def main():
         gen_first = []  # per run: did a generated test run before the first developer test
         fails_when = collections.defaultdict(collections.Counter)  # dev test -> {gen_first/dev_first: failures}
         for i in range(a.runs):
-            out_res, order, tail = run(py, repo, targets, 9000 + i, a.timeout)
+            if a.alternate:
+                out_res, order, tail = run(py, repo, targets, 7000 + i, a.timeout, randomize=(i % 2 == 1))
+            else:
+                out_res, order, tail = run(py, repo, targets, 9000 + i, a.timeout)
             if tail.startswith("TIMEOUT"):  # a generated test that never ends (same rule as matched_run.py)
                 res.setdefault("nonterminating", []).append(sid); break
             gf = bool(order) and order[0].startswith("zz_")
