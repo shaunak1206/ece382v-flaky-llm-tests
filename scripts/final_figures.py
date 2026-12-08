@@ -57,7 +57,7 @@ def krun():
     def keep(sel):
         return [sum(1 for q in seqs if len(sel(q)) >= k and all(c == "P" for c in sel(q)[:k])) for k in K]
     curves = {"file order": keep(lambda q: q[0::2]), "shuffled": keep(lambda q: q[1::2]), "alternating": keep(lambda q: q)}
-    fig, ax = plt.subplots(figsize=(3.35, 1.5))
+    fig, ax = plt.subplots(figsize=(3.35, 1.32))
     style = {"file order": "#555555", "alternating": "#CC79A7", "shuffled": "#0072B2"}
     dy = {"file order": 0, "alternating": 7, "shuffled": -7}
     for name, ys in curves.items():

@@ -90,6 +90,16 @@ def fixtures():
             pooled[(fx, "better")] += better; pooled[(fx, "worse")] += worse
         bt, wr = pooled[(fx, "better")], pooled[(fx, "worse")]
         out[f"all {fx}"] = {"project-models better": bt, "worse": wr, "sign p": binomtest(bt, bt + wr).pvalue}
+        # project level: flaky files summed over the four models, so each project counts once
+        dev = set(open(f"{ROOT}/results/gruber/matched_projects.txt").read().split()[:17]) | {"jmcm", "pypfm", "torch-gpt-2"}
+        a, b = collections.Counter(), collections.Counter()
+        for m in MODELS:
+            for p, (k, _) in per_project(held, m, "heldout").items(): a[p] += k
+            for p, (k, _) in per_project(held, m, fx).items(): b[p] += k
+        for name, keep in (("all projects", lambda p: True), ("unseen projects", lambda p: p not in dev)):
+            ps = [p for p in a if keep(p)]
+            bt, wr = sum(a[p] > b[p] for p in ps), sum(a[p] < b[p] for p in ps)
+            out[f"{name} {fx}"] = {"projects better": bt, "worse": wr, "sign p": binomtest(bt, bt + wr).pvalue}
     return out
 
 
@@ -157,9 +167,16 @@ def devbase(d=f"{ROOT}/results/dev_baseline_known_flaky"):
             while len(parts) > 1 and parts[-1][:1].isupper():
                 parts.pop()
             return ".".join(parts)
-        files = {fileof(t) for t in ran}
-        tot["tests other"] += sum(t.split("::")[-1].split("[")[0] != sel for t in ran)
-        pp[j["project"]] = (len({fileof(t) for t in other}), len(files))
+        nm = lambda t: t.split("::")[-1].split("[")[0]
+        selfiles = {fileof(t) for t in ran if nm(t) == sel}
+        files = {fileof(t) for t in ran if nm(t) != sel}  # files that hold at least one other test
+        tot["tests other"] += sum(nm(t) != sel for t in ran)
+        for t in ran:
+            if nm(t) != sel:
+                key = "selecting file" if fileof(t) in selfiles else "other files"
+                tot[f"tests in {key}"] += 1; tot[f"flaky in {key}"] += t in other
+        if files:
+            pp[j["project"]] = (len({fileof(t) for t in other}), len(files))
         per[j["project"]] = {"runs": c["runs_done"], "tests": len(ran), "flaky": len(flaky), "flaky other": len(other),
                              "files": len(files), "files flaky other": len({fileof(t) for t in other})}
         tot["projects"] += 1; tot["tests"] += len(ran); tot["flaky"] += len(flaky); tot["flaky other"] += len(other)
@@ -167,6 +184,12 @@ def devbase(d=f"{ROOT}/results/dev_baseline_known_flaky"):
         tot["projects flaky other"] += bool(other); tot["selecting test flips"] += any(
             t.split("::")[-1].split("[")[0] == sel for t in flaky)
     tot["files ci"] = boot({p: v for p, v in pp.items() if v[1]})
+    # generated tests counted by the developer rule (passes in any run): the 22,015 kept plus the
+    # 253 - 192 flipping tests that fail run 0 (results/krun_curves.json), against the developer tests
+    from scipy.stats import fisher_exact
+    flip = json.load(open(f"{ROOT}/results/krun_curves.json"))["flaky_tests"]; kept = 22015 + flip - 192
+    tot["generated same rule"] = [flip, kept]
+    tot["fisher p same rule"] = fisher_exact([[flip, kept - flip], [tot["flaky other"], tot["tests other"] - tot["flaky other"]]])[1]
     return {"total": dict(tot), "projects": per}
 
 

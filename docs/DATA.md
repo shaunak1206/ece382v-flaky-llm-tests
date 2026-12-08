@@ -367,6 +367,7 @@ Run ids and purposes of every run below are in `logs/runs_final.txt`. The report
   protocol (seeds 7000+i, even runs file order, odd runs shuffled). Developer row of Table 2; filtered-intervaltree
   and pyalcs fail to import, data-partitioner collects no test, piripherals and fossor had not finished.
 - `results/review_stats.json`: `scripts/review_stats.py`, project-clustered intervals, fixture sign tests, file-order
-  rates, per-model causes by file, the library comparison, and the developer baseline (`devbase`).
+  rates, per-model causes by file, the library comparison, project-level fixture sign tests (all and unseen
+  projects), and the developer baseline (`devbase`, with the same-file split and the same-rule Fisher test).
 - `results/feature_flakiness_heldout.json`: `scripts/feature_flakiness_matched.py`, the feature table (Fisher's exact
   test per feature over held-out files).
