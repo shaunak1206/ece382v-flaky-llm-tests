@@ -397,7 +397,7 @@ Run ids and purposes of every run below are in `logs/runs_final.txt`. The report
 | Table 2 "Other dev. tests" row, same-rule Fisher test | `scripts/review_stats.py` (`devbase`) | `results/review_stats.json` |
 | Table 3, diagnostic modes | `scripts/final_numbers.py`, `scripts/rule_categories.py` | `results/final_numbers.json` |
 | Table 4 | `scripts/feature_flakiness_matched.py` | `results/feature_flakiness_heldout.json` |
-| Table 5, fixture sign tests, mutation score change | `scripts/report3_numbers.py`, `scripts/final_numbers.py` (`strict`, `mutation change`), `scripts/review_stats.py` (`fixtures`) | `results/final_numbers.json`, `results/review_stats.json` |
+| Table 5, fixture sign tests (also on the 17 unseen projects without earlier flaky tests), mutation score change | `scripts/report3_numbers.py`, `scripts/final_numbers.py` (`strict`, `mutation change`), `scripts/review_stats.py` (`fixtures`) | `results/final_numbers.json`, `results/review_stats.json` |
 | Fixture cost (broken, made flaky) | `scripts/fixture_effects.py` | `results/fixture_effects.json` |
 | Fixture run time | `scripts/fixture_runtime.py` | `results/fixture_runtime.json` |
 | Library fixtures | `scripts/library_fixtures_summary.py` | `results/library_fixtures_summary.json` |

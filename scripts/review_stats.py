@@ -96,10 +96,18 @@ def fixtures():
         for m in MODELS:
             for p, (k, _) in per_project(held, m, "heldout").items(): a[p] += k
             for p, (k, _) in per_project(held, m, fx).items(): b[p] += k
-        for name, keep in (("all projects", lambda p: True), ("unseen projects", lambda p: p not in dev)):
+        # unseen projects whose earlier (E2 plain or guard) files already had a labeled kept flaky test
+        # (results/root_causes/labels.json) before M1 and M2 were frozen
+        seen = {r["project"] for r in json.load(open(f"{ROOT}/results/root_causes/labels.json"))
+                if (r.get("suite") or "").split("_")[0] in MODELS} - dev
+        for name, keep in (("all projects", lambda p: True), ("unseen projects", lambda p: p not in dev),
+                           ("unseen projects without earlier flaky tests", lambda p: p not in dev and p not in seen)):
             ps = [p for p in a if keep(p)]
             bt, wr = sum(a[p] > b[p] for p in ps), sum(a[p] < b[p] for p in ps)
-            out[f"{name} {fx}"] = {"projects better": bt, "worse": wr, "sign p": binomtest(bt, bt + wr).pvalue}
+            out[f"{name} {fx}"] = {"projects": len(ps), "projects better": bt, "worse": wr,
+                                   "flaky files": [sum(a[p] for p in ps), sum(b[p] for p in ps)],
+                                   "sign p": binomtest(bt, bt + wr).pvalue}
+        out["unseen projects with earlier flaky tests"] = sorted(seen)
     return out
 
 
