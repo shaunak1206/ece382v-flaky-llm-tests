@@ -305,8 +305,8 @@ is used); `quality_fixtures_od` the order dependent arm with M1/M2. Aggregate wi
   file (baseline: the developer file alone; then with each plain generated suite), 60 shuffled runs per
   configuration, per test outcomes, and whether the generated module ran first.
   ReactOBus `gpt41mini_plain_4` never terminated (`nonterminating`), and the job's time limit (`stopped_early`) left
-  the last files of RaspberryPiMovementDetector, ReactOBus, and scsm unrun, so 416 file runs and 420 directory runs
-  (`od_devsuite_*whole`) cover the 422 arm files that run.
+  the last files of RaspberryPiMovementDetector and scsm (15, file runs) and ReactOBus (11, directory runs) unrun, so
+  416 file runs and 420 directory runs (`od_devsuite_*whole`) cover the 432 arm files (including those that fail to import).
 - `results/matched_stress/<project>.json`: `matched_run.py --stress`, the held out plain suites of the six projects
   outside randomness, 150 runs each under stress-ng (config i mod 10 of the library study's 10).
 - `results/root_causes/blind/sheet.csv` (filled) and `kappa.json`: Shaunak's blind relabel of all 78 records (AI
