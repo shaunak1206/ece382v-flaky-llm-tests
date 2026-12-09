@@ -381,10 +381,10 @@ Run ids and purposes of every run below are in `logs/runs_final.txt`. The report
   out of sample labels, with the fixed hash seed check (0.78) and as the csv recorded it before the check (0.65); on
   the 30 the rule itself assigns (10 are in hand-read projects) 0.82 and 0.60, the values the report gives.
 - `results/od_devsuite_base480/<project>.json`: `od_devsuite.yml` with `whole=1` and 480 runs, the whole developer test
-  directory of QTAF, dzonegit, and thundra-lambda-agent-python alone (no generated file; scsm's run, 48231599236, was
-  not finished for the report), to check the developer
+  directory of QTAF, dzonegit, scsm (run 48231599236), and thundra-lambda-agent-python alone (no generated file), to
+  check the developer
   tests that failed in directory runs with a generated file but not in the 30 baseline runs of `od_devsuite_*whole`.
-  `final_numbers.py` (`devsuite`) counts how many of them fail in these 480 runs (none of the 18 checked).
+  `final_numbers.py` (`devsuite`) counts how many of them fail in these 480 runs (none of the 20).
 - `results/review_stats.json`: `scripts/review_stats.py`, project-clustered intervals, fixture sign tests, file-order
   rates, per-model causes by file, the library comparison, project-level fixture sign tests (all and unseen
   projects), and the developer baseline (`devbase`, with the same-file split and the same-rule Fisher test).
