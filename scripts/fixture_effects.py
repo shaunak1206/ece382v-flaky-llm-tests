@@ -5,10 +5,19 @@ Writes results/fixture_effects.json.
 
   python scripts/fixture_effects.py
 """
-import collections, glob, json, os
+import collections, glob, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+
+
+# records pytest-json writes for collection or internal errors, not tests (one jmcm held-out suite has both)
+PSEUDO = {"None::None", "pytest::internal"}
+
+
+def key(test_id):
+    """Test id without the per-suite module prefix (zz_<suite>.), so tests with one name in two classes stay apart."""
+    return re.sub(r"^zz_[^.]+\.", "", test_id)
 
 def main():
     out = {}
@@ -20,12 +29,13 @@ def main():
                 m, cond, k = sid.split("_")
                 if cond != base or all(t.startswith("::") for t in s["tests"]): continue
                 first = set(s["first_run_failed"])
-                stable = {t.split("::")[-1]: t for t, v in s["tests"].items() if t not in first and v["kind"] == "stable"}
+                stable = {key(t): t for t, v in s["tests"].items()
+                          if t not in first and v["kind"] == "stable" and t not in PSEUDO}
                 for fx in ("seed", "iso"):
                     o = S.get(f"{m}_{base}{fx}_{k}")
                     if not o: continue
                     c = cell[f"{m}_{fx}"]; c["stable_kept"] += len(stable)
-                    by = {t.split("::")[-1]: v for t, v in o["tests"].items()}
+                    by = {key(t): v for t, v in o["tests"].items()}
                     for name in stable:
                         v = by.get(name)
                         if not v: continue

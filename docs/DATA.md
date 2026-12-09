@@ -415,7 +415,7 @@ Run ids and purposes of every run below are in `logs/runs_final.txt`. The report
 | Table 3, diagnostic modes (Forked and Noreseed columns: `diagnosis` keys `any run: flaky`, over all 200 runs) | `scripts/final_numbers.py`, `scripts/rule_categories.py` | `results/final_numbers.json` |
 | Table 4 | `scripts/feature_flakiness_matched.py` | `results/feature_flakiness_heldout.json` |
 | Table 5, fixture sign tests (on the 21 unseen projects and the 17 fully unseen ones without flaky pilot files), mutation score change | `scripts/report3_numbers.py`, `scripts/final_numbers.py` (`strict`, `mutation change`), `scripts/review_stats.py` (`fixtures`) | `results/final_numbers.json`, `results/review_stats.json` |
-| Fixture cost (broken, made flaky) | `scripts/fixture_effects.py` | `results/fixture_effects.json` |
+| Fixture cost (broken, made flaky; 21,581 stable kept held-out tests, matched by test id without the suite prefix; the 22,015 kept entries include two pytest records that are not tests, `None::None` and `pytest::internal` in jmcm `gpt54mini_heldout_4`) | `scripts/fixture_effects.py` | `results/fixture_effects.json` |
 | Fixture run time | `scripts/fixture_runtime.py` | `results/fixture_runtime.json` |
 | Library fixtures | `scripts/library_fixtures_summary.py` | `results/library_fixtures_summary.json` |
 | Guard prompt (Claude sign test over projects: `scripts/guard_project_sign.py`) | `scripts/report3_numbers.py`, `scripts/quality_summary.py`, `scripts/guard_project_sign.py` | `results/report3_numbers.json`, `results/quality_summary_all.json`, `results/guard_project_sign.json` |
