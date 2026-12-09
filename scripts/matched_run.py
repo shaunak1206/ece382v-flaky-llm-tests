@@ -32,7 +32,8 @@ def run_suite(py, repo, target_dir, timeout_s, seed, randomize, mode="main"):
     fd, xml = tempfile.mkstemp(suffix=".xml"); os.close(fd)
     # src layout projects that are not installable (fuzzylogic) put src/ on sys.path in their own tests
     path = os.pathsep.join([repo] + ([f"{repo}/src"] if os.path.isdir(f"{repo}/src") else []))
-    env = dict(os.environ, PYTHONPATH=path, PYTHONHASHSEED=str(seed))
+    # fixedhash mode: every run uses hash seed 0 (pytest-randomly still gets seed 7000+i), to check salted hash causes
+    env = dict(os.environ, PYTHONPATH=path, PYTHONHASHSEED="0" if mode == "fixedhash" else str(seed))
     # -o python_files: a project ini can narrow collection (fossor sets python_files = test/*.py), which would skip test_gen.py
     cmd = [py, "-m", "pytest", "-q", "-p", "no:cacheprovider", "--continue-on-collection-errors", f"--timeout={timeout_s}",
            "-o", "python_files=test_*.py", "--junitxml", xml]
@@ -66,10 +67,10 @@ def main():
     ap.add_argument("--suites", default="*", help="comma separated globs over suite ids, e.g. '*_guard_*'")
     ap.add_argument("--stress", action="store_true", help="run every suite run under stress-ng, config i mod 10 of "
                     "rerun.py's NOISE_CONFIGS (the library study's 10 configurations), started before and stopped after the run")
-    ap.add_argument("--mode", default="main", choices=["main", "noreseed", "forked"],
+    ap.add_argument("--mode", default="main", choices=["main", "noreseed", "forked", "fixedhash"],
                     help="main: the protocol of the study. noreseed: odd (shuffled) runs pass --randomly-dont-reset-seed, so "
                     "they change the order and nothing else. forked: every run also passes --forked (pytest-forked), one "
-                    "process per test. Both skip the developer test control.")
+                    "process per test. fixedhash: every run uses PYTHONHASHSEED=0. All three skip the developer test control.")
     ap.add_argument("--start", type=int, default=0, help="first run index; a suite too slow for one CI job runs as "
                     "several jobs over disjoint run ranges with the same seeds, joined by scripts/join_runs.py")
     a = ap.parse_args()

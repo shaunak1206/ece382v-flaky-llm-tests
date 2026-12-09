@@ -185,6 +185,8 @@ def devbase(d=f"{ROOT}/results/dev_baseline_known_flaky"):
                              "files": len(files), "files flaky other": len({fileof(t) for t in other})}
         tot["projects"] += 1; tot["tests"] += len(ran); tot["flaky"] += len(flaky); tot["flaky other"] += len(other)
         tot["files"] += len(files); tot["files flaky other"] += len({fileof(t) for t in other})
+        tot["selecting files with other tests"] += len(set(files) & selfiles)
+        tot["files flaky other, selecting file"] += len({fileof(t) for t in other} & selfiles)
         tot["projects flaky other"] += bool(other); tot["selecting test flips"] += any(
             t.split("::")[-1].split("[")[0] == sel for t in flaky)
     tot["files ci"] = boot({p: v for p, v in pp.items() if v[1]})
@@ -200,6 +202,16 @@ def devbase(d=f"{ROOT}/results/dev_baseline_known_flaky"):
                     if v.get("kind") in ("flaky", "stable"):
                         gen[j["project"]][1] += 1; gen[j["project"]][0] += v["kind"] == "flaky"
     ps = [p for p in pp]
+    gf = [0, 0]  # generated files with an ever-passing test, and with a flipping one, same projects
+    for f in glob.glob(f"{ROOT}/results/matched_heldout/*.json"):
+        j = json.load(open(f))
+        if j["project"] not in pp:
+            continue
+        for sid, s in j["suites"].items():
+            ts = [v for v in s.get("tests", {}).values() if v.get("kind") in ("flaky", "stable")] if "_heldout_" in sid else []
+            if ts:
+                gf[0] += 1; gf[1] += any(v["kind"] == "flaky" for v in ts)
+    tot["generated files same rule same projects (files, with a flip)"] = gf
     g = [sum(gen[p][0] for p in ps), sum(gen[p][1] for p in ps)]
     tot["projects with other tests"] = len(ps)
     tot["generated same rule same projects"] = g
