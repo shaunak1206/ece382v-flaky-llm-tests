@@ -371,7 +371,8 @@ Run ids and purposes of every run below are in `logs/runs_final.txt`. The report
 - `results/final_fixedhash/<project>.json`: `matched_run.py --mode fixedhash` (workflow run 48252557972), the 14 held
   out suites with a salted hash verdict (`results/final_suites_hash.json`), 200 runs as the main protocol except that
   every run uses `PYTHONHASHSEED=0`. The rule (`rule_categories.rule`) keeps salted hash only for tests that never
-  fail here (2 of 15); the other 13 are unseeded generator. `final_numbers.py` reports it as diagnosis mode fixedhash.
+  fail here and failed at least 5 of their 200 plain runs (1 of 15; torch-layer-normalization's stopped too, but had
+  failed only once); the other 14 are unseeded generator. `final_numbers.py` reports it as diagnosis mode fixedhash.
 - `scripts/new_sample_kappa.py` -> `results/root_causes/new_sample_kappa.json`: kappa of the rule against the 40
   out of sample labels, with the fixed hash seed check (0.78) and as the csv recorded it before the check (0.65).
 - `results/od_devsuite_base480/<project>.json`: `od_devsuite.yml` with `whole=1` and 480 runs, the whole developer test
