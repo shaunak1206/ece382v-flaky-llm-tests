@@ -318,7 +318,10 @@ is used); `quality_fixtures_od` the order dependent arm with M1/M2. Aggregate wi
 - `results/leftover_rates.json`: `scripts/leftover_rates.py`, the failure rate of the kept flaky tests left plain,
   with M1, and with M2.
 - `results/od_devsuite_alone/<project>.json`: `od_devsuite.py --alone`, the control: each generated suite of HikLoad,
-  PyJsonFriendly (and ReactOBus, if finished) alone with the developer file's seeds and shuffling.
+  PyJsonFriendly (and ReactOBus, if finished) alone with the developer file's seeds and shuffling. These 3 of the 17
+  alphabetical arm projects were chosen because their generated tests flipped next to developer tests. Counts in
+  `results/final_numbers.json` > `devsuite`: generated tests passing every alone run (781 here, 2,655 in the random 10),
+  combined-only flips that pass every alone run (49, all here; 0 in the random 10) or fail every alone run (3 and 6).
 - `results/envs/<project>.txt`: `scripts/freeze_env.py` (workflow `freeze.yml`), `uv pip freeze` of each known flaky
   code study project's environment, built exactly as `matched_run.py` builds it, recorded November 19, 2026.
 - `results/flaky_tests.csv`: `scripts/flaky_tests_csv.py`, one row per flaky generated test of the known flaky code

@@ -340,6 +340,16 @@ def devsuite():
                 al = {x.split("::")[-1] for x in (A.get(sid) or {}).get("gen_flaky", [])}
                 if sid in A:
                     gen += [(p, sid, t) for t in c["gen_flaky"] if t.split("::")[-1] not in al]
+                    # denominator: generated tests that pass every alone run, and how the combined-only flips ran alone
+                    an = {x.split("::")[-1]: v for x, v in A[sid]["tests"].items()}
+                    r["generated tests passing every alone run"] += sum(set(v) == {"pass"} for v in an.values())
+                    for t in c["gen_flaky"]:
+                        n = t.split("::")[-1]
+                        if n not in al:
+                            v = an.get(n) or {}
+                            r["combined-only flips: pass every alone run" if set(v) == {"pass"}
+                              else "combined-only flips: fail every alone run" if set(v) == {"fail"}
+                              else "combined-only flips: other alone"] += 1
             wf = f"{ROOT}/results/{whole}/{os.path.basename(f)}"
             W = json.load(open(wf))["configs"] if os.path.exists(wf) else {}
             wb = W.get("baseline")
