@@ -247,6 +247,16 @@ def mutation_change(B=10000):
     return out
 
 
+def cleaner_coverage():
+    """Confirmed held-out victims (results/cleaners/) and how many have a cleaner the patch could run."""
+    n = c = 0
+    for f in glob.glob(f"{ROOT}/results/cleaners/*.json"):
+        for t in json.load(open(f))["victims"]:
+            if "heldout" in t.get("suite", "") and t.get("confirmed"):
+                n += 1; c += bool(t["cleaners"])
+    return {"confirmed held-out victims": n, "with a cleaner": c}
+
+
 def arm_order_dependence(cats):
     """Order dependent kept flaky tests on the arm against the 41 projects: per test, per file (files that run: 422 and
     1,281, Table 2), and per project at equal effort (samples 1 to 4 on both), with Fisher's exact tests."""
@@ -341,7 +351,7 @@ def devsuite():
 def main():
     cats = categories()
     out = {"categories": dict(collections.Counter(c for _, _, c in cats.values())),
-           "diagnosis": diagnosis(cats), "od arm": od_arm(), "devsuite": devsuite(), "fixtures": fixtures(), "clock": clock(), "strict": strict(), "mutation change": mutation_change(), "arm order dependence": arm_order_dependence(cats)}
+           "diagnosis": diagnosis(cats), "od arm": od_arm(), "devsuite": devsuite(), "fixtures": fixtures(), "clock": clock(), "strict": strict(), "mutation change": mutation_change(), "arm order dependence": arm_order_dependence(cats), "cleaner coverage": cleaner_coverage()}
     json.dump(out, open(f"{ROOT}/results/final_numbers.json", "w"), indent=1)
     print(json.dumps(out, indent=1))
 

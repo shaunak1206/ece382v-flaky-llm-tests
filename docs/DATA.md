@@ -365,7 +365,7 @@ Run ids and purposes of every run below are in `logs/runs_final.txt`. The report
   December runs (diagnosis by mode, M2+, cleaner patch, clock control, strict mutation score, and the change in
   mutation score under M1 and M2 with a 95% project bootstrap interval and project counts, `mutation change`; order
   dependent kept flaky tests on the arm against the 41 projects per test, file, and project at 4 samples each, with
-  Fisher's exact tests, `arm order dependence`).
+  Fisher's exact tests, `arm order dependence`; confirmed held-out victims with a cleaner, 26 of 76, `cleaner coverage`).
 - `results/dev_baseline_known_flaky/<project>.json`: `od_devsuite.yml` with `whole=1` and `alternate=1` over the 41
   known flaky projects, the whole developer test directory without a generated file, 200 runs with the main
   protocol (seeds 7000+i, even runs file order, odd runs shuffled). "Other dev. tests" row of Table 2; filtered-intervaltree
@@ -396,7 +396,7 @@ Run ids and purposes of every run below are in `logs/runs_final.txt`. The report
 |---|---|---|
 | Table 1 (subjects, numeric stack, developer test functions) | `scripts/code_nondeterminism.py`, `results/dev_randomness_source.json` | `results/code_nondeterminism.json` |
 | Table 2 generated rows, file-order rates | `scripts/report3_numbers.py`, `scripts/review_stats.py` (`cluster`, `file_order`) | `results/report3_numbers.json`, `results/review_stats.json` |
-| Table 2 library rows (developer row: `library developer ever-passing`, 5,429 tests that pass in some run, 5 flip; Fisher test and odds ratio in `odds_ratios`) | `scripts/review_stats.py` (`library`) | `results/review_stats.json` |
+| Table 2 library rows (developer row: `library developer ever-passing`, 5,429 tests that pass in some run, 5 flip; generated tests under the same rule, 15 of 6,830, `fisher p same rule`; Fisher test and odds ratio in `odds_ratios`) | `scripts/review_stats.py` (`library`) | `results/review_stats.json` |
 | Table 2 "Other dev. tests" row, same-rule Fisher test | `scripts/review_stats.py` (`devbase`) | `results/review_stats.json` |
 | Table 3, diagnostic modes | `scripts/final_numbers.py`, `scripts/rule_categories.py` | `results/final_numbers.json` |
 | Table 4 | `scripts/feature_flakiness_matched.py` | `results/feature_flakiness_heldout.json` |

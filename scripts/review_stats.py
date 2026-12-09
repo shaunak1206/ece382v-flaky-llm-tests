@@ -282,9 +282,25 @@ def library_developer_ever_passing():
                 c = v["counts"]; agg[tid]["pass"] += c.get("pass", 0); agg[tid]["fail"] += c.get("fail", 0) + c.get("error", 0)
         for c in agg.values():
             if c["pass"]: ever += 1; flip += bool(c["fail"])
+    # generated library tests outside the agent condition under the same rule (pass in some run, all collected)
+    gever = gflip = 0
+    for cond in a.LABEL:
+        if cond in ("human", "llm_tests"): continue
+        for f in sorted(glob.glob(f"{a.R}/runs_scale/{cond}/*.both.json")):
+            proj = os.path.basename(f).split(".")[0]; agg = collections.defaultdict(collections.Counter)
+            for m in ("both", "tz", "stressng"):
+                p = f"{a.R}/runs_scale/{cond}/{proj}.{m}.json"
+                if not os.path.exists(p): continue
+                for tid, v in json.load(open(p))["tests"].items():
+                    if a.pseudo(tid): continue
+                    c = v["counts"]; agg[tid]["pass"] += c.get("pass", 0); agg[tid]["fail"] += c.get("fail", 0) + c.get("error", 0)
+            for c in agg.values():
+                if c["pass"]: gever += 1; gflip += bool(c["fail"])
     from scipy.stats import fisher_exact
     return {"ever-passing": ever, "flip": flip,
-            "fisher p vs 14 of 6857 generated": round(float(fisher_exact([[14, 6857 - 14], [flip, ever - flip]]).pvalue), 3)}
+            "fisher p vs 14 of 6857 generated": round(float(fisher_exact([[14, 6857 - 14], [flip, ever - flip]]).pvalue), 3),
+            "generated ever-passing": gever, "generated flip": gflip,
+            "fisher p same rule": round(float(fisher_exact([[gflip, gever - gflip], [flip, ever - flip]]).pvalue), 3)}
 
 
 def odds_ratios(dev):
