@@ -365,7 +365,8 @@ Run ids and purposes of every run below are in `logs/runs_final.txt`. The report
   December runs (diagnosis by mode, M2+, cleaner patch, clock control, strict mutation score, and the change in
   mutation score under M1 and M2 with a 95% project bootstrap interval and project counts, `mutation change`; order
   dependent kept flaky tests on the arm against the 41 projects per test, file, and project at 4 samples each, with
-  Fisher's exact tests, `arm order dependence`; confirmed held-out victims with a cleaner, 26 of 76, `cleaner coverage`).
+  Fisher's exact tests, `arm order dependence`; the unseeded-generator tests that stop flipping without reseeding split
+  into 4 that failed only in shuffled runs and 2 that also failed in file order, `diagnosis` > `noreseed`; confirmed held-out victims with a cleaner, 26 of 76, `cleaner coverage`).
 - `results/dev_baseline_known_flaky/<project>.json`: `od_devsuite.yml` with `whole=1` and `alternate=1` over the 41
   known flaky projects, the whole developer test directory without a generated file, 200 runs with the main
   protocol (seeds 7000+i, even runs file order, odd runs shuffled). "Other dev. tests" row of Table 2; filtered-intervaltree

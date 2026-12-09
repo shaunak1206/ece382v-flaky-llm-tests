@@ -61,6 +61,10 @@ def categories():
     return cats
 
 
+FLAKY = {(r["project"], r["suite"], r["test_id"].split("::")[-1]): r
+         for r in csv.DictReader(open(f"{ROOT}/results/flaky_tests.csv"))}
+
+
 def diagnosis(cats):
     out = {}
     for mode in ("noreseed", "forked", "fixedhash"):
@@ -78,6 +82,12 @@ def diagnosis(cats):
                 c[cat]["fails run 0" if v else "missing"] += 1
             else:
                 c[cat]["still flaky" if t in fl else "stable"] += 1
+                if mode == "noreseed" and t not in fl and cat.endswith("randomness unseeded"):
+                    # split the tests that stop without reseeding: failing only in shuffled (reseeded) runs points
+                    # to pytest-randomly's reseeding; failing also in unreseeded file-order runs points to chance
+                    r = FLAKY.get((p, sid, t), {})
+                    c[cat]["stable, failed only shuffled" if str(r.get("fails_file_order")) == "0"
+                           else "stable, failed also in file order"] += 1
         out[mode] = {k: dict(v) for k, v in sorted(c.items())}
     return out
 
