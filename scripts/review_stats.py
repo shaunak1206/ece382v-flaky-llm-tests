@@ -211,6 +211,7 @@ def devbase(d=f"{ROOT}/results/dev_baseline_known_flaky"):
                         gen[j["project"]][1] += 1; gen[j["project"]][0] += v["kind"] == "flaky"
     ps = [p for p in pp]
     gf = [0, 0, set()]  # generated files with an ever-passing test, with a flipping one, and their projects
+    gpp = collections.defaultdict(lambda: [0, 0])  # per project, for the bootstrap interval
     for f in glob.glob(f"{ROOT}/results/matched_heldout/*.json"):
         j = json.load(open(f))
         if j["project"] not in pp:
@@ -220,7 +221,9 @@ def devbase(d=f"{ROOT}/results/dev_baseline_known_flaky"):
             if ts:
                 gf[0] += 1; fl_ = any(v["kind"] == "flaky" for v in ts); gf[1] += fl_
                 if fl_: gf[2].add(j["project"])
+                gpp[j["project"]][0] += fl_; gpp[j["project"]][1] += 1
     tot["generated files same rule same projects (files, with a flip, projects)"] = [gf[0], gf[1], len(gf[2])]
+    tot["generated files same rule same projects ci"] = boot({p: tuple(v) for p, v in gpp.items()})
     g = [sum(gen[p][0] for p in ps), sum(gen[p][1] for p in ps)]
     tot["projects with other tests"] = len(ps)
     tot["generated same rule same projects"] = g
