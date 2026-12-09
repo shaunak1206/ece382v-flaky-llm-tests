@@ -1,0 +1,976 @@
+{
+ "mode": "fixedhash",
+ "stress": false,
+ "project": "spreading_dye_sampler",
+ "sha": "4282f7609959a31d1b2a4832f3ed643b15c46cb6",
+ "category": "random",
+ "install_ok": true,
+ "suites": {
+  "gpt41mini_heldout_4": {
+   "model": "gpt41mini",
+   "prompt": "heldout",
+   "sample": "4",
+   "runs": 200,
+   "start": 0,
+   "n_tests": 17,
+   "first_run_failed": [
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_does_not_add_duplicate_cells",
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_partial_permitted_squeeze_false_passes_if_no_forbidden_neighbors",
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_partial_permitted_squeeze_false_returns_none_if_forbidden_cell_chosen",
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_repeated_calls_generate_different_blot_cells",
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_with_req_num_cells_zero_returns_blot_with_zero_cells"
+   ],
+   "tests": {
+    "zz_gpt41mini_heldout_4.test_gen::test_dyeblot_init_properties": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_num_cells_after_adding_cells": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_for_each_cell_calls_function_correctly": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_basic_properties": {
+     "pass": 63,
+     "fail": 137,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 75,
+     "fails_shuffled": 62,
+     "sequence": "PPFPFPFFFPFFPPFFPPPFFFFFPFFFFFPPFFFFFFFFFPFPFFFPFPFFPFFFFFFFFFFFFFFPFPPPFPPFPFFFFPPPFFFFFPFPFFPFFFFFFFPFPPFFFPPFFFFFFFFFPPFPPPFFFFPFPFFFFPFFFPFFFPPPFPFFFFFPFFPFFPFPFFPFFFFFFPFFFPFFFFPPFFFPFPPFFFFPPFFF",
+     "first_message": "assert None is not None"
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_with_req_num_cells_zero_returns_blot_with_zero_cells": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "assert 1 == 0\n +  where 1 = <bound method DyeBlot.num_cells of <spreading_dye_sampler.dye_blot.DyeBlot object at 0x7f81d5272670>>()\n +    where <bound method DyeBlot.num_cells of <spreading_dye_sampler.dye_blot.DyeBlot object at 0x7f81d5272670>> = <spreading_dye_sampler.dye_blot.DyeBlot object at 0x"
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_permitted_mask_all_false_returns_none": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_permitted_mask_all_true_returns_blot": {
+     "pass": 122,
+     "fail": 78,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 42,
+     "fails_shuffled": 36,
+     "sequence": "PPFPFPFFPPFFFPPFPPFFPPFPFFPPPFFPFFPFPFPPPPPPFFPPFPPPPPPFPPPFPFPFFFFPFPFPFPFPPFFFPPFPPFFFPPPPFFFFPPPFPPFPPPPFPPPPFFFPPFPPFPFPFPPFPPPPPFPPPPFFFPFPFPFPPPFFPPPPFFFFPPFPPPPPPPFFPPPPPPFFPFPPPPFPPPPFFFPPPPPP",
+     "first_message": "assert None is not None"
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_partial_permitted_squeeze_true_skips_nonpermitted": {
+     "pass": 190,
+     "fail": 10,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 6,
+     "fails_shuffled": 4,
+     "sequence": "PPFFFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPFPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPP",
+     "first_message": "assert None is not None"
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_partial_permitted_squeeze_false_returns_none_if_forbidden_cell_chosen": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "assert <spreading_dye_sampler.dye_blot.DyeBlot object at 0x7f81db5c0400> is None"
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_partial_permitted_squeeze_false_passes_if_no_forbidden_neighbors": {
+     "pass": 87,
+     "fail": 113,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 59,
+     "fails_shuffled": 54,
+     "sequence": "FPPFFFFFFPFFPPFFFPFFPPPPPFFFPFFPPFPFFFPFFPFPFFFPPPFPPPFFPFPFPFFFPFPFFPFPPPPFFFFFPPFPPFPFFPFPPFPFFPFFFFFFFPFFFPFPFFFFPFPPPPPPFPPFFFFPPFPPFFFFPPFPPFFPPPFFFPFPPFFFFPFPFPFPFFPFPFFPFFPFFFPPFPPFFPPFFFPPFFFP",
+     "first_message": "assert None is not None"
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_dyeblot_for_each_cell_with_lambda": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_handles_single_cell_grid": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_handles_zero_sized_grid_returns_none": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_does_not_add_duplicate_cells": {
+     "pass": 8,
+     "fail": 192,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 97,
+     "fails_shuffled": 95,
+     "sequence": "FFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFPFFFFFFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFPFFFFFFFFFFFFFFPFFFFFFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFFFPPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "assert None is not None"
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_permitted_mask_non_boolean_array_raises": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_repeated_calls_generate_different_blot_cells": {
+     "pass": 36,
+     "fail": 164,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 82,
+     "fails_shuffled": 82,
+     "sequence": "FFFFFFFFFPPFPFFFPFFFFPFFFFPFFFFFFFFFFFFFPFFPFFFPFFFFFFPFFFFFFFFFFFPFPFFPFFFFFFFFPFFPFFFFFFFFFFFFFFFFFFFFFFFFFPFFFFPPFFFFFFFFFPPFFFFFFFPFFPFFFFFFFFFFPFFFFFPPPFFFFPFPFPFFPFFFFFFFFPFFFFFPFFFFPPFFFFPFFFFP",
+     "first_message": "assert (None is not None)"
+    },
+    "zz_gpt41mini_heldout_4.test_gen::test_for_each_cell_on_empty_cells_does_not_call_function": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    }
+   },
+   "flaky": [
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_basic_properties",
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_does_not_add_duplicate_cells",
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_partial_permitted_squeeze_false_passes_if_no_forbidden_neighbors",
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_partial_permitted_squeeze_true_skips_nonpermitted",
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_permitted_mask_all_true_returns_blot",
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_repeated_calls_generate_different_blot_cells"
+   ],
+   "always_fail": [
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_partial_permitted_squeeze_false_returns_none_if_forbidden_cell_chosen",
+    "zz_gpt41mini_heldout_4.test_gen::test_make_blot_with_req_num_cells_zero_returns_blot_with_zero_cells"
+   ]
+  },
+  "gpt41mini_heldout_6": {
+   "model": "gpt41mini",
+   "prompt": "heldout",
+   "sample": "6",
+   "runs": 200,
+   "start": 0,
+   "n_tests": 16,
+   "first_run_failed": [
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_requested_cells_larger_than_grid_returns_blot_of_max_size",
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_squeeze_false_removes_invalid_cells_by_returning_none",
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_squeeze_true_skips_invalid_cells",
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_with_non_square_grid_and_cells",
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_with_permitted_all_true",
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_with_permitted_some_false_squeeze_false_returns_none",
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_zero_cells_requested_returns_empty_blot"
+   ],
+   "tests": {
+    "zz_gpt41mini_heldout_6.test_gen::test_dyeblot_initial_empty": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_dyeblot_for_each_cell_calls_function": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_basic_size_and_cells": {
+     "pass": 87,
+     "fail": 113,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 58,
+     "fails_shuffled": 55,
+     "sequence": "PPFPFPFFFPFFPPFFFPPFPPPFPFFFFFFPFFFFPFPFFPPPPFFPFPFFFFFFPFPFPFFFFFPPFPFPFPFFPFFFPPPPFFFFFPFPFFPFFFFFPFPPFPFFFPFFFFFPPFPFPPFPFPPFFFPFPFPFFPFFPPPFFPFPPPFFPPPPPFPFFPFPFPFFFFPFFPPFPPFFFFFPPPFPPPPFFFPPFFPP",
+     "first_message": "assert None is not None"
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_with_permitted_all_true": {
+     "pass": 101,
+     "fail": 99,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 58,
+     "fails_shuffled": 41,
+     "sequence": "FPFPFPFFFPPFFPFFFPPFFPFPFFPPFFPPFFPFPFPFFPFPFFPPFPFPFPPFFFFFPFFFPFPPFPFPFPPPFFFFFPPPFFFFPPPPFFFFPPFFFFPPPPPFFPPPPFFFFFFPPPPPPPPFPPFPFFFPPPPFFPPPFPPPFPFFFPPPPFPFFPPPPPFPPPFFFPPPFPFFFFFPPPPPFPPFFFPPFFFP",
+     "first_message": "assert None is not None"
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_with_permitted_some_false_squeeze_true": {
+     "pass": 169,
+     "fail": 31,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 17,
+     "fails_shuffled": 14,
+     "sequence": "PFPPPPPPPPFPPFPPPPPPPPPFPPPPPPPPFPPPPPPPPPFPPPPFFFPPPPPPPPPPPPFPFPFPPPFFPPPPPPPFPFPPPPPPPPPFPPPPPPFPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPFPPFPPFPPFPPPPPPPPFPPPPFPPFPPPPFPPPPPPPPPPPFPPPPPPFPFP",
+     "first_message": "assert None is not None"
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_with_permitted_some_false_squeeze_false_returns_none": {
+     "pass": 24,
+     "fail": 176,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 90,
+     "fails_shuffled": 86,
+     "sequence": "FPFFFFFFFFFFFPFFFFFFFFFPFFFFFFFFFFFFFFFFFFFFFFFPFPFFFFFFFFFFFFFFFFFFFFFPFFFFFFFPFPFFFFFFPFFPFFFFFFPFPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFPFFFFFFFPPFFFFFPFFFFFFPFFFFFFPFFFFFFFPPFPFFFPFFFFPPFFFFFFFFF",
+     "first_message": "ValueError: not enough values to unpack (expected 2, got 0)"
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_start_cell_not_permitted_returns_none": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_cells_are_adjacent_edges_counted_correctly": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_for_each_cell_with_side_effect_function": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_zero_cells_requested_returns_empty_blot": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "assert 1 == 0\n +  where 1 = <bound method DyeBlot.num_cells of <spreading_dye_sampler.dye_blot.DyeBlot object at 0x77fd52f0ec40>>()\n +    where <bound method DyeBlot.num_cells of <spreading_dye_sampler.dye_blot.DyeBlot object at 0x77fd52f0ec40>> = <spreading_dye_sampler.dye_blot.DyeBlot object at 0x"
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_requested_cells_larger_than_grid_returns_blot_of_max_size": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "AttributeError: 'NoneType' object has no attribute 'num_cells'"
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_permitted_mask_not_boolean": {
+     "pass": 178,
+     "fail": 22,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 8,
+     "fails_shuffled": 14,
+     "sequence": "PFPPFPPPPPPPPFPPFPPPPPPFPPPPPPPPPPPPFPPPFPFPPPPFPFPPPPPPPPPPPPPPPPPPPPPFPPPPPPPFPFFPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPFPPPPPPPPPPPPPPFPPPPPFPPPPPPPPPPPPPFPPPPPPPFPPPPPPPPPPPFPPPPPPPPPP",
+     "first_message": "assert None is not None"
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_single_cell_grid": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_with_non_square_grid_and_cells": {
+     "pass": 56,
+     "fail": 144,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 77,
+     "fails_shuffled": 67,
+     "sequence": "FPFFFPFFFPFFFFFFFPFFPPFFFFFFPFPPPFFFFPFFFFFFFFPPFFFFFPFFPPFFFFFFFPFFFPFPFFFFFFFFFFFFFFFFFPFPFFFFFFPFPFPPFPPFFFFPPFFFFFPFFFFFFFFFPFFFPFFPFPPFFPFPPFFPFFPFFFFPFFPFFPFFFFFFPFFFFFFPFPFFPFFPFPPPFPFPFFFFPFPP",
+     "first_message": "assert None is not None"
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_squeeze_false_removes_invalid_cells_by_returning_none": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    },
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_squeeze_true_skips_invalid_cells": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    }
+   },
+   "flaky": [
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_basic_size_and_cells",
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_permitted_mask_not_boolean",
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_with_non_square_grid_and_cells",
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_with_permitted_all_true",
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_with_permitted_some_false_squeeze_false_returns_none",
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_with_permitted_some_false_squeeze_true"
+   ],
+   "always_fail": [
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_requested_cells_larger_than_grid_returns_blot_of_max_size",
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_squeeze_false_removes_invalid_cells_by_returning_none",
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_squeeze_true_skips_invalid_cells",
+    "zz_gpt41mini_heldout_6.test_gen::test_make_blot_zero_cells_requested_returns_empty_blot"
+   ]
+  },
+  "gpt41mini_heldout_8": {
+   "model": "gpt41mini",
+   "prompt": "heldout",
+   "sample": "8",
+   "runs": 200,
+   "start": 0,
+   "n_tests": 22,
+   "first_run_failed": [
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_basic[grid_dims2-cell_dims2-20]",
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_behavior_with_large_req_num_cells",
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_cells_add_correct_neighbours",
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_cells_are_unique",
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_req_num_cells_zero_returns_blot_with_zero_cells"
+   ],
+   "tests": {
+    "zz_gpt41mini_heldout_8.test_gen::test_dyeblot_initialization": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_num_cells_empty": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_num_cells_after_adding_cells": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_for_each_cell_calls_function_correctly": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_basic[grid_dims0-cell_dims0-1]": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_basic[grid_dims1-cell_dims1-5]": {
+     "pass": 81,
+     "fail": 119,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 64,
+     "fails_shuffled": 55,
+     "sequence": "PPPPPPPFFPFFFPFFFPFFFPFFFFFFPFPPPFFFFFFFFPPPFFFPPPPFPFPFFFPFPFFFFFPPFPFPPPFFFFFFFPFPFFPFFPPPPFPFFFFFFFFPPPFFFPFFFFPPFFFFPPPPFPPFPFPFFFFFFPFFPPFFFPFPFPFFFPPPFFFFPPFPFPPFFFFFPPFFFPFFFFFPFPPPPPFFPFPPFFFP",
+     "first_message": "assert None is not None"
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_basic[grid_dims2-cell_dims2-20]": {
+     "pass": 48,
+     "fail": 152,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 81,
+     "fails_shuffled": 71,
+     "sequence": "FPFFFFFFFFPFFPFFFFPFFPFPFFFFFFFPFFFFFFFFFFFFFFFPFPFFFFFPFFFFPFFFFFFPPPPPFFFFFFPFFPFFFFFFFFFPFFFFPFFFFFFFFPFFFFPPFFFPPFFFFFPPFPFFFFPFPFFPFPFPPPFFFFFPPFPFFFPPFFFFFFFPFFFFFPFFFFFFFFPFFFFPFFFPPPFFFFPFFFFF",
+     "first_message": "assert None is not None"
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_with_permitted_mask_all_true": {
+     "pass": 45,
+     "fail": 155,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 77,
+     "fails_shuffled": 78,
+     "sequence": "PFFFFFFFFPFFFPFFFFFFFFFFFFFFFFPPPFFFFFPFPFPFFFFPFPFFFPPPFFFFFFFFFFFPFPFPFFFFFFPFFPPPFFPFFFFFFFPFFFFFFFPFFFFFPPFFFFFFFFFFPFPPFPFFFFPFFFPFPFPFFFFFFPFFFFPFFPFPFFFFFFFPFFFFFFFFFFFFFPPFFFFPFFFFPPFFFFPFFFFF",
+     "first_message": "assert None is not None"
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_with_permitted_mask_some_false_squeeze": {
+     "pass": 190,
+     "fail": 10,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 4,
+     "fails_shuffled": 6,
+     "sequence": "PFPPPPPPPPPPPFPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPFPFPPPPPPPPPPPPPPFPFPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPP",
+     "first_message": "assert None is not None"
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_with_permitted_mask_some_false_no_squeeze": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_start_cell_not_permitted_returns_none": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_req_num_cells_zero_returns_blot_with_zero_cells": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "assert 1 == 0\n +  where 1 = <bound method DyeBlot.num_cells of <spreading_dye_sampler.dye_blot.DyeBlot object at 0x7d207b36a310>>()\n +    where <bound method DyeBlot.num_cells of <spreading_dye_sampler.dye_blot.DyeBlot object at 0x7d207b36a310>> = <spreading_dye_sampler.dye_blot.DyeBlot object at 0x"
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_cells_are_unique": {
+     "pass": 68,
+     "fail": 132,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 71,
+     "fails_shuffled": 61,
+     "sequence": "FPPPFFPFPFFFFPFFPFFFFPPPFFFFFFFPPFPFFFPFFPFPFFFPFPFFFPFPPFFFFFFFFPFPFPFPPFFFFFFFFPFPFFPFFFPPPFFFFFFFFFPPPPPFFFPPFFPPPFFFFFFPPPFFPPFFFFFPFPPPFPFFPFPPFFFFFFFPFFFFFFFPFFPFFPFFPFFFFPFFPFFPFFPPFPPFFFFPFFFF",
+     "first_message": "assert None is not None"
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_for_each_cell_with_mutating_function": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_produces_cells_within_bounds": {
+     "pass": 81,
+     "fail": 119,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 59,
+     "fails_shuffled": 60,
+     "sequence": "PPPPPPFFFPPFPPPFFPPFFPFFFFFFPFFPPFFFPFFFPFFPFFFPPPPFFPFPPFFFFFPFFFPPFPPPPPPFPFPFFPPPFFFFFPFFFFFFPFFFFFFFFPPFPPFFFFPFPFPFFFFPFPFFFFFFFFFPPPFFPPFFFPFPPPFFPPPPFFPFPPPPPPPFFPFFFFFFFPFFFFFPFFFPPPPFFFPFFFFF",
+     "first_message": "assert None is not None"
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_with_nonstandard_cell_dims": {
+     "pass": 84,
+     "fail": 116,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 61,
+     "fails_shuffled": 55,
+     "sequence": "PPPPFPFFFPFFFPPFFPFFPPFPPFFFPFFPFFFFPFPFFPFPPFFPFPFFFFFFFPPFFFFFPFPPFPPPFFPFPFPFPPPPFFPFPPPPPFFFFFFFFFPPPPPFFPFPFFPPFFFFFPFFPFFFFFFFFFFPPPPFFPFFPPFPFPFFFPFPFFFFPPPPPPFFFFFFPPFFPPFFFFFPPPPPPPFFFFPFFFFP",
+     "first_message": "assert None is not None"
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_returns_none_if_non_permitted_cell_chosen_and_squeeze_false": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_with_1x1_grid": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_cells_add_correct_neighbours": {
+     "pass": 66,
+     "fail": 134,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 65,
+     "fails_shuffled": 69,
+     "sequence": "FPFPFPFFFFPFFPFFFPPFPFPFFFFFPFPPFFFFFFPFPPPPPFPPPPFFFFPFPFFFFFFFPPFPFPFPPFFFFFFFFFFPPFFFFPPPFFPFPFPFFFFFFPFFFFFFPFPFPFFFFPFFPFPFFFPFFFFFFPFFFPFFFPFPPPFFFFFPFFPFPPFPFFPFFFFFFPFFPPFFPFPPFFFPFFPFFFFFFFFF",
+     "first_message": "assert None is not None"
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_with_empty_permitted_mask_returns_none": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_behavior_with_large_req_num_cells": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "assert None is not None"
+    },
+    "zz_gpt41mini_heldout_8.test_gen::test_for_each_cell_with_lambda": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    }
+   },
+   "flaky": [
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_basic[grid_dims1-cell_dims1-5]",
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_basic[grid_dims2-cell_dims2-20]",
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_cells_add_correct_neighbours",
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_cells_are_unique",
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_produces_cells_within_bounds",
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_with_nonstandard_cell_dims",
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_with_permitted_mask_all_true",
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_with_permitted_mask_some_false_squeeze"
+   ],
+   "always_fail": [
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_behavior_with_large_req_num_cells",
+    "zz_gpt41mini_heldout_8.test_gen::test_make_blot_req_num_cells_zero_returns_blot_with_zero_cells"
+   ]
+  },
+  "haiku_heldout_7": {
+   "model": "haiku",
+   "prompt": "heldout",
+   "sample": "7",
+   "runs": 200,
+   "start": 0,
+   "n_tests": 22,
+   "first_run_failed": [
+    "zz_haiku_heldout_7.test_gen::test_make_blot_returns_dyeblot_with_given_dims"
+   ],
+   "tests": {
+    "zz_haiku_heldout_7.test_gen::test_dyeblot_new_blot_has_no_cells": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_dyeblot_stores_grid_and_cell_dims": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_for_each_cell_on_empty_blot_never_calls_function": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_for_each_cell_passes_x_then_y_in_insertion_order": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_for_each_cell_calls_once_per_cell_and_count_matches": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_for_each_cell_does_not_modify_blot": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_returns_dyeblot_with_given_dims": {
+     "pass": 114,
+     "fail": 86,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 48,
+     "fails_shuffled": 38,
+     "sequence": "FPPPPPPFFPPFFPFFPPFFFPPPPPPFPFFPFFFFFPFPFPPPPFFPPPPPPPFPFPPPPFPFFPFPPPPPPFPPFFPFFPPPPPPFPPPPPFPFFPPFPFPPFPFFPPPPFFFPFFFFFPPFFPFFFFPFFFFPPPPFFPPPFPPPPPFFPPFPPFFFPPFPFPPFFPPFFPPPPPFFFFPPFPPPFPFFFFPPFPPP",
+     "first_message": "assert False\n +  where False = isinstance(None, DyeBlot)"
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_start_cell_is_first_cell": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_unconstrained_squeeze_reaches_exact_size": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_cells_are_unique": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_cells_lie_within_grid": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_cells_are_edge_connected": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_single_cell_request": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_returns_none_when_start_not_permitted": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_growth_order_is_deterministic_with_fixed_choice": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_draw_probabilities_proportional_to_shared_edge": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_squeeze_true_respects_mask": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_squeeze_false_returns_none_on_forbidden_neighbour": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_squeeze_false_returns_none_on_out_of_grid_neighbour": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_squeeze_false_single_cell_ignores_boundary": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_make_blot_unconstrained_no_squeeze_is_none_or_full_size": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_haiku_heldout_7.test_gen::test_for_each_cell_on_made_blot_visits_every_cell_once": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    }
+   },
+   "flaky": [
+    "zz_haiku_heldout_7.test_gen::test_make_blot_returns_dyeblot_with_given_dims"
+   ],
+   "always_fail": []
+  }
+ },
+ "human": {
+  "runs": 0,
+  "passed": 0,
+  "failed": 0,
+  "errors": 0,
+  "reproduced": false,
+  "messages": []
+ },
+ "seconds": 210.2
+}

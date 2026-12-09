@@ -1,0 +1,245 @@
+{
+ "mode": "fixedhash",
+ "stress": false,
+ "project": "torch-layer-normalization",
+ "sha": "89f405b60f53f85da6f03fe685c190ef394ce50c",
+ "category": "random",
+ "install_ok": true,
+ "suites": {
+  "gpt41mini_heldout_1": {
+   "model": "gpt41mini",
+   "prompt": "heldout",
+   "sample": "1",
+   "runs": 200,
+   "start": 0,
+   "n_tests": 17,
+   "first_run_failed": [
+    "zz_gpt41mini_heldout_1.test_gen::test_default_initialization",
+    "zz_gpt41mini_heldout_1.test_gen::test_eps_effect_on_output",
+    "zz_gpt41mini_heldout_1.test_gen::test_forward_backward_pass",
+    "zz_gpt41mini_heldout_1.test_gen::test_forward_with_elementwise_affine_false_produces_correct_output",
+    "zz_gpt41mini_heldout_1.test_gen::test_initialization_elementwise_affine_false",
+    "zz_gpt41mini_heldout_1.test_gen::test_loading_state_dict_restores_parameters",
+    "zz_gpt41mini_heldout_1.test_gen::test_repr_contains_correct_info",
+    "zz_gpt41mini_heldout_1.test_gen::test_state_dict_contains_weight_and_bias",
+    "zz_gpt41mini_heldout_1.test_gen::test_state_dict_does_not_contain_weight_and_bias_if_no_affine",
+    "zz_gpt41mini_heldout_1.test_gen::test_weight_and_bias_are_parameters_when_elementwise_affine_true",
+    "zz_gpt41mini_heldout_1.test_gen::test_zero_dimension_normalized_shape"
+   ],
+   "tests": {
+    "zz_gpt41mini_heldout_1.test_gen::test_default_initialization": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "AttributeError: 'LayerNormalization' object has no attribute 'normalized_shape'"
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_initialization_elementwise_affine_false": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "TypeError: __init__() got an unexpected keyword argument 'elementwise_affine'"
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_forward_output_shape": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_forward_mean_zero_and_variance_one": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_forward_with_non_flat_normalized_shape": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_forward_with_elementwise_affine_false_produces_correct_output": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "TypeError: __init__() got an unexpected keyword argument 'elementwise_affine'"
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_eps_effect_on_output": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "TypeError: __init__() got an unexpected keyword argument 'eps'"
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_layernorm_preserves_dtype_and_device": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_weight_and_bias_are_parameters_when_elementwise_affine_true": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "AssertionError: assert 'weight' in {'beta': Parameter containing:\\ntensor([0., 0., 0.], requires_grad=True), 'gamma': Parameter containing:\\ntensor([1., 1., 1.], requires_grad=True)}"
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_forward_backward_pass": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "AttributeError: 'LayerNormalization' object has no attribute 'weight'"
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_invalid_normalized_shape_type": {
+     "pass": 200,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "kind": "stable",
+     "fails_file_order": 0,
+     "fails_shuffled": 0,
+     "sequence": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+     "first_message": null
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_zero_dimension_normalized_shape": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "Failed: DID NOT RAISE <class 'ValueError'>"
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_forward_with_higher_dimensional_input": {
+     "pass": 193,
+     "fail": 7,
+     "error": 0,
+     "skip": 0,
+     "kind": "flaky",
+     "fails_file_order": 0,
+     "fails_shuffled": 7,
+     "sequence": "PPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPFPPPPPFPFPPPPPP",
+     "first_message": "assert False\n +  where False = <built-in method allclose of type object at 0x793096a5c480>(tensor([[[0.9999, 1.0000, 1.0000, 1.0000, 1.0000],\\n         [1.0000, 1.0000, 1.0000, 1.0000, 1.0000],\\n         [1.0000... [1.0000, 1.0000, 1.0000, 1.0000, 1.0000],\\n         [1.0000, 1.0000, 1.0000, 1.0000, "
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_repr_contains_correct_info": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "AssertionError: assert 'normalized_shape=(3,)' in 'LayerNormalization(normal_shape=torch.Size([3]), gamma=True, beta=True, epsilon=1e-10)'"
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_state_dict_contains_weight_and_bias": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "AssertionError: assert 'weight' in OrderedDict([('gamma', tensor([1., 1., 1., 1.])), ('beta', tensor([0., 0., 0., 0.]))])"
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_state_dict_does_not_contain_weight_and_bias_if_no_affine": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "TypeError: __init__() got an unexpected keyword argument 'elementwise_affine'"
+    },
+    "zz_gpt41mini_heldout_1.test_gen::test_loading_state_dict_restores_parameters": {
+     "pass": 0,
+     "fail": 200,
+     "error": 0,
+     "skip": 0,
+     "kind": "always-fail",
+     "fails_file_order": 100,
+     "fails_shuffled": 100,
+     "sequence": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+     "first_message": "AttributeError: 'LayerNormalization' object has no attribute 'weight'"
+    }
+   },
+   "flaky": [
+    "zz_gpt41mini_heldout_1.test_gen::test_forward_with_higher_dimensional_input"
+   ],
+   "always_fail": [
+    "zz_gpt41mini_heldout_1.test_gen::test_default_initialization",
+    "zz_gpt41mini_heldout_1.test_gen::test_eps_effect_on_output",
+    "zz_gpt41mini_heldout_1.test_gen::test_forward_backward_pass",
+    "zz_gpt41mini_heldout_1.test_gen::test_forward_with_elementwise_affine_false_produces_correct_output",
+    "zz_gpt41mini_heldout_1.test_gen::test_initialization_elementwise_affine_false",
+    "zz_gpt41mini_heldout_1.test_gen::test_loading_state_dict_restores_parameters",
+    "zz_gpt41mini_heldout_1.test_gen::test_repr_contains_correct_info",
+    "zz_gpt41mini_heldout_1.test_gen::test_state_dict_contains_weight_and_bias",
+    "zz_gpt41mini_heldout_1.test_gen::test_state_dict_does_not_contain_weight_and_bias_if_no_affine",
+    "zz_gpt41mini_heldout_1.test_gen::test_weight_and_bias_are_parameters_when_elementwise_affine_true",
+    "zz_gpt41mini_heldout_1.test_gen::test_zero_dimension_normalized_shape"
+   ]
+  }
+ },
+ "human": {
+  "runs": 0,
+  "passed": 0,
+  "failed": 0,
+  "errors": 0,
+  "reproduced": false,
+  "messages": []
+ },
+ "seconds": 262.3
+}

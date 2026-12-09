@@ -368,6 +368,12 @@ Run ids and purposes of every run below are in `logs/runs_final.txt`. The report
   protocol (seeds 7000+i, even runs file order, odd runs shuffled). "Other dev. tests" row of Table 2; filtered-intervaltree
   and pyalcs fail to import, data-partitioner collects no test, and darkchess, limix-lmm, and torch-embed-sim have only
   the selected test, so 35 projects have other developer tests.
+- `results/final_fixedhash/<project>.json`: `matched_run.py --mode fixedhash` (workflow run 48252557972), the 14 held
+  out suites with a salted hash verdict (`results/final_suites_hash.json`), 200 runs as the main protocol except that
+  every run uses `PYTHONHASHSEED=0`. The rule (`rule_categories.rule`) keeps salted hash only for tests that never
+  fail here (2 of 15); the other 13 are unseeded generator. `final_numbers.py` reports it as diagnosis mode fixedhash.
+- `scripts/new_sample_kappa.py` -> `results/root_causes/new_sample_kappa.json`: kappa of the rule against the 40
+  out of sample labels, with the fixed hash seed check (0.78) and as the csv recorded it before the check (0.65).
 - `results/od_devsuite_base480/<project>.json`: `od_devsuite.yml` with `whole=1` and 480 runs, the whole developer test
   directory of QTAF, dzonegit, and thundra-lambda-agent-python alone (no generated file; scsm's run, 48231599236, was
   not finished for the report), to check the developer
@@ -396,7 +402,7 @@ Run ids and purposes of every run below are in `logs/runs_final.txt`. The report
 | Guard prompt | `scripts/report3_numbers.py`, `scripts/quality_summary.py` | `results/report3_numbers.json`, `results/quality_summary_all.json` |
 | Figure 1 | `scripts/krun_measured.py`, `scripts/final_figures.py` | `results/krun_curves.json`, `final/figs/fig_krun.pdf` |
 | Odds ratios of generated vs developer flips (libraries; known flaky projects outside the flaky test's file) | `scripts/review_stats.py` (`odds_ratios`) | `results/review_stats.json` (`odds ratios`) |
-| Kappa of the rule, and of the two labelings (0.81) | `scripts/rule_categories.py`, `scripts/kappa.py` | `results/rule_categories.json`, `results/root_causes/blind/kappa.json`, `results/root_causes/new_sample_kappa.json` |
+| Kappa of the rule (0.80 in sample, 0.78 and 0.65 out of sample), and of the two labelings (0.81) | `scripts/rule_categories.py`, `scripts/new_sample_kappa.py`, `scripts/kappa.py` | `results/rule_categories.json`, `results/root_causes/blind/kappa.json`, `results/root_causes/new_sample_kappa.json` |
 | Kept held-out tests (22,015) and the 240 skipped in every run | `scripts/review_stats.py` (`kept_skipped`) | `results/review_stats.json` (`held-out kept`) |
 | Causes of the 14 kept flaky library tests | `scripts/review_stats.py` (`library_causes`), `results/root_causes/labels.json`, `results/why_analysis.md` | `results/review_stats.json` (`library causes`) |
 | Source scan (random calls in 4 of 12 libraries, 12 of 41 projects; clock and threads) | `scripts/code_nondeterminism.py` | `results/code_nondeterminism.json` |

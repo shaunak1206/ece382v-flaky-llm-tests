@@ -23,10 +23,28 @@ OVERRIDE = {"kevinarpe-rambutan3": "unstable object hash", "docci": "time", "kin
             "pelicun": "randomness unseeded", "scikit-procrustes": "randomness unseeded", "setigen": "randomness unseeded"}
 
 
-def rule(project, verdict, fails_file_order, confirmed=""):
+_FIXED = None
+
+
+def fixed_hash_failures(project, suite, test):
+    """Failures of a test in the 200-run fixed hash seed rerun (results/final_fixedhash/, matched_run.py --mode
+    fixedhash), or None if it was not rerun. Only suites with a salted hash verdict were rerun."""
+    global _FIXED
+    if _FIXED is None:
+        _FIXED = {}
+        for f in glob.glob(f"{ROOT}/results/final_fixedhash/*.json"):
+            j = json.load(open(f))
+            for sid, s in j.get("suites", {}).items():
+                for t, v in s.get("tests", {}).items():
+                    _FIXED[(j["project"], sid, t.split("::")[-1])] = v["fail"] + v["error"]
+    return _FIXED.get((project, suite, test))
+
+
+def rule(project, verdict, fails_file_order, confirmed="", fixed_fails=None):
     if project in OVERRIDE: return OVERRIDE[project]
     if verdict == "od": return "randomness unseeded" if str(confirmed) == "False" else "test order dependency"
-    if verdict == "nod-hash": return "randomness salted hash"
+    # salted hash only if the test also stops failing when every run uses one hash seed (checked for held-out tests)
+    if verdict == "nod-hash": return "randomness unseeded" if fixed_fails else "randomness salted hash"
     if verdict == "nod": return "randomness unseeded"
     return "test order dependency" if str(fails_file_order) == "0" else "randomness unseeded"
 
@@ -48,7 +66,8 @@ def main():
     held = collections.defaultdict(collections.Counter)
     for k, r in fl.items():
         if r["arm"] != "held out" or r["kept"] != "True": continue
-        held[r["model"]][rule(r["project"], diag.get(k, ""), r["fails_file_order"], r["polluter_confirmed"])] += 1
+        held[r["model"]][rule(r["project"], diag.get(k, ""), r["fails_file_order"], r["polluter_confirmed"],
+                              fixed_hash_failures(*k))] += 1
     out = {"validation": {"records": len(pairs), "kappa": kv, "agreement": agree,
                           "disagreements": collections.Counter(f"{a} -> {b}" for a, b in pairs if a != b)},
            "held_out_kept": {m: dict(c) for m, c in held.items()}}

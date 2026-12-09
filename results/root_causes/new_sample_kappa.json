@@ -1,7 +1,25 @@
 {
- "labeler": "Manas Pathak (blind: model and mechanism hidden)",
+ "labeler": "Manas Pathak (blind: model and mechanism hidden; AI-assisted, see the notes column)",
  "n": 40,
  "vs_rule": {
+  "category": {
+   "kappa": 0.783,
+   "agreement": 0.85
+  },
+  "order_dependent": {
+   "kappa": 0.896,
+   "agreement": 0.95
+  },
+  "disagreements": [
+   "floating point -> other",
+   "floating point -> other",
+   "floating point -> other",
+   "randomness salted hash -> randomness unseeded",
+   "randomness unseeded -> test order dependency",
+   "test order dependency -> randomness unseeded"
+  ]
+ },
+ "vs_rule_before_fixed_hash_check": {
   "category": {
    "kappa": 0.654,
    "agreement": 0.75
@@ -9,6 +27,18 @@
   "order_dependent": {
    "kappa": 0.896,
    "agreement": 0.95
-  }
+  },
+  "disagreements": [
+   "floating point -> other",
+   "floating point -> other",
+   "floating point -> other",
+   "randomness salted hash -> randomness unseeded",
+   "randomness unseeded -> randomness salted hash",
+   "randomness unseeded -> randomness salted hash",
+   "randomness unseeded -> randomness salted hash",
+   "randomness unseeded -> randomness salted hash",
+   "randomness unseeded -> test order dependency",
+   "test order dependency -> randomness unseeded"
+  ]
  }
 }

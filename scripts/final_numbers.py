@@ -56,13 +56,14 @@ def categories():
         if r["kept"] != "True" or r["arm"] not in ("held out", "order dependent arm", "od"):
             continue
         k = (r["project"], r["suite"], name(r["test_id"]))
-        cats[k] = (r["arm"], r["model"], rc.rule(r["project"], diag.get(k, ""), r["fails_file_order"], r["polluter_confirmed"]))
+        cats[k] = (r["arm"], r["model"], rc.rule(r["project"], diag.get(k, ""), r["fails_file_order"], r["polluter_confirmed"],
+                                                rc.fixed_hash_failures(*k)))
     return cats
 
 
 def diagnosis(cats):
     out = {}
-    for mode in ("noreseed", "forked"):
+    for mode in ("noreseed", "forked", "fixedhash"):
         res = load_dir(f"final_{mode}")
         c = collections.defaultdict(collections.Counter)
         for (p, sid, t), (arm, model, cat) in cats.items():
