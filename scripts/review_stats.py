@@ -283,7 +283,7 @@ def library_developer_ever_passing():
         for c in agg.values():
             if c["pass"]: ever += 1; flip += bool(c["fail"])
     # generated library tests outside the agent condition under the same rule (pass in some run, all collected)
-    gever = gflip = 0
+    gever = gflip = 0; gfiles = 0; gflipfiles = 0; gprojs = set()
     for cond in a.LABEL:
         if cond in ("human", "llm_tests"): continue
         for f in sorted(glob.glob(f"{a.R}/runs_scale/{cond}/*.both.json")):
@@ -294,12 +294,15 @@ def library_developer_ever_passing():
                 for tid, v in json.load(open(p))["tests"].items():
                     if a.pseudo(tid): continue
                     c = v["counts"]; agg[tid]["pass"] += c.get("pass", 0); agg[tid]["fail"] += c.get("fail", 0) + c.get("error", 0)
+            gfiles += 1; n0 = gflip
             for c in agg.values():
                 if c["pass"]: gever += 1; gflip += bool(c["fail"])
+            if gflip > n0: gflipfiles += 1; gprojs.add(proj)
     from scipy.stats import fisher_exact
     return {"ever-passing": ever, "flip": flip,
             "fisher p vs 14 of 6857 generated": round(float(fisher_exact([[14, 6857 - 14], [flip, ever - flip]]).pvalue), 3),
-            "generated ever-passing": gever, "generated flip": gflip,
+            "generated ever-passing": gever, "generated flip": gflip, "generated files": gfiles,
+            "generated files with a flip": gflipfiles, "generated projects with a flip": len(gprojs),
             "fisher p same rule": round(float(fisher_exact([[gflip, gever - gflip], [flip, ever - flip]]).pvalue), 3)}
 
 

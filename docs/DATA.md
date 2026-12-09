@@ -398,7 +398,7 @@ Run ids and purposes of every run below are in `logs/runs_final.txt`. The report
 |---|---|---|
 | Table 1 (subjects, numeric stack, developer test functions) | `scripts/code_nondeterminism.py`, `results/dev_randomness_source.json` | `results/code_nondeterminism.json` |
 | Table 2 generated rows, file-order rates | `scripts/report3_numbers.py`, `scripts/review_stats.py` (`cluster`, `file_order`) | `results/report3_numbers.json`, `results/review_stats.json` |
-| Table 2 library rows (developer row: `library developer ever-passing`, 5,429 tests that pass in some run, 5 flip; generated tests under the same rule, 15 of 6,830, `fisher p same rule`; Fisher test and odds ratio in `odds_ratios`) | `scripts/review_stats.py` (`library`) | `results/review_stats.json` |
+| Table 2 library rows (developer row: `library developer ever-passing`, 5,429 tests that pass in some run, 5 flip; generated tests under the same rule, 15 of 6,830 in 5 files of 3 projects (the "Generated, excl. agent*" row), `fisher p same rule`, `generated files with a flip`; Fisher test and odds ratio in `odds_ratios`) | `scripts/review_stats.py` (`library`) | `results/review_stats.json` |
 | Table 2 "Other dev. tests" row, same-rule Fisher test | `scripts/review_stats.py` (`devbase`) | `results/review_stats.json` |
 | Table 3, diagnostic modes | `scripts/final_numbers.py`, `scripts/rule_categories.py` | `results/final_numbers.json` |
 | Table 4 | `scripts/feature_flakiness_matched.py` | `results/feature_flakiness_heldout.json` |
