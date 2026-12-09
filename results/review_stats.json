@@ -668,5 +668,35 @@
     "files flaky other": 1
    }
   }
- }
+ },
+ "held-out kept": {
+  "kept": 22015,
+  "skipped in every run": 240
+ },
+ "library causes": [
+  {
+   "condition": "gen_oneshot_haiku",
+   "library": "schedule",
+   "modes": "tz",
+   "tests": 2
+  },
+  {
+   "condition": "gen_oneshot_haiku",
+   "library": "tenacity",
+   "modes": "both,tz,stressng",
+   "tests": 1
+  },
+  {
+   "condition": "gen_plain_gpt41mini",
+   "library": "humanize",
+   "modes": "both,tz,stressng",
+   "tests": 10
+  },
+  {
+   "condition": "gen_plain_gpt54mini",
+   "library": "tenacity",
+   "modes": "both",
+   "tests": 1
+  }
+ ]
 }

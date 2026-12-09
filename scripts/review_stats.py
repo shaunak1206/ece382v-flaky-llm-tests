@@ -218,9 +218,33 @@ def devbase(d=f"{ROOT}/results/dev_baseline_known_flaky"):
     return {"total": dict(tot), "projects": per}
 
 
+def kept_skipped():
+    """Kept held-out tests (run 0 does not fail) and how many of them are skipped in every run."""
+    kept = skipped = 0
+    for f in glob.glob(f"{ROOT}/results/matched_heldout/*.json"):
+        for s in json.load(open(f))["suites"].values():
+            if s.get("prompt") != "heldout":
+                continue
+            for v in s["tests"].values():
+                q = v.get("sequence", "")
+                if q:
+                    kept += q[0] not in "FE"; skipped += set(q) == {"S"}
+    return {"kept": kept, "skipped in every run": skipped}
+
+
+def library_causes():
+    """The in-scenario library study's kept flaky tests by condition and library, with the perturbation modes in which
+    they failed (results/scale_summary.json; mechanisms in results/root_causes/labels.json and results/why_analysis.md)."""
+    j = json.load(open(f"{ROOT}/results/scale_summary.json"))
+    c = collections.Counter((x["cond"], x["proj"], x["modes"] if isinstance(x["modes"], str) else ",".join(x["modes"]))
+                            for x in j["flaky"] if x["cond"] not in ("human", "llm_tests"))
+    return [{"condition": a, "library": b, "modes": m, "tests": n} for (a, b, m), n in sorted(c.items())]
+
+
 def main():
     out = {"cluster": cluster(), "fixtures": fixtures(), "file_order": file_order(), "causes": causes(),
-           "library": library(), "library in scenario": library(("human", "llm_tests")), "devbase": devbase()}
+           "library": library(), "library in scenario": library(("human", "llm_tests")), "devbase": devbase(),
+           "held-out kept": kept_skipped(), "library causes": library_causes()}
     json.dump(out, open(f"{ROOT}/results/review_stats.json", "w"), indent=1)
     print(json.dumps(out, indent=1))
 

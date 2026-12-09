@@ -57,18 +57,28 @@ def krun():
     def keep(sel):
         return [sum(1 for q in seqs if len(sel(q)) >= k and all(c == "P" for c in sel(q)[:k])) for k in K]
     curves = {"file order": keep(lambda q: q[0::2]), "shuffled": keep(lambda q: q[1::2]), "alternating": keep(lambda q: q)}
+    # expected count if the k check runs were drawn at random (without replacement) from the 100 runs of that order;
+    # alternating draws ceil(k/2) file-order and floor(k/2) shuffled runs
+    from math import comb
+    def pk(sub, k):
+        n = len(sub); f = sum(c in "FE" for c in sub)
+        return comb(n - f, k) / comb(n, k) if k <= n else 0.0
+    expected = {"file order": [round(sum(pk(q[0::2], k) for q in seqs), 1) for k in K],
+                "shuffled": [round(sum(pk(q[1::2], k) for q in seqs), 1) for k in K],
+                "alternating": [round(sum(pk(q[0::2], (k + 1) // 2) * pk(q[1::2], k // 2) for q in seqs), 1) for k in K]}
     fig, ax = plt.subplots(figsize=(3.35, 1.32))
     style = {"file order": "#555555", "alternating": "#CC79A7", "shuffled": "#0072B2"}
     dy = {"file order": 0, "alternating": 7, "shuffled": -7}
     for name, ys in curves.items():
         ax.plot(list(K), ys, "-", color=style[name], lw=1.5, marker="o", ms=2.4)
+        ax.plot(list(K), expected[name], "--", color=style[name], lw=0.8)
         ax.text(10.3, ys[-1] + dy[name], f"{name} ({ys[-1]})", va="center", fontsize=7, color="#222222")
     ax.set_xlim(1, 13.6); ax.set_xticks(list(K)); ax.set_ylim(0, len(seqs) * 0.85)
-    ax.set_xlabel("Check runs k (a test is kept if it fails none of k)"); ax.set_ylabel("Tests kept (of 253)")
+    ax.set_xlabel("Check runs $k$ (a test is kept if it fails none of $k$)"); ax.set_ylabel("Tests kept (of 253)")
     ax.grid(axis="y", color="#e6e6e6", lw=0.5); ax.set_axisbelow(True)
     fig.tight_layout(pad=0.3); fig.savefig(f"{OUT}/fig_krun.pdf"); plt.close(fig)
-    json.dump({"flaky_tests": len(seqs), "k": list(K), **curves}, open(f"{ROOT}/results/krun_curves.json", "w"), indent=1)
-    print("krun", len(seqs), {n: c for n, c in curves.items()})
+    json.dump({"flaky_tests": len(seqs), "k": list(K), **curves, "expected": expected}, open(f"{ROOT}/results/krun_curves.json", "w"), indent=1)
+    print("krun", len(seqs), {n: c for n, c in curves.items()}, "expected", expected)
 
 
 if __name__ == "__main__":

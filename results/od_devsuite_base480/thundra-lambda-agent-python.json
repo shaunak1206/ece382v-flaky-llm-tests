@@ -1,0 +1,44 @@
+{
+ "project": "thundra-lambda-agent-python",
+ "install_ok": true,
+ "dev_file": "tests/plugins/log",
+ "od_test": "test_when_thundra_log_handler_is_not_added_to_logger",
+ "runs": 480,
+ "configs": {
+  "baseline": {
+   "runs_done": 480,
+   "gen_first_runs": 0,
+   "od_test": {
+    "pass": 210,
+    "fail": 270,
+    "error": 0
+   },
+   "dev_failing": {
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "dev_first": 270
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "dev_first": 263
+    }
+   },
+   "gen_flaky": [],
+   "tests": {
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_config_file": {
+     "pass": 480
+    },
+    "tests.plugins.log.test_log_plugin::test_when_thundra_log_handler_is_not_added_to_logger": {
+     "fail": 270,
+     "pass": 210
+    },
+    "tests.plugins.log.test_log_plugin::test_log_plugin_with_initialization": {
+     "fail": 263,
+     "pass": 217
+    }
+   }
+  }
+ },
+ "alone": false,
+ "whole": true,
+ "alternate": false,
+ "seconds": 179.2
+}

@@ -306,8 +306,9 @@ is used); `quality_fixtures_od` the order dependent arm with M1/M2. Aggregate wi
   configuration, per test outcomes, and whether the generated module ran first.
 - `results/matched_stress/<project>.json`: `matched_run.py --stress`, the held out plain suites of the six projects
   outside randomness, 150 runs each under stress-ng (config i mod 10 of the library study's 10).
-- `results/root_causes/blind/sheet.csv` (filled) and `kappa.json`: Shaunak's blind relabel of all 78 records,
-  entered one record at a time on a page that showed the project, test name, test code, and source links only.
+- `results/root_causes/blind/sheet.csv` (filled) and `kappa.json`: Shaunak's blind relabel of all 78 records (AI
+  assisted, as its notes record), entered one record at a time on a page that showed the project, test name, test
+  code, and source links only.
 - `results/cleaners/<project>.json`: `scripts/cleaner_search.py`, per order dependent victim: the polluter
   confirmation (10 paired runs) and the cleaners found (tests that make the victim pass when run in between).
 - `results/gruber/repro_time_pinned/`: the time batch rerun with packages pinned to each commit's date (`--pin`).
@@ -367,6 +368,10 @@ Run ids and purposes of every run below are in `logs/runs_final.txt`. The report
   protocol (seeds 7000+i, even runs file order, odd runs shuffled). "Other dev. tests" row of Table 2; filtered-intervaltree
   and pyalcs fail to import, data-partitioner collects no test, and darkchess, limix-lmm, and torch-embed-sim have only
   the selected test, so 35 projects have other developer tests.
+- `results/od_devsuite_base480/<project>.json`: `od_devsuite.yml` with `whole=1` and 480 runs, the whole developer test
+  directory of QTAF, dzonegit, scsm, and thundra-lambda-agent-python alone (no generated file), to check the developer
+  tests that failed in directory runs with a generated file but not in the 30 baseline runs of `od_devsuite_*whole`.
+  `final_numbers.py` (`devsuite`) counts how many of them fail in these 480 runs (none of the 18 checked).
 - `results/review_stats.json`: `scripts/review_stats.py`, project-clustered intervals, fixture sign tests, file-order
   rates, per-model causes by file, the library comparison, project-level fixture sign tests (all and unseen
   projects), and the developer baseline (`devbase`, with the same-file split and the same-rule Fisher test).
@@ -389,5 +394,10 @@ Run ids and purposes of every run below are in `logs/runs_final.txt`. The report
 | Library fixtures | `scripts/library_fixtures_summary.py` | `results/library_fixtures_summary.json` |
 | Guard prompt | `scripts/report3_numbers.py`, `scripts/quality_summary.py` | `results/report3_numbers.json`, `results/quality_summary_all.json` |
 | Figure 1 | `scripts/krun_measured.py`, `scripts/final_figures.py` | `results/krun_curves.json`, `final/figs/fig_krun.pdf` |
-| Kappa of the rule | `scripts/kappa.py` | `results/root_causes/blind/` |
-| Inside the developer suite | `scripts/final_numbers.py` (`devsuite`) | `results/final_numbers.json` |
+| Kappa of the rule, and of the two labelings (0.81) | `scripts/rule_categories.py`, `scripts/kappa.py` | `results/rule_categories.json`, `results/root_causes/blind/kappa.json`, `results/root_causes/new_sample_kappa.json` |
+| Kept held-out tests (22,015) and the 240 skipped in every run | `scripts/review_stats.py` (`kept_skipped`) | `results/review_stats.json` (`held-out kept`) |
+| Causes of the 14 kept flaky library tests | `scripts/review_stats.py` (`library_causes`), `results/root_causes/labels.json`, `results/why_analysis.md` | `results/review_stats.json` (`library causes`) |
+| Source scan (random calls in 4 of 12 libraries, 12 of 41 projects; clock and threads) | `scripts/code_nondeterminism.py` | `results/code_nondeterminism.json` |
+| Kept flaky tests under M1 and M2 (192, 128, 40) | `scripts/leftover_rates.py` | `results/leftover_rates.json` |
+| Figure 1 expected curves (random choice of k runs) | `scripts/final_figures.py` (`krun`) | `results/krun_curves.json` (`expected`) |
+| Inside the developer suite (incl. 480-run directory baselines) | `scripts/final_numbers.py` (`devsuite`) | `results/final_numbers.json`, `results/od_devsuite_base480/` |
