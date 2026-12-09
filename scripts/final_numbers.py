@@ -13,7 +13,7 @@
 Writes results/final_numbers.json and prints it.
   python scripts/final_numbers.py
 """
-import collections, csv, glob, json, math, os, sys
+import collections, csv, glob, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -258,7 +258,6 @@ def arm_order_dependence(cats):
         arm = "held out" if arm == "held out" else "arm"
         tests[arm] += 1; files[arm].add((p, s)); projs[arm].add(p)
         if int(s.split("_")[-1]) <= 4: projs4[arm].add(p)
-    n = {"arm": {"files": 422, "projects": 27, "kept tests": 7852}, "held out": {"files": 1281, "projects": 41, "kept tests": 22015}}
     def fx(a, na, b, nb): return round(float(fisher_exact([[a, na - a], [b, nb - b]]).pvalue), 3)
     return {"tests": dict(tests), "files": {k: len(v) for k, v in files.items()}, "projects": {k: len(v) for k, v in projs.items()},
             "projects samples 1-4": {k: len(v) for k, v in projs4.items()},

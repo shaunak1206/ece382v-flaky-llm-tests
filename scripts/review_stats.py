@@ -112,7 +112,7 @@ def fixtures():
 
 
 def file_order():
-    held = r3.load(["matched_heldout"], "heldout")
+    r3.load(["matched_heldout"], "heldout")
     res = fn.load_dir("matched_heldout")
     out = {}
     for m in MODELS:
