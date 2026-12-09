@@ -355,9 +355,10 @@ Run ids and purposes of every run below are in `logs/runs_final.txt`. The report
   without the tests that failed at least once in their 200 runs (`scripts/strict_drop.py`).
 - `results/gruber/matched_projects_od_random.txt`, `results/matched_od_random/`, `results/quality_od_random/`,
   `results/od_devsuite_random*/`: the 10 projects of the random order dependent batch, run like the first 17.
-- `results/dev_randomness_source.json`: for each of the 35 known flaky projects whose developer test flips through
-  randomness, whether the code under test (13), the test's own inputs (20), or both (2) draw the random numbers,
-  classified by reading each test.
+- `results/dev_randomness_source.json`: for each of the 34 known flaky projects whose developer test flips through
+  unseeded randomness, whether the code under test (13), the test's own inputs (19), or both (2) draw the random
+  numbers, classified by reading each test; filtered-intervaltree, labeled random by Gruber et al., seeds its inputs
+  and flips through a timing comparison, so it is listed apart.
 - `results/code_nondeterminism.json`: `scripts/code_nondeterminism.py`, static scan of the code under test of both
   studies (Table 1 of the report).
 - `results/krun_curves.json`, `final/figs/*.pdf`: `scripts/final_figures.py`, the vector figures.

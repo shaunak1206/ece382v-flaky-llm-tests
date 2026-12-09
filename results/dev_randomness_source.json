@@ -1,5 +1,5 @@
 {
- "note": "Where the randomness of each randomness labeled developer flaky test of the 41 main projects comes from, read from the developer test, its fixtures and helpers, and the code it calls (mechanisms of the extension batch: gruber/human_root_causes_ext.json). code: the code under test draws the random numbers; inputs: the test (or its fixtures and data helpers) makes random inputs and checks the result, often with a tolerance; both: each does.",
+ "note": "Where the randomness of each randomness labeled developer flaky test of the 41 main projects comes from, read from the developer test, its fixtures and helpers, and the code it calls (mechanisms of the extension batch: gruber/human_root_causes_ext.json). code: the code under test draws the random numbers; inputs: the test (or its fixtures and data helpers) makes random inputs and checks the result, often with a tolerance; both: each does. timing, not randomness: labeled random by Gruber et al., but the inputs are seeded and the test compares run times.",
  "code": {
   "Intervallum": "RS_SubinclusionFunction evaluates the function at random sample points",
   "cuckoopy": "the filter places items by the salted str hash() and evicts with random.choice",
@@ -22,7 +22,6 @@
  "inputs": {
   "analytic_shrinkage": "np.random.multivariate_normal data",
   "data-genie.git": "Hypothesis generated columns",
-  "filtered-intervaltree": "seeded random intervals, compared by timeit run times",
   "fuzzylogic": "Hypothesis generated bounds",
   "python-matlab-functions": "np.random.randint rows and columns in setUp",
   "pytsmp": "np.random sequences",
@@ -40,5 +39,8 @@
   "pypfm": "np.random.rand data",
   "r_map": "session fixture builds a random register tree",
   "uhashring": "1,000 keys from random.randint"
+ },
+ "timing, not randomness": {
+  "filtered-intervaltree": "seeded random intervals, compared by timeit run times; the random intervals are seeded, so the test flips through the timing comparison"
  }
 }
