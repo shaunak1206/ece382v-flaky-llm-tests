@@ -77,6 +77,9 @@ def diagnosis(cats):
                 c[cat]["not run"] += 1
                 continue
             kept, fl = kept_flaky(s)
+            # over all 200 runs, run 0 included: does the test still flip (Table 3's Forked and Noreseed columns)
+            kind = {name(x): y for x, y in s["tests"].items()}.get(t, {}).get("kind")
+            c[cat][f"any run: {kind or 'missing'}"] += 1
             if t not in kept:
                 v = {name(x): y for x, y in s["tests"].items()}.get(t)
                 c[cat]["fails run 0" if v else "missing"] += 1

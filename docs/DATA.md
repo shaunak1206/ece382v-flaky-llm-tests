@@ -343,6 +343,8 @@ is used); `quality_fixtures_od` the order dependent arm with M1/M2. Aggregate wi
 Run ids and purposes of every run below are in `logs/runs_final.txt`. The report is `final/final.tex` (one file, bibliography
 `final/refs.bib`), built with `tectonic final.tex` or `latexmk -pdf final.tex`.
 
+- `results/guard_project_sign.json`: `scripts/guard_project_sign.py`, the guard prompt's sign test over projects for the
+  Claude models (5 better, 0 worse, p=0.0625; 3 of the 5 are development projects).
 - `results/library_equal_runs.json`: `scripts/library_equal_runs.py`, the library comparison at the developer tests'
   run budget: drawing a third of each mode's runs (100 of 300 plain, 50 of 150 time zone, 50 of 150 stress-ng) without
   replacement, 13.22 of the 15 flipping generated ever-passing tests are expected to flip; Fisher p 0.234 against 5 of
@@ -407,13 +409,13 @@ Run ids and purposes of every run below are in `logs/runs_final.txt`. The report
 | Table 2 generated rows, file-order rates | `scripts/report3_numbers.py`, `scripts/review_stats.py` (`cluster`, `file_order`) | `results/report3_numbers.json`, `results/review_stats.json` |
 | Table 2 library rows (developer row: `library developer ever-passing`, 5,429 tests that pass in some run, 5 flip; generated tests under the same rule, 15 of 6,830 in 5 files of 3 projects (the "Generated, excl. agent*" row), `fisher p same rule`, `generated files with a flip`; Fisher test and odds ratio in `odds_ratios`) | `scripts/review_stats.py` (`library`) | `results/review_stats.json` |
 | Table 2 "Other dev. tests" row, same-rule Fisher test | `scripts/review_stats.py` (`devbase`) | `results/review_stats.json` |
-| Table 3, diagnostic modes | `scripts/final_numbers.py`, `scripts/rule_categories.py` | `results/final_numbers.json` |
+| Table 3, diagnostic modes (Forked and Noreseed columns: `diagnosis` keys `any run: flaky`, over all 200 runs) | `scripts/final_numbers.py`, `scripts/rule_categories.py` | `results/final_numbers.json` |
 | Table 4 | `scripts/feature_flakiness_matched.py` | `results/feature_flakiness_heldout.json` |
 | Table 5, fixture sign tests (on the 21 unseen projects and the 17 fully unseen ones without flaky pilot files), mutation score change | `scripts/report3_numbers.py`, `scripts/final_numbers.py` (`strict`, `mutation change`), `scripts/review_stats.py` (`fixtures`) | `results/final_numbers.json`, `results/review_stats.json` |
 | Fixture cost (broken, made flaky) | `scripts/fixture_effects.py` | `results/fixture_effects.json` |
 | Fixture run time | `scripts/fixture_runtime.py` | `results/fixture_runtime.json` |
 | Library fixtures | `scripts/library_fixtures_summary.py` | `results/library_fixtures_summary.json` |
-| Guard prompt | `scripts/report3_numbers.py`, `scripts/quality_summary.py` | `results/report3_numbers.json`, `results/quality_summary_all.json` |
+| Guard prompt (Claude sign test over projects: `scripts/guard_project_sign.py`) | `scripts/report3_numbers.py`, `scripts/quality_summary.py`, `scripts/guard_project_sign.py` | `results/report3_numbers.json`, `results/quality_summary_all.json`, `results/guard_project_sign.json` |
 | Figure 1 | `scripts/krun_measured.py`, `scripts/final_figures.py` | `results/krun_curves.json`, `final/figs/fig_krun.pdf` |
 | Odds ratios of generated vs developer flips (libraries, kept rule and same ever-passing rule, the latter 2.39, 95% CI 0.82 to 8.40, as in RQ1; known flaky projects outside the flaky test's file) | `scripts/review_stats.py` (`odds_ratios`) | `results/review_stats.json` (`odds ratios`) |
 | Kappa of the rule (in sample, on the 58 labeled tests outside hand-read projects, 0.75 for the final rule and 0.70 before its confirmation and fixed-seed steps, `validation outside hand-read projects`, 0.80 on all 72; order dependence against other causes out of sample 0.87, `order_dependent`; out of sample 0.82 and 0.60 on the 30 tests the rule assigns, 0.78 and 0.65 on all 40), and of the two labelings (0.81) | `scripts/rule_categories.py`, `scripts/new_sample_kappa.py`, `scripts/kappa.py` | `results/rule_categories.json`, `results/root_causes/blind/kappa.json`, `results/root_causes/new_sample_kappa.json` |
