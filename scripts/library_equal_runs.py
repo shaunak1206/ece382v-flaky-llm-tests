@@ -5,6 +5,7 @@ both a pass and a failure. Writes results/library_equal_runs.json."""
 import collections, glob, json, os, sys
 from math import comb
 from scipy.stats import fisher_exact
+from scipy.stats.contingency import odds_ratio
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import analyze_scale as a
 
@@ -44,5 +45,8 @@ e = round(expected)
 out = {"generated ever-passing": ever, "generated flips in 600 runs": flips,
        "expected flips in 200 runs": round(expected, 2),
        "fisher p, rounded expected vs 5 of 5429 developer": round(float(fisher_exact([[e, ever - e], [5, 5429 - 5]]).pvalue), 3)}
+_or = odds_ratio([[e, ever - e], [5, 5429 - 5]])  # conditional MLE with exact interval, as in review_stats odds ratios
+out["odds ratio, rounded expected vs developer"] = round(float(_or.statistic), 2)
+out["odds ratio ci"] = [round(float(x), 2) for x in _or.confidence_interval()]
 json.dump(out, open(f"{ROOT}/results/library_equal_runs.json", "w"), indent=1)
 print(out)
