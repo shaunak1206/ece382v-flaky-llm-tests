@@ -241,10 +241,27 @@ def library_causes():
     return [{"condition": a, "library": b, "modes": m, "tests": n} for (a, b, m), n in sorted(c.items())]
 
 
+def odds_ratios(dev):
+    """Conditional odds ratios (generated vs developer flips) with 95% intervals for the two non-significant
+    comparisons in RQ1: libraries (outside the agent condition) and the known flaky projects outside the flaky
+    developer test's file."""
+    from scipy.stats.contingency import odds_ratio
+    t = dev["total"]; g, gn = t["generated same rule same projects"]
+    rows = {"libraries": (14, 6857, 5, 5587),
+            "known flaky, other files": (g, gn, t["flaky in other files"], t["tests in other files"]),
+            "known flaky, all other developer tests": (g, gn, t["flaky other"], t["tests other"])}
+    out = {}
+    for k, (a, n, c, m) in rows.items():
+        r = odds_ratio([[a, n - a], [c, m - c]]); lo, hi = r.confidence_interval(0.95)
+        out[k] = {"odds ratio": round(float(r.statistic), 2), "ci": [round(float(lo), 2), round(float(hi), 2)]}
+    return out
+
+
 def main():
     out = {"cluster": cluster(), "fixtures": fixtures(), "file_order": file_order(), "causes": causes(),
            "library": library(), "library in scenario": library(("human", "llm_tests")), "devbase": devbase(),
            "held-out kept": kept_skipped(), "library causes": library_causes()}
+    out["odds ratios"] = odds_ratios(out["devbase"])
     json.dump(out, open(f"{ROOT}/results/review_stats.json", "w"), indent=1)
     print(json.dumps(out, indent=1))
 
