@@ -311,6 +311,7 @@ def odds_ratios(dev):
     t = dev["total"]; g, gn = t["generated same rule same projects"]
     lib = library_developer_ever_passing()
     rows = {"libraries": (14, 6857, lib["flip"], lib["ever-passing"]),
+            "libraries, same rule": (lib["generated flip"], lib["generated ever-passing"], lib["flip"], lib["ever-passing"]),
             "known flaky, other files": (g, gn, t["flaky in other files"], t["tests in other files"]),
             "known flaky, all other developer tests": (g, gn, t["flaky other"], t["tests other"])}
     out = {}
