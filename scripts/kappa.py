@@ -6,7 +6,7 @@
                                                another labeling -> kappa_<file name>.json
 
 Who made the second labels is read from the file: a "labeler" column if the file has one (the LLM labeling sets it
-to an LLM description), otherwise "human relabel (sheet.csv)". The output records it as second_labeler.
+to an LLM description), otherwise "human relabel, AI-assisted (sheet.csv notes)". The output records it as second_labeler.
 """
 import argparse, csv, json, os
 from collections import Counter
@@ -40,7 +40,7 @@ def main():
     rows = list(csv.DictReader(open(a.second)))
     for r in rows:  # the LLM file uses category/order_dependent; the human sheet your_category/your_order_dependent
         r.setdefault("your_category", r.get("category", "")); r.setdefault("your_order_dependent", r.get("order_dependent", ""))
-    who = rows[0].get("labeler") if rows and rows[0].get("labeler") else "human relabel (sheet.csv)"
+    who = rows[0].get("labeler") if rows and rows[0].get("labeler") else "human relabel, AI-assisted (sheet.csv notes)"
     rows = [r for r in rows if r["your_category"].strip()]
     cat, od = [], []
     for r in rows:

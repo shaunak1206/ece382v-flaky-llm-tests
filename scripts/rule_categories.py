@@ -24,6 +24,7 @@ OVERRIDE = {"kevinarpe-rambutan3": "unstable object hash", "docci": "time", "kin
 
 
 _FIXED = None
+MIN_PLAIN = 5  # a test failing 5 of 200 plain runs passes 200 more by chance with probability 0.975^200 < 0.01
 
 
 def fixed_hash_failures(project, suite, test):
@@ -40,11 +41,14 @@ def fixed_hash_failures(project, suite, test):
     return _FIXED.get((project, suite, test))
 
 
-def rule(project, verdict, fails_file_order, confirmed="", fixed_fails=None):
+def rule(project, verdict, fails_file_order, confirmed="", fixed_fails=None, plain_fails=None):
     if project in OVERRIDE: return OVERRIDE[project]
     if verdict == "od": return "randomness unseeded" if str(confirmed) == "False" else "test order dependency"
-    # salted hash only if the test also stops failing when every run uses one hash seed (checked for held-out tests)
-    if verdict == "nod-hash": return "randomness unseeded" if fixed_fails else "randomness salted hash"
+    # salted hash only if the test also stops failing when every run uses one hash seed (checked for held-out tests),
+    # and failed at least MIN_PLAIN times in its 200 plain runs, so that 0 of 200 fixed-seed runs is unlikely by chance
+    if verdict == "nod-hash":
+        rare = plain_fails is not None and int(plain_fails) < MIN_PLAIN
+        return "randomness unseeded" if fixed_fails or rare else "randomness salted hash"
     if verdict == "nod": return "randomness unseeded"
     return "test order dependency" if str(fails_file_order) == "0" else "randomness unseeded"
 
@@ -67,7 +71,7 @@ def main():
     for k, r in fl.items():
         if r["arm"] != "held out" or r["kept"] != "True": continue
         held[r["model"]][rule(r["project"], diag.get(k, ""), r["fails_file_order"], r["polluter_confirmed"],
-                              fixed_hash_failures(*k))] += 1
+                              fixed_hash_failures(*k), r["failures"])] += 1
     out = {"validation": {"records": len(pairs), "kappa": kv, "agreement": agree,
                           "disagreements": collections.Counter(f"{a} -> {b}" for a, b in pairs if a != b)},
            "held_out_kept": {m: dict(c) for m, c in held.items()}}

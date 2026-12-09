@@ -57,7 +57,7 @@ def categories():
             continue
         k = (r["project"], r["suite"], name(r["test_id"]))
         cats[k] = (r["arm"], r["model"], rc.rule(r["project"], diag.get(k, ""), r["fails_file_order"], r["polluter_confirmed"],
-                                                rc.fixed_hash_failures(*k)))
+                                                rc.fixed_hash_failures(*k), r["failures"]))
     return cats
 
 
