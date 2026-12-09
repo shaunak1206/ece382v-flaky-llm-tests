@@ -346,6 +346,11 @@ is used); `quality_fixtures_od` the order dependent arm with M1/M2. Aggregate wi
 Run ids and purposes of every run below are in `logs/runs_final.txt`. The report is `final/final.tex` (one file, bibliography
 `final/refs.bib`), built with `tectonic final.tex` or `latexmk -pdf final.tex`.
 
+- `results/brittle_sensitivity.json`: `scripts/brittle_sensitivity.py`, a check of the root-cause rule: kept flaky tests
+  it labels "randomness unseeded" that fail in every forked run but never in a file-order run (they likely need another
+  test's state). 7 such tests (6 on the arm, all GPT-4.1 mini: 5 BT-Tracker, 1 PyJsonFriendly; 1 held out). Counted as
+  order dependent, the arm has 23 of 25 (held out 85), and the three arm comparisons give p = 0.274 (tests), 0.073
+  (files), 0.52 (projects, samples 1 to 4): still none significant.
 - `results/guard_project_sign.json`: `scripts/guard_project_sign.py`, the guard prompt's sign test over projects for the
   Claude models (5 better, 0 worse, p=0.0625; 3 of the 5 are development projects).
 - Guard-prompt file dates: GPT-4.1 mini's `gpt41mini_guard3_{1,2}` files for the first 17 (development) projects were added on November 2 (commit f8bb2ca, when the prompt was written) and not regenerated; all other guard files date from November 15 to 17. On the other 24 projects GPT-4.1 mini's flaky files go from 5 (plain) to 2 (guard), 2 projects better and 0 worse (`guard3` `by_project` in `results/report3_numbers.json`); 4 of its 6 improved projects are among the 17.
@@ -429,3 +434,4 @@ Run ids and purposes of every run below are in `logs/runs_final.txt`. The report
 | Kept flaky tests under M1 and M2 (192, 128, 40) | `scripts/leftover_rates.py` | `results/leftover_rates.json` |
 | Figure 1 expected curves (random choice of k runs) | `scripts/final_figures.py` (`krun`) | `results/krun_curves.json` (`expected`) |
 | Inside the developer suite (incl. 480-run directory baselines) | `scripts/final_numbers.py` (`devsuite`) | `results/final_numbers.json`, `results/od_devsuite_base480/` |
+| Arm order dependence with brittle tests (RQ1 arm clause, Threats) | `scripts/brittle_sensitivity.py` | `results/brittle_sensitivity.json` |
