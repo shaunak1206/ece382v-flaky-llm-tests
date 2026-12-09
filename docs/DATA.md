@@ -362,7 +362,8 @@ Run ids and purposes of every run below are in `logs/runs_final.txt`. The report
   studies (Table 1 of the report).
 - `results/krun_curves.json`, `final/figs/*.pdf`: `scripts/final_figures.py`, the vector figures.
 - `results/final_numbers.json`: `scripts/final_numbers.py`, every number of the final report that comes from the
-  December runs (diagnosis by mode, M2+, cleaner patch, clock control, strict mutation score).
+  December runs (diagnosis by mode, M2+, cleaner patch, clock control, strict mutation score, and the change in
+  mutation score under M1 and M2 with a 95% project bootstrap interval and project counts, `mutation change`).
 - `results/dev_baseline_known_flaky/<project>.json`: `od_devsuite.yml` with `whole=1` and `alternate=1` over the 41
   known flaky projects, the whole developer test directory without a generated file, 200 runs with the main
   protocol (seeds 7000+i, even runs file order, odd runs shuffled). "Other dev. tests" row of Table 2; filtered-intervaltree
@@ -396,7 +397,7 @@ Run ids and purposes of every run below are in `logs/runs_final.txt`. The report
 | Table 2 "Other dev. tests" row, same-rule Fisher test | `scripts/review_stats.py` (`devbase`) | `results/review_stats.json` |
 | Table 3, diagnostic modes | `scripts/final_numbers.py`, `scripts/rule_categories.py` | `results/final_numbers.json` |
 | Table 4 | `scripts/feature_flakiness_matched.py` | `results/feature_flakiness_heldout.json` |
-| Table 5, fixture sign tests | `scripts/report3_numbers.py`, `scripts/final_numbers.py` (`strict`), `scripts/review_stats.py` (`fixtures`) | `results/final_numbers.json`, `results/review_stats.json` |
+| Table 5, fixture sign tests, mutation score change | `scripts/report3_numbers.py`, `scripts/final_numbers.py` (`strict`, `mutation change`), `scripts/review_stats.py` (`fixtures`) | `results/final_numbers.json`, `results/review_stats.json` |
 | Fixture cost (broken, made flaky) | `scripts/fixture_effects.py` | `results/fixture_effects.json` |
 | Fixture run time | `scripts/fixture_runtime.py` | `results/fixture_runtime.json` |
 | Library fixtures | `scripts/library_fixtures_summary.py` | `results/library_fixtures_summary.json` |

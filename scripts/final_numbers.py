@@ -211,6 +211,42 @@ def strict():
     return out
 
 
+def mutation_change(B=10000):
+    """Change in pooled mutation score of held out samples 1 and 2 under M1 and M2, per model: the change, a 95%
+    bootstrap interval over projects, and the projects whose pooled score falls, rises, or stays (with a two sided
+    sign test)."""
+    import random
+    from scipy.stats import binomtest
+    base = quality_rows(["quality_guard3cl", "quality_guard3gpt", "quality_fixtures"])
+    out = {}
+    for model in ("sonnet", "haiku", "gpt54mini", "gpt41mini"):
+        for fix in ("heldoutseed", "heldoutiso"):
+            per = {}
+            for (proj, sid), (k, m) in base.items():
+                mo, pr, i = sid.split("_")
+                if mo != model or i not in ("1", "2") or pr not in ("heldout", fix):
+                    continue
+                if (proj, f"{model}_heldout_{i}") not in base or (proj, f"{model}_{fix}_{i}") not in base:
+                    continue
+                d = per.setdefault(proj, [0, 0, 0, 0]); j = 0 if pr == "heldout" else 2
+                d[j] += k; d[j + 1] += m
+            ps = sorted(per)
+            if not ps:
+                continue
+            def diff(sample):
+                a = sum(per[x][0] for x in sample); am = sum(per[x][1] for x in sample)
+                b = sum(per[x][2] for x in sample); bm = sum(per[x][3] for x in sample)
+                return 100 * b / bm - 100 * a / am if am and bm else 0.0
+            rnd = random.Random(1); boots = sorted(diff([rnd.choice(ps) for _ in ps]) for _ in range(B))
+            down = sum(per[x][2] / per[x][3] < per[x][0] / per[x][1] for x in ps if per[x][1] and per[x][3])
+            up = sum(per[x][2] / per[x][3] > per[x][0] / per[x][1] for x in ps if per[x][1] and per[x][3])
+            out[f"{model} {fix}"] = {"projects": len(ps), "change": round(diff(ps), 1),
+                                     "ci": [round(boots[int(0.025 * B)], 1), round(boots[int(0.975 * B) - 1], 1)],
+                                     "projects down": down, "projects up": up,
+                                     "sign p": round(binomtest(down, down + up).pvalue, 3) if down + up else 1.0}
+    return out
+
+
 def od_arm():
     """Order dependent arm, all 27 projects (first 17: results/matched_od; random 10: results/matched_od_random), plain,
     M1, and M2, counted with the rules of report3_numbers.py."""
@@ -286,7 +322,7 @@ def devsuite():
 def main():
     cats = categories()
     out = {"categories": dict(collections.Counter(c for _, _, c in cats.values())),
-           "diagnosis": diagnosis(cats), "od arm": od_arm(), "devsuite": devsuite(), "fixtures": fixtures(), "clock": clock(), "strict": strict()}
+           "diagnosis": diagnosis(cats), "od arm": od_arm(), "devsuite": devsuite(), "fixtures": fixtures(), "clock": clock(), "strict": strict(), "mutation change": mutation_change()}
     json.dump(out, open(f"{ROOT}/results/final_numbers.json", "w"), indent=1)
     print(json.dumps(out, indent=1))
 
