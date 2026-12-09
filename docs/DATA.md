@@ -436,3 +436,4 @@ Run ids and purposes of every run below are in `logs/runs_final.txt`. The report
 | Figure 1 expected curves (random choice of k runs) | `scripts/final_figures.py` (`krun`) | `results/krun_curves.json` (`expected`) |
 | Inside the developer suite (incl. 480-run directory baselines) | `scripts/final_numbers.py` (`devsuite`) | `results/final_numbers.json`, `results/od_devsuite_base480/` |
 | Arm order dependence with brittle tests (RQ1 arm clause, Threats) | `scripts/brittle_sensitivity.py` | `results/brittle_sensitivity.json` |
+| M1 and guard-prompt project sign tests without the reseeding artifacts (M1: 9 lower, 1 higher, p=0.021; guard prompt, Claude models: 4 better, 0 worse, p=0.125 without the clear artifact file) | `scripts/reseed_sensitivity.py` | `results/reseed_sensitivity.json` |
