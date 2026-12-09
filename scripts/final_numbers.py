@@ -247,6 +247,26 @@ def mutation_change(B=10000):
     return out
 
 
+def arm_order_dependence(cats):
+    """Order dependent kept flaky tests on the arm against the 41 projects: per test, per file (files that run: 422 and
+    1,281, Table 2), and per project at equal effort (samples 1 to 4 on both), with Fisher's exact tests."""
+    from scipy.stats import fisher_exact
+    files, projs, projs4, tests = collections.defaultdict(set), collections.defaultdict(set), collections.defaultdict(set), collections.Counter()
+    for (p, s, t), (arm, m, c) in cats.items():
+        if c != "test order dependency":
+            continue
+        arm = "held out" if arm == "held out" else "arm"
+        tests[arm] += 1; files[arm].add((p, s)); projs[arm].add(p)
+        if int(s.split("_")[-1]) <= 4: projs4[arm].add(p)
+    n = {"arm": {"files": 422, "projects": 27, "kept tests": 7852}, "held out": {"files": 1281, "projects": 41, "kept tests": 22015}}
+    def fx(a, na, b, nb): return round(float(fisher_exact([[a, na - a], [b, nb - b]]).pvalue), 3)
+    return {"tests": dict(tests), "files": {k: len(v) for k, v in files.items()}, "projects": {k: len(v) for k, v in projs.items()},
+            "projects samples 1-4": {k: len(v) for k, v in projs4.items()},
+            "fisher p tests": fx(tests["arm"], 7852, tests["held out"], 22015),
+            "fisher p files": fx(len(files["arm"]), 422, len(files["held out"]), 1281),
+            "fisher p projects samples 1-4": fx(len(projs4["arm"]), 27, len(projs4["held out"]), 41)}
+
+
 def od_arm():
     """Order dependent arm, all 27 projects (first 17: results/matched_od; random 10: results/matched_od_random), plain,
     M1, and M2, counted with the rules of report3_numbers.py."""
@@ -322,7 +342,7 @@ def devsuite():
 def main():
     cats = categories()
     out = {"categories": dict(collections.Counter(c for _, _, c in cats.values())),
-           "diagnosis": diagnosis(cats), "od arm": od_arm(), "devsuite": devsuite(), "fixtures": fixtures(), "clock": clock(), "strict": strict(), "mutation change": mutation_change()}
+           "diagnosis": diagnosis(cats), "od arm": od_arm(), "devsuite": devsuite(), "fixtures": fixtures(), "clock": clock(), "strict": strict(), "mutation change": mutation_change(), "arm order dependence": arm_order_dependence(cats)}
     json.dump(out, open(f"{ROOT}/results/final_numbers.json", "w"), indent=1)
     print(json.dumps(out, indent=1))
 

@@ -1,6 +1,7 @@
 {
  "labeler": "Manas Pathak (blind: model and mechanism hidden; AI-assisted, see the notes column)",
  "n": 40,
+ "rule assigned (not in a hand-read project)": 30,
  "vs_rule": {
   "category": {
    "kappa": 0.783,
@@ -32,6 +33,40 @@
    "floating point -> other",
    "floating point -> other",
    "floating point -> other",
+   "randomness salted hash -> randomness unseeded",
+   "randomness unseeded -> randomness salted hash",
+   "randomness unseeded -> randomness salted hash",
+   "randomness unseeded -> randomness salted hash",
+   "randomness unseeded -> randomness salted hash",
+   "randomness unseeded -> test order dependency",
+   "test order dependency -> randomness unseeded"
+  ]
+ },
+ "rule_assigned_only": {
+  "category": {
+   "kappa": 0.815,
+   "agreement": 0.9
+  },
+  "order_dependent": {
+   "kappa": 0.866,
+   "agreement": 0.933
+  },
+  "disagreements": [
+   "randomness salted hash -> randomness unseeded",
+   "randomness unseeded -> test order dependency",
+   "test order dependency -> randomness unseeded"
+  ]
+ },
+ "rule_assigned_only_before_fixed_hash_check": {
+  "category": {
+   "kappa": 0.601,
+   "agreement": 0.767
+  },
+  "order_dependent": {
+   "kappa": 0.866,
+   "agreement": 0.933
+  },
+  "disagreements": [
    "randomness salted hash -> randomness unseeded",
    "randomness unseeded -> randomness salted hash",
    "randomness unseeded -> randomness salted hash",

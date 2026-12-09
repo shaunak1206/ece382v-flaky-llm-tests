@@ -363,7 +363,9 @@ Run ids and purposes of every run below are in `logs/runs_final.txt`. The report
 - `results/krun_curves.json`, `final/figs/*.pdf`: `scripts/final_figures.py`, the vector figures.
 - `results/final_numbers.json`: `scripts/final_numbers.py`, every number of the final report that comes from the
   December runs (diagnosis by mode, M2+, cleaner patch, clock control, strict mutation score, and the change in
-  mutation score under M1 and M2 with a 95% project bootstrap interval and project counts, `mutation change`).
+  mutation score under M1 and M2 with a 95% project bootstrap interval and project counts, `mutation change`; order
+  dependent kept flaky tests on the arm against the 41 projects per test, file, and project at 4 samples each, with
+  Fisher's exact tests, `arm order dependence`).
 - `results/dev_baseline_known_flaky/<project>.json`: `od_devsuite.yml` with `whole=1` and `alternate=1` over the 41
   known flaky projects, the whole developer test directory without a generated file, 200 runs with the main
   protocol (seeds 7000+i, even runs file order, odd runs shuffled). "Other dev. tests" row of Table 2; filtered-intervaltree
@@ -375,7 +377,8 @@ Run ids and purposes of every run below are in `logs/runs_final.txt`. The report
   fail here and failed at least 5 of their 200 plain runs (1 of 15; torch-layer-normalization's stopped too, but had
   failed only once); the other 14 are unseeded generator. `final_numbers.py` reports it as diagnosis mode fixedhash.
 - `scripts/new_sample_kappa.py` -> `results/root_causes/new_sample_kappa.json`: kappa of the rule against the 40
-  out of sample labels, with the fixed hash seed check (0.78) and as the csv recorded it before the check (0.65).
+  out of sample labels, with the fixed hash seed check (0.78) and as the csv recorded it before the check (0.65); on
+  the 30 the rule itself assigns (10 are in hand-read projects) 0.82 and 0.60, the values the report gives.
 - `results/od_devsuite_base480/<project>.json`: `od_devsuite.yml` with `whole=1` and 480 runs, the whole developer test
   directory of QTAF, dzonegit, and thundra-lambda-agent-python alone (no generated file; scsm's run, 48231599236, was
   not finished for the report), to check the developer
