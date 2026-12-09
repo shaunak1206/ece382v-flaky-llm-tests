@@ -265,13 +265,36 @@ def library_causes():
     return [{"condition": a, "library": b, "modes": m, "tests": n} for (a, b, m), n in sorted(c.items())]
 
 
+def library_developer_ever_passing():
+    """Library developer tests (results/runs_scale/human, 200 runs over three modes) that pass in some run, and those
+    of them that also fail: the same ever-passing denominator as the known flaky projects' developer baseline."""
+    import glob, os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import analyze_scale as a
+    ever = flip = 0
+    for f in sorted(glob.glob(f"{a.R}/runs_scale/human/*.both.json")):
+        proj = os.path.basename(f).split(".")[0]; agg = collections.defaultdict(collections.Counter)
+        for m in ("both", "tz", "stressng"):
+            p = f"{a.R}/runs_scale/human/{proj}.{m}.json"
+            if not os.path.exists(p): continue
+            for tid, v in json.load(open(p))["tests"].items():
+                if a.pseudo(tid): continue
+                c = v["counts"]; agg[tid]["pass"] += c.get("pass", 0); agg[tid]["fail"] += c.get("fail", 0) + c.get("error", 0)
+        for c in agg.values():
+            if c["pass"]: ever += 1; flip += bool(c["fail"])
+    from scipy.stats import fisher_exact
+    return {"ever-passing": ever, "flip": flip,
+            "fisher p vs 14 of 6857 generated": round(float(fisher_exact([[14, 6857 - 14], [flip, ever - flip]]).pvalue), 3)}
+
+
 def odds_ratios(dev):
     """Conditional odds ratios (generated vs developer flips) with 95% intervals for the two non-significant
     comparisons in RQ1: libraries (outside the agent condition) and the known flaky projects outside the flaky
     developer test's file."""
     from scipy.stats.contingency import odds_ratio
     t = dev["total"]; g, gn = t["generated same rule same projects"]
-    rows = {"libraries": (14, 6857, 5, 5587),
+    lib = library_developer_ever_passing()
+    rows = {"libraries": (14, 6857, lib["flip"], lib["ever-passing"]),
             "known flaky, other files": (g, gn, t["flaky in other files"], t["tests in other files"]),
             "known flaky, all other developer tests": (g, gn, t["flaky other"], t["tests other"])}
     out = {}
@@ -282,7 +305,7 @@ def odds_ratios(dev):
 
 
 def main():
-    out = {"cluster": cluster(), "fixtures": fixtures(), "file_order": file_order(), "causes": causes(),
+    out = {"library developer ever-passing": library_developer_ever_passing(), "cluster": cluster(), "fixtures": fixtures(), "file_order": file_order(), "causes": causes(),
            "library": library(), "library in scenario": library(("human", "llm_tests")), "devbase": devbase(),
            "held-out kept": kept_skipped(), "library causes": library_causes()}
     out["odds ratios"] = odds_ratios(out["devbase"])

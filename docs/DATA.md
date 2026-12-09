@@ -396,18 +396,18 @@ Run ids and purposes of every run below are in `logs/runs_final.txt`. The report
 |---|---|---|
 | Table 1 (subjects, numeric stack, developer test functions) | `scripts/code_nondeterminism.py`, `results/dev_randomness_source.json` | `results/code_nondeterminism.json` |
 | Table 2 generated rows, file-order rates | `scripts/report3_numbers.py`, `scripts/review_stats.py` (`cluster`, `file_order`) | `results/report3_numbers.json`, `results/review_stats.json` |
-| Table 2 library rows | `scripts/review_stats.py` (`library`) | `results/review_stats.json` |
+| Table 2 library rows (developer row: `library developer ever-passing`, 5,429 tests that pass in some run, 5 flip; Fisher test and odds ratio in `odds_ratios`) | `scripts/review_stats.py` (`library`) | `results/review_stats.json` |
 | Table 2 "Other dev. tests" row, same-rule Fisher test | `scripts/review_stats.py` (`devbase`) | `results/review_stats.json` |
 | Table 3, diagnostic modes | `scripts/final_numbers.py`, `scripts/rule_categories.py` | `results/final_numbers.json` |
 | Table 4 | `scripts/feature_flakiness_matched.py` | `results/feature_flakiness_heldout.json` |
-| Table 5, fixture sign tests (also on the 17 unseen projects without earlier flaky tests), mutation score change | `scripts/report3_numbers.py`, `scripts/final_numbers.py` (`strict`, `mutation change`), `scripts/review_stats.py` (`fixtures`) | `results/final_numbers.json`, `results/review_stats.json` |
+| Table 5, fixture sign tests (on the 21 unseen projects and the 17 fully unseen ones without flaky pilot files), mutation score change | `scripts/report3_numbers.py`, `scripts/final_numbers.py` (`strict`, `mutation change`), `scripts/review_stats.py` (`fixtures`) | `results/final_numbers.json`, `results/review_stats.json` |
 | Fixture cost (broken, made flaky) | `scripts/fixture_effects.py` | `results/fixture_effects.json` |
 | Fixture run time | `scripts/fixture_runtime.py` | `results/fixture_runtime.json` |
 | Library fixtures | `scripts/library_fixtures_summary.py` | `results/library_fixtures_summary.json` |
 | Guard prompt | `scripts/report3_numbers.py`, `scripts/quality_summary.py` | `results/report3_numbers.json`, `results/quality_summary_all.json` |
 | Figure 1 | `scripts/krun_measured.py`, `scripts/final_figures.py` | `results/krun_curves.json`, `final/figs/fig_krun.pdf` |
 | Odds ratios of generated vs developer flips (libraries; known flaky projects outside the flaky test's file) | `scripts/review_stats.py` (`odds_ratios`) | `results/review_stats.json` (`odds ratios`) |
-| Kappa of the rule (0.80 in sample, 0.78 and 0.65 out of sample), and of the two labelings (0.81) | `scripts/rule_categories.py`, `scripts/new_sample_kappa.py`, `scripts/kappa.py` | `results/rule_categories.json`, `results/root_causes/blind/kappa.json`, `results/root_causes/new_sample_kappa.json` |
+| Kappa of the rule (in sample 0.70 on the 58 labeled tests outside hand-read projects, `validation outside hand-read projects`, 0.80 on all 72; out of sample 0.82 and 0.60 on the 30 tests the rule assigns, 0.78 and 0.65 on all 40), and of the two labelings (0.81) | `scripts/rule_categories.py`, `scripts/new_sample_kappa.py`, `scripts/kappa.py` | `results/rule_categories.json`, `results/root_causes/blind/kappa.json`, `results/root_causes/new_sample_kappa.json` |
 | Kept held-out tests (22,015) and the 240 skipped in every run | `scripts/review_stats.py` (`kept_skipped`) | `results/review_stats.json` (`held-out kept`) |
 | Causes of the 14 kept flaky library tests | `scripts/review_stats.py` (`library_causes`), `results/root_causes/labels.json`, `results/why_analysis.md` | `results/review_stats.json` (`library causes`) |
 | Source scan (random calls in 4 of 12 libraries, 12 of 41 projects; clock and threads) | `scripts/code_nondeterminism.py` | `results/code_nondeterminism.json` |

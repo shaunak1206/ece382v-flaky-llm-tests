@@ -59,13 +59,18 @@ def main():
         j = json.load(open(f))
         for t in j.get("tests", []): diag[(j["project"], t["suite"], t["test"])] = t["verdict"]
     fl = {(r["project"], r["suite"], r["test_id"].split("::")[-1]): r for r in csv.DictReader(open(f"{ROOT}/results/flaky_tests.csv"))}
-    pairs = []
+    pairs, own, own_full = [], [], []
     for r in json.load(open(f"{ROOT}/results/root_causes/labels.json")):
         k = (r["project"], r["suite"], r["test"])
         if k not in diag: continue
         sub = r.get("subcategory", "") or ""
         first = norm(r["category"] + " " + sub if "hash" in sub else r["category"])
         pairs.append((first, norm(rule(r["project"], diag[k], (fl.get(k) or {}).get("fails_file_order", "")))))
+        if r["project"] not in OVERRIDE:  # the rule itself, not a hand-read project mechanism
+            f = fl.get(k) or {}
+            own.append((first, pairs[-1][1]))
+            own_full.append((first, norm(rule(r["project"], diag[k], f.get("fails_file_order", ""), f.get("polluter_confirmed", ""),
+                                               fixed_hash_failures(*k), f.get("failures")))))
     kv, agree = kappa(pairs)
     held = collections.defaultdict(collections.Counter)
     for k, r in fl.items():
@@ -74,6 +79,8 @@ def main():
                               fixed_hash_failures(*k), r["failures"])] += 1
     out = {"validation": {"records": len(pairs), "kappa": kv, "agreement": agree,
                           "disagreements": collections.Counter(f"{a} -> {b}" for a, b in pairs if a != b)},
+           "validation outside hand-read projects": {"records": len(own), "kappa": kappa(own)[0], "agreement": kappa(own)[1],
+                                                     "kappa with confirmation and fixed-seed steps": kappa(own_full)[0]},
            "held_out_kept": {m: dict(c) for m, c in held.items()}}
     json.dump(out, open(f"{ROOT}/results/rule_categories.json", "w"), indent=1)
     print(json.dumps(out, indent=1))
