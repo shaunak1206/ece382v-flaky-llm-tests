@@ -343,6 +343,10 @@ is used); `quality_fixtures_od` the order dependent arm with M1/M2. Aggregate wi
 Run ids and purposes of every run below are in `logs/runs_final.txt`. The report is `final/final.tex` (one file, bibliography
 `final/refs.bib`), built with `tectonic final.tex` or `latexmk -pdf final.tex`.
 
+- `results/library_equal_runs.json`: `scripts/library_equal_runs.py`, the library comparison at the developer tests'
+  run budget: drawing a third of each mode's runs (100 of 300 plain, 50 of 150 time zone, 50 of 150 stress-ng) without
+  replacement, 13.22 of the 15 flipping generated ever-passing tests are expected to flip; Fisher p 0.234 against 5 of
+  5,429 developer tests (with 13).
 - `results/final_noreseed/<project>.json`: `matched_run.py --mode noreseed`, every held out and order dependent arm
   suite with a flaky test, 200 runs as the main protocol except that odd (shuffled) runs pass
   `--randomly-dont-reset-seed`, so pytest-randomly does not reseed the generators before each test.
